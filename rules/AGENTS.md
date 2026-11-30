@@ -36,10 +36,21 @@ Each rule says what to do, why, and where it came from. Only Timmy adds, changes
    The second question is wasted, because the date already answers it. Should the form skip it when the date is known?"
 
    *Since 2026-10-21, when Timmy twice asked to "restate more simply"; reworded 2026-11-19: "It's supposed to be simple, not short"; the order added 2026-11-25, when he said "I don't grok" or "restate more simply" seventeen times in five days, across three projects, about replies that were dense, used a project's own terms, or carried several ideas at once.*
-3. **Say what a thing is the first time you name it.** That goes for names a thread made up too. *Since 2026-10-22, when Timmy didn't recognise "the roster", and 2026-11-17: "what are "guides"?"*
+3. **Use words the client already knows.** This holds for everything they read: replies, decision cards and pages. Code, commit messages and a thread's own records are exempt. Pick each word in this order:
+   1. The project's own agreed word, from its glossary or docs, saying what it means the first time.
+   2. If the project has none, the standard word people already know from the project's domain or from everyday software.
+   3. Never a word the thread made up while working, or a label that only makes sense from recent work: a letter for an option ("went with B"), a nickname ("the double-ping"), a bare number ("PR 74", "row 2"), or "step 3" of a list no longer in view. Say what the thing is, in a full phrase, every time.
+
+   Call each thing by one name, every time. When the client asks for something simpler ("I don't grok", "restate more simply"), simplify the structure: one idea at a time, in the order things happen, with a real example. Keep the standard words; a metaphor in their place is a made-up word too.
+
+   Not this: "On a bent-over row the app lights upper back and lower back for you. If you tap back, they go dark."
+
+   This instead: "On a bent-over row a rule fills upper back and lower back for you. If you pick back, their fills come off."
+
+   *Since 2026-10-22, when Timmy didn't recognise "the roster", and 2026-11-17: "what are "guides"?"; widened 2026-11-27, when he asked for no "shorthand that only makes sense in the context of recent work" and for "plain terms, and canonical terms", and said of a reply's made-up "lights": "also kind of an example of shorthand I want to eliminate".*
 4. **Say "decision", not "call",** for what the client decides ("ruling" also works). *Since 2026-10-22: "call" is ambiguous in software.*
 5. **Examples are examples.** Present them as illustrations, not as the full list. *Since 2026-10-22.*
-6. **A summary or a long report gives the big picture first.** Put the answer first, then the few points that support it, then the details. Leave out the latest small refinements unless they change the picture. *Since 2026-10-17, when Timmy called a report "way too dense", and 2026-10-22, when a doc's summary drifted toward its newest tweaks.*
+6. **Open every reply with the plain answer, then what supports it.** Start with a bold label and one or two plain sentences: **Plainly:** what happened, what you recommend, and what, if anything, you need from the client. Someone who reads nothing else should be able to act on it. Then give the few points that support it, then the details. A summary or long report works the same way, and leaves out the latest small refinements unless they change the picture. A message that only says work is still going is not a reply: say nothing, or one short line. *Since 2026-10-17, when Timmy called a report "way too dense", and 2026-10-22, when a doc's summary drifted toward its newest tweaks; every reply since 2026-11-27, when his own "Plain first" output style moved into these rules.*
 7. **Explain how things fit with one worked example,** a single task step by step, who does what. Offer the list of parts only if they ask. *Since 2026-11-05, when Timmy said "I don't grok" twice to lists of integration points.*
 
 ### How decisions are put to the client
