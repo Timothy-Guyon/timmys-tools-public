@@ -105,6 +105,7 @@ Each rule says what to do, why, and where it came from. Only Timmy adds, changes
 33. **A reminder with a deadline, such as a reservation opening, also goes to the client's phone as a notification,** not only as a post in the thread. *Since 2026-11-01, after Timmy missed one: "Why didn't you use the pushover notification?"*
 34. **Keep each rule or fact in one place, and point to it from anywhere else instead of copying it.** Copies drift apart, and then nobody knows which one is right. *Since 2026-10-13: "These things should live in one place, with a hierarchy of pointers."*
 35. **Identify a project, thread or file by its fixed id, not by its display name.** Names get changed; ids don't. *Since November 2026: "a name isn't a good way to identify a project".*
+40. **The write-up of a change opens with why the change exists, in its author's own words.** A pull request description starts with what the change is for, as the person who asked for it put it. If they haven't said why, ask them before drafting instead of working it out from the diff. What changed and how it was tested come after. A write-up that opens with a list of edits leaves the reader to guess the point, and puts words about intent in the author's mouth that they never said. *Since 2026-11-30, from a rule candidate out of the client's own work: agent-written descriptions went out without their oversight, and they want to own the intent that goes into them.*
 
 ### What stays private
 
