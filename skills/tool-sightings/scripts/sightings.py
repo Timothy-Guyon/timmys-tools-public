@@ -7,8 +7,9 @@ time it is read, so nothing has to run on a schedule:
 
   current   tested, seen in the last 30 days, and no newer version of that tool in
             that app has turned up since
-  due       due for a recheck: 30 days have passed, or a later sighting of the same
-            tool and app names a different version
+  due       due for a recheck: 30 days have passed, a later sighting of the same
+            tool and app names a different version, or the passage it quotes from
+            its docs page is no longer on that page
   untested  believed, never tried (stays untested until a tested sighting replaces it)
   replaced  a later sighting replaced it (see "Replaced by")
 
@@ -22,17 +23,24 @@ script's repo. Pull the mailbox first and push the file straight to its main.
                    --saw "what was seen, one line" --how tested|believed
                    --recheck "how to check it again" --from "where it was seen, with a link"
                    [--exact "the exact words or result"] [--version V] [--date YYYY-MM-DD]
-                   [--replaces N]
-  sightings.py find [TEXT] [--status current|due|untested|replaced]
+                   [--replaces N] [--source URL --quote "a sentence from that page"]
+  sightings.py find [TEXT] [--status current|due|untested|replaced] [--offline]
                     sightings naming TEXT (any field), with their status; replaced
                     ones are left out unless asked for
-  sightings.py due  every sighting due for a recheck
+  sightings.py due [--offline]   every sighting due for a recheck
+
+A sighting with --source and --quote is checked against its page each time it is
+shown: the page is fetched once per run (with curl, no model reading it) and the
+sighting goes due only if the quoted passage is gone, so edits elsewhere on the
+page change nothing. A page that can't be fetched is reported, not counted as a
+change. --offline skips the fetch.
 """
 import argparse
 import datetime
 import os
 import pathlib
 import re
+import subprocess
 import sys
 
 STALE_DAYS = 30
@@ -96,30 +104,61 @@ def where(s):
     return (s.get("tool", "").lower(), s.get("app", "").lower())
 
 
-def status(s, all_, today):
+PAGES = {}
+
+
+def plain(text):
+    """Page or quote text reduced to lowercase words, so markup and spacing don't count."""
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"[`*_>#|\[\]()]", " ", text)
+    return " ".join(text.lower().split())
+
+
+def page(url):
+    """The page's plain text, or None if it can't be fetched. Fetched once per run."""
+    if url not in PAGES:
+        try:
+            r = subprocess.run(["curl", "-sfL", "--max-time", "20", url],
+                               capture_output=True, text=True)
+            PAGES[url] = plain(r.stdout) if r.returncode == 0 and r.stdout else None
+        except OSError:
+            PAGES[url] = None
+    return PAGES[url]
+
+
+def status(s, all_, today, online=True):
+    """(status, reason) for one sighting."""
     if s.get("replaced by"):
-        return "replaced"
+        return "replaced", ""
     if s.get("how") == "believed":
-        return "untested"
+        return "untested", ""
     seen = datetime.date.fromisoformat(s["seen"])
     if (today - seen).days > STALE_DAYS:
-        return "due"
+        return "due", "over %d days old" % STALE_DAYS
     v = s.get("version", "unknown")
     if v != "unknown":
         for o in all_:
             ov = o.get("version", "unknown")
             if (where(o) == where(s) and ov not in ("unknown", v)
                     and datetime.date.fromisoformat(o["seen"]) > seen):
-                return "due"
-    return "current"
+                return "due", "version %s seen since (sighting %d)" % (ov, o["n"])
+    if online and s.get("source") and s.get("quote"):
+        text = page(s["source"])
+        if text is None:
+            return "current", "couldn't fetch its docs page to check"
+        if plain(s["quote"]) not in text:
+            return "due", "its docs page no longer says the quoted passage"
+    return "current", ""
 
 
-def show(s, st):
-    lines = ["%d. [%s] %s" % (s["n"], st, s["title"]),
+def show(s, st, why=""):
+    lines = ["%d. [%s%s] %s" % (s["n"], st, ": " + why if why else "", s["title"]),
              "   seen %s, version %s, %s; from: %s" % (
                  s["seen"], s.get("version", "unknown"), s.get("how"), s.get("from", ""))]
     if s.get("exact"):
         lines.append("   exact: %s" % s["exact"])
+    if s.get("source"):
+        lines.append("   docs: %s" % s["source"])
     lines.append("   recheck: %s" % s.get("recheck", ""))
     if s.get("replaced by"):
         lines.append("   replaced by %s" % s["replaced by"])
@@ -135,6 +174,15 @@ def add(a, path):
     tool, app, saw = need(a.tool, "tool"), need(a.app, "app"), need(a.saw, "saw")
     recheck, src = need(a.recheck, "recheck"), need(a.source, "from")
     version = need(a.version, "version") if a.version else "unknown"
+    if bool(a.source_url) != bool(a.quote):
+        sys.exit("refused: --source and --quote go together")
+    if a.source_url:
+        need(a.quote, "quote")
+        text = page(a.source_url)
+        if text is None:
+            sys.exit("refused: can't fetch %s to check the quote" % a.source_url)
+        if plain(a.quote) not in text:
+            sys.exit("refused: the page doesn't contain that quote; copy a passage from it word for word")
     text = read(path)
     all_ = parse(text)
     n = max([s["n"] for s in all_], default=0) + 1
@@ -150,6 +198,9 @@ def add(a, path):
              "- Seen: %s" % date, "- Version: %s" % version, "- How: %s" % a.how]
     if a.exact:
         entry.append("- Exact: %s" % need(a.exact, "exact"))
+    if a.source_url:
+        entry.append("- Source: %s" % a.source_url)
+        entry.append("- Quote: %s" % a.quote)
     entry += ["- Recheck: %s" % recheck, "- From: %s" % src]
     if a.replaces:
         entry.append("- Replaces: %d" % a.replaces)
@@ -176,14 +227,16 @@ def find(a, path, today):
     text = (a.text or "").lower()
     hits = 0
     for s in all_:
-        st = status(s, all_, today)
+        if not a.status and s.get("replaced by"):
+            continue
+        st, why = status(s, all_, today, not a.offline)
         if a.status and st != a.status:
             continue
         if not a.status and st == "replaced":
             continue
         if text and text not in " ".join(str(v) for v in s.values()).lower():
             continue
-        print(show(s, st))
+        print(show(s, st, why))
         hits += 1
     if not hits:
         print("no sightings%s" % (" naming %r" % a.text if a.text else ""))
@@ -204,10 +257,14 @@ def main():
     ad.add_argument("--version")
     ad.add_argument("--date")
     ad.add_argument("--replaces", type=int)
+    ad.add_argument("--source", dest="source_url")
+    ad.add_argument("--quote")
     fd = sub.add_parser("find")
     fd.add_argument("text", nargs="?")
     fd.add_argument("--status", choices=("current", "due", "untested", "replaced"))
-    sub.add_parser("due")
+    fd.add_argument("--offline", action="store_true")
+    dd = sub.add_parser("due")
+    dd.add_argument("--offline", action="store_true")
     a = p.parse_args()
     path = find_file()
     today = datetime.date.today()

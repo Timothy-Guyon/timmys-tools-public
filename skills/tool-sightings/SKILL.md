@@ -1,6 +1,7 @@
 ---
 name: tool-sightings
 description: Records and looks up dated sightings of what the tools the client runs on can and can't do (Claude Code, Codex, Duet, the Claude apps on phone, desktop and web, sessions in the cloud or on their computer), each with how to check it again, so none passes as current once it is old. Use before relying on a tool's behaviour that may have changed, such as what a menu lists, whether one session can reach another, what a scheduled task or trigger allows, and whenever a session runs into a limit, a refusal or a surprise in one of those tools.
+user-invocable: false
 ---
 
 # Tool sightings
@@ -19,11 +20,12 @@ Every entry goes through `scripts/sightings.py`, never by hand. The sightings ar
 - **The date and the version,** where the session can read it (for Claude Code, `claude --version`). An app's version on the client's own phone or computer is known only when they say it; otherwise it is `unknown`.
 - **How to check it again,** as steps someone else could follow.
 - **Where it was seen,** with a link to the thread, project or screenshot behind it.
+- **The official page on it, where one exists,** such as the feature's docs page, with one passage copied from it word for word: the sentence the sighting rests on. Many limits have no page; leave both out then.
 
 ## Status
 
 - **current:** tested, seen in the last 30 days, and no newer version of the same tool in the same app has turned up since.
-- **due:** due for a recheck, because 30 days have passed or a later sighting of the same tool and app names a different version. Treat it as unconfirmed.
+- **due:** due for a recheck, because 30 days have passed, a later sighting of the same tool and app names a different version, or the quoted passage is gone from its page. Treat it as unconfirmed.
 - **untested:** believed but never tried. Never lean on it as fact.
 - **replaced:** a later sighting replaced it. Left out of lookups unless asked for.
 
@@ -49,4 +51,4 @@ Write a sighting the same day, without asking, whenever a session:
           --recheck "Type / in a thread and look for the plugin's skills; then type one in full" \
           --from "<project>, thread <link>, client's screenshot"
 
-Add `--exact "<words>"` for an error or a result. When the new sighting is a recheck of an old one, add `--replaces <its number>`, whatever the result: the same result simply renews it, a different one shows what changed. Never edit or delete an old sighting: one that turned out wrong is replaced too, with the new sighting saying why.
+Add `--exact "<words>"` for an error or a result. Where an official page covers it, add `--source <url> --quote "<one passage from it, word for word>"`; prefer the page's plain-text copy where the site offers one (such as a `.md` address). Each lookup fetches the page and checks the passage is still there, so the sighting goes due when what the page says changes, not when anything else on it does. A page that can't be fetched is reported and changes nothing; `--offline` skips the fetch. When the new sighting is a recheck of an old one, add `--replaces <its number>`, whatever the result: the same result simply renews it, a different one shows what changed. Never edit or delete an old sighting: one that turned out wrong is replaced too, with the new sighting saying why.
