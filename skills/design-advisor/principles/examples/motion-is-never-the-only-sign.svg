@@ -1,32 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="-apple-system, Helvetica, Arial, sans-serif">
-  <title>Motion is never the only sign: A sign-in box after a wrong password</title>
-  <rect width="560" height="300" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="444" viewBox="0 -114 560 444" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <title>Motion is never the only sign: A sign-in box after a wrong password, animated</title>
+  <desc>Animated, 6-second loop. The person taps Sign in with a wrong password and the password box shakes. Left: it also turns red and shows a warning symbol and the line That password does not match, which stays after the shake. Right: the box only shakes, then looks exactly as before.</desc>
+<g id="rule-band"><rect x="0" y="-114" width="560" height="114" fill="#f2f2f7"/>
+<rect x="20" y="-104" width="51.2" height="16" rx="8" fill="#e3e3e8"/><text x="45.6" y="-92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3a3a3c">motion</text>
+<text x="20" y="-68" font-size="14" font-weight="700" fill="#1c1c1e">D138 · Motion is never the only sign</text>
+<text x="20" y="-48" font-size="12" fill="#3a3a3c">Whatever a screen says by moving, it also says while standing still, in words, a</text>
+<text x="20" y="-32" font-size="12" fill="#3a3a3c">shape or a mark, so a person who has turned motion off, or was looking away, loses</text>
+<text x="20" y="-16" font-size="12" fill="#3a3a3c">nothing.</text>
+<line x1="0" y1="-0.5" x2="560" y2="-0.5" stroke="#c7c7cc"/></g>
+
+  <rect width="560" height="330" fill="#ffffff"/>
   <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A sign-in box after a wrong password</text>
-  <!-- Pass -->
-  <rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <path d="M40 86 V64 a14 14 0 0 1 14 -14 H246 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/>
-  <line x1="40" y1="86" x2="260" y2="86" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <text x="150" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Sign in</text>
-  <text x="54" y="100" font-size="11" fill="#8e8e93">Email</text>
-  <rect x="54" y="105" width="192" height="30" rx="6" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <text x="62" y="125" font-size="13" fill="#1c1c1e">ana@mail.com</text>
-  <text x="54" y="150" font-size="11" fill="#8e8e93">Password</text>
-  <rect x="54" y="155" width="192" height="30" rx="6" fill="#ffffff" stroke="#ff3b30" stroke-width="2"/>
-  <text x="62" y="175" font-size="13" fill="#1c1c1e">••••••</text>
-  <text x="54" y="199" font-size="11" fill="#d70015">⚠ That password does not match</text>
-  <text x="246" y="168" font-size="12" text-anchor="end" fill="#8e8e93">↔</text>
-  <!-- Fail -->
-  <rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <path d="M300 86 V64 a14 14 0 0 1 14 -14 H506 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/>
-  <line x1="300" y1="86" x2="520" y2="86" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <text x="410" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Sign in</text>
-  <text x="314" y="100" font-size="11" fill="#8e8e93">Email</text>
-  <rect x="314" y="105" width="192" height="30" rx="6" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <text x="322" y="125" font-size="13" fill="#1c1c1e">ana@mail.com</text>
-  <text x="314" y="150" font-size="11" fill="#8e8e93">Password</text>
-  <rect x="314" y="155" width="192" height="30" rx="6" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <text x="322" y="175" font-size="13" fill="#1c1c1e">••••••</text>
-  <text x="506" y="168" font-size="12" text-anchor="end" fill="#8e8e93">↔</text>
-  <text x="150" y="276" text-anchor="middle" font-size="14" font-weight="600" fill="#248a3d">Pass: shakes and says what&#x27;s wrong</text>
-  <text x="410" y="276" text-anchor="middle" font-size="15" font-weight="600" fill="#d70015">Fail: only shakes</text>
+  <rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/><path d="M40 86 V64 a14 14 0 0 1 14 -14 H246 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/><line x1="40" y1="86" x2="260" y2="86" stroke="rgb(0 0 0 / 0.12)"/><text x="150" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Sign in</text><text x="54" y="100" font-size="11" fill="#8e8e93">Email</text><rect x="54" y="104" width="192" height="28" rx="6" fill="#fff" stroke="#c7c7cc"/><text x="62" y="123" font-size="13" fill="#1c1c1e">ana@mail.com</text><text x="54" y="148" font-size="11" fill="#8e8e93">Password</text><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;-8 0;8 0;-7 0;7 0;-4 0;4 0;0 0;0 0" keyTimes="0.0000;0.2333;0.2467;0.2600;0.2733;0.2867;0.3000;0.3133;0.3267;1.0000" dur="6s" repeatCount="indefinite"/><rect x="54" y="152" width="192" height="28" rx="6" fill="#fff" stroke="#c7c7cc" stroke-width="1.5"><animate attributeName="stroke" values="#c7c7cc;#c7c7cc;#ff3b30;#ff3b30" keyTimes="0.0000;0.2333;0.2417;1.0000" dur="6s" repeatCount="indefinite"/></rect><text x="62" y="171" font-size="13" fill="#1c1c1e">••••••</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.2333;0.2417;0.9500;0.9583;1.0000" dur="6s" repeatCount="indefinite"/><path d="M60 197 l5 -9 l5 9 z" fill="#d70015"/><text x="73" y="197" font-size="11" fill="#d70015">That password does not match</text></g><rect x="54" y="206" width="192" height="28" rx="8" fill="#007aff"/><text x="150" y="225" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">Sign in</text><circle cx="170" cy="220" r="12" fill="rgb(0 0 0 / 0.15)" opacity="0"><animate attributeName="cx" values="170;170" keyTimes="0.0000;1.0000" dur="6s" repeatCount="indefinite"/><animate attributeName="cy" values="220;220" keyTimes="0.0000;1.0000" dur="6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1367;0.1500;0.2167;0.2300;1.0000" dur="6s" repeatCount="indefinite"/></circle><rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/><path d="M300 86 V64 a14 14 0 0 1 14 -14 H506 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/><line x1="300" y1="86" x2="520" y2="86" stroke="rgb(0 0 0 / 0.12)"/><text x="410" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Sign in</text><text x="314" y="100" font-size="11" fill="#8e8e93">Email</text><rect x="314" y="104" width="192" height="28" rx="6" fill="#fff" stroke="#c7c7cc"/><text x="322" y="123" font-size="13" fill="#1c1c1e">ana@mail.com</text><text x="314" y="148" font-size="11" fill="#8e8e93">Password</text><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;-8 0;8 0;-7 0;7 0;-4 0;4 0;0 0;0 0" keyTimes="0.0000;0.2333;0.2467;0.2600;0.2733;0.2867;0.3000;0.3133;0.3267;1.0000" dur="6s" repeatCount="indefinite"/><rect x="314" y="152" width="192" height="28" rx="6" fill="#fff" stroke="#c7c7cc" stroke-width="1.5"></rect><text x="322" y="171" font-size="13" fill="#1c1c1e">••••••</text></g><rect x="314" y="206" width="192" height="28" rx="8" fill="#007aff"/><text x="410" y="225" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">Sign in</text><circle cx="430" cy="220" r="12" fill="rgb(0 0 0 / 0.15)" opacity="0"><animate attributeName="cx" values="430;430" keyTimes="0.0000;1.0000" dur="6s" repeatCount="indefinite"/><animate attributeName="cy" values="220;220" keyTimes="0.0000;1.0000" dur="6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1367;0.1500;0.2167;0.2300;1.0000" dur="6s" repeatCount="indefinite"/></circle><g class="caption" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.3800;0.4000;0.9500;0.9700;1.0000" dur="6s" repeatCount="indefinite"/><rect x="325.1" y="256" width="169.8" height="19.5" rx="3" fill="#fff4b0" stroke="#e3c34a" stroke-width="0.8"/><text x="410" y="270.0" text-anchor="middle" font-size="10.5" font-style="italic" fill="#b3261e">nothing says what went wrong</text><path d="M484.9 256.0 L498.8 178.9" fill="none" stroke="#c9a227" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="85.3" stroke-dashoffset="85.3"><animate attributeName="stroke-dashoffset" values="85.3;85.3;0;0;85.3;85.3" keyTimes="0.0000;0.3983;0.4583;0.9667;0.9683;1.0000" dur="6s" repeatCount="indefinite"/></path><polygon points="499.6,174.0 501.9,181.5 495.0,180.2" fill="#c9a227" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.4500;0.4583;0.9500;0.9583;1.0000" dur="6s" repeatCount="indefinite"/></polygon></g>
+  <text x="150" y="306" text-anchor="middle" font-size="13.5" font-weight="600" fill="#248a3d">Pass: shakes and says what&#x27;s wrong</text>
+  <text x="410" y="306" text-anchor="middle" font-size="13.5" font-weight="600" fill="#d70015">Fail: only shakes</text>
 </svg>

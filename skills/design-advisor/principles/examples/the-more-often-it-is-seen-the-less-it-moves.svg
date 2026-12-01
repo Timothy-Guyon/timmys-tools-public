@@ -1,6 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="-apple-system, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="430" viewBox="0 -130 560 430" font-family="-apple-system, Helvetica, Arial, sans-serif">
   <title>The more often it is seen, the less it moves: A calculator key pressed, animated</title>
   <desc>Animated, 4-second loop. The 7 key is tapped. Left: the key darkens and 7 shows in the display at once. Right: the 7 floats from the key to the display over 0.4 s.</desc>
+<g id="rule-band"><rect x="0" y="-130" width="560" height="130" fill="#f2f2f7"/>
+<rect x="20" y="-120" width="51.2" height="16" rx="8" fill="#e3e3e8"/><text x="45.6" y="-108" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3a3a3c">motion</text>
+<text x="20" y="-84" font-size="14" font-weight="700" fill="#1c1c1e">D226 · The more often it is seen, the less it moves</text>
+<text x="20" y="-64" font-size="12" fill="#3a3a3c">A change a person causes many times in a session, or from the keyboard, happens at</text>
+<text x="20" y="-48" font-size="12" fill="#3a3a3c">once and does not move; one caused a few times in a session moves slightly and</text>
+<text x="20" y="-32" font-size="12" fill="#3a3a3c">quickly, if at all; full motion is kept for what is met now and then, such as a</text>
+<text x="20" y="-16" font-size="12" fill="#3a3a3c">sheet or a message.</text>
+<line x1="0" y1="-0.5" x2="560" y2="-0.5" stroke="#c7c7cc"/></g>
+
+
+
+
+
   <rect width="560" height="300" fill="#ffffff"/>
   <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A calculator key pressed, animated</text>
   <!-- Pass -->

@@ -1,6 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="-apple-system, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="414" viewBox="0 -114 560 414" font-family="-apple-system, Helvetica, Arial, sans-serif">
   <title>Motion never makes a person wait: A place card rising, caught halfway by a finger, animated</title>
   <desc>Animated, 4-second loop. A finger touches the rising card halfway. Left: the card turns and follows the finger down. Right: the card keeps rising to the top and only then moves down.</desc>
+<g id="rule-band"><rect x="0" y="-114" width="560" height="114" fill="#f2f2f7"/>
+<rect x="20" y="-104" width="51.2" height="16" rx="8" fill="#e3e3e8"/><text x="45.6" y="-92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3a3a3c">motion</text>
+<text x="20" y="-68" font-size="14" font-weight="700" fill="#1c1c1e">D223 · Motion never makes a person wait</text>
+<text x="20" y="-48" font-size="12" fill="#3a3a3c">Where something on the screen is moving, the person can act on it at once: a touch</text>
+<text x="20" y="-32" font-size="12" fill="#3a3a3c">on the moving thing takes hold of it where it is now and can send it back, and a tap</text>
+<text x="20" y="-16" font-size="12" fill="#3a3a3c">elsewhere is taken then, never held until the motion ends.</text>
+<line x1="0" y1="-0.5" x2="560" y2="-0.5" stroke="#c7c7cc"/></g>
+
+
+
+
+
   <rect width="560" height="300" fill="#ffffff"/>
   <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A place card rising, caught halfway by a finger, animated</text>
   <!-- Pass -->

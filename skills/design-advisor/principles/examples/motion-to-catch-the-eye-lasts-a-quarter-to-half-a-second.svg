@@ -1,6 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="-apple-system, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="414" viewBox="0 -114 560 414" font-family="-apple-system, Helvetica, Arial, sans-serif">
   <title>Motion to catch the eye lasts a quarter to half a second: A messaging app&#x27;s new-message banner, animated</title>
   <desc>Animated, 4-second loop. Left: the banner slides down once in 0.3 s and stays still. Right: the banner wiggles every two seconds.</desc>
+<g id="rule-band"><rect x="0" y="-114" width="560" height="114" fill="#f2f2f7"/>
+<rect x="20" y="-104" width="51.2" height="16" rx="8" fill="#e3e3e8"/><text x="45.6" y="-92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3a3a3c">motion</text>
+<rect x="77.2" y="-104" width="94.6" height="16" rx="8" fill="#dbe9ff"/><text x="124.5" y="-92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0b4fa8">accessibility</text>
+<text x="20" y="-68" font-size="14" font-weight="700" fill="#1c1c1e">D217 · Motion to catch the eye lasts a quarter to half a second</text>
+<text x="20" y="-48" font-size="12" fill="#3a3a3c">Where a message must draw the eye from where it is, it moves once, for a quarter to</text>
+<text x="20" y="-32" font-size="12" fill="#3a3a3c">half a second, and then stands still; motion that lasts longer or recurs is ignored</text>
+<text x="20" y="-16" font-size="12" fill="#3a3a3c">or resented.</text>
+<line x1="0" y1="-0.5" x2="560" y2="-0.5" stroke="#c7c7cc"/></g>
+
+
+
+
+
   <rect width="560" height="300" fill="#ffffff"/>
   <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A messaging app&#x27;s new-message banner, animated</text>
   <!-- Pass -->

@@ -6,7 +6,7 @@ The claims are filed under the one of Apple's eight design principles in `top-ti
 
 ## Purpose: Make something meaningful.
 
-### The screen shows the bones
+### D1. The screen shows the bones
 
 Called for by: every screen. Cross-check: Nielsen 2, Match between the system and the real world.
 
@@ -16,7 +16,7 @@ Example, not part of the claim: A banking app's accounts screen. Pass: it lists 
 
 Picture of the example: `principles/examples/the-screen-shows-the-bones.svg`.
 
-### A new screen is walked through the seven stages
+### D2. A new screen is walked through the seven stages
 
 Called for by: new. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -24,7 +24,7 @@ Called for by: new. Cross-check: Nielsen 1, Visibility of system status.
 
 Example, not part of the claim: A parking app's new Extend button. Pass: before it is built, each of the seven questions gets a part, what happened answered by the new end time under it. Fail: the same walk-through finds no part for what happened, as the end time never changes.
 
-### On the way to the goal, or not seen
+### D3. On the way to the goal, or not seen
 
 Called for by: every screen. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -34,7 +34,7 @@ Example, not part of the claim: An airline app's fare list. Pass: the baggage li
 
 Picture of the example: `principles/examples/on-the-way-to-the-goal-or-not-seen.svg`.
 
-### Each fork offers every goal
+### D4. Each fork offers every goal
 
 Called for by: steps. Cross-check: Nielsen 2, Match between the system and the real world.
 
@@ -44,7 +44,7 @@ Example, not part of the claim: A cash machine's main menu. Pass: options read W
 
 Picture of the example: `principles/examples/each-fork-offers-every-goal.svg`.
 
-### No step away to get there
+### D5. No step away to get there
 
 Called for by: steps. Cross-check: Nielsen 2, Match between the system and the real world.
 
@@ -54,7 +54,7 @@ Example, not part of the claim: A slideshow app, for starting slide numbers at 5
 
 Picture of the example: `principles/examples/no-step-away-to-get-there.svg`.
 
-### A concept is added on evidence
+### D6. A concept is added on evidence
 
 Called for by: new. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -64,7 +64,7 @@ Example, not part of the claim: A to-do app's task details. Pass: a task's prior
 
 Picture of the example: `principles/examples/a-concept-is-added-on-evidence.svg`.
 
-### Whether it is for them, before the work
+### D7. Whether it is for them, before the work
 
 Called for by: steps. Cross-check: Nielsen 5, Error prevention.
 
@@ -76,7 +76,7 @@ Picture of the example: `principles/examples/whether-it-is-for-them-before-the-w
 
 ## Agency: Let people do things their own way.
 
-### Every action is answered at once
+### D8. Every action is answered at once
 
 Called for by: every screen. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -86,7 +86,7 @@ Example, not part of the claim: A shop's product page with an Add to Bag button.
 
 Picture of the example: `principles/examples/every-action-is-answered-at-once.svg`.
 
-### The state and the place are on the screen
+### D9. The state and the place are on the screen
 
 Called for by: every screen. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -96,7 +96,7 @@ Example, not part of the claim: A train ticket app's booking flow. Pass: a heade
 
 Picture of the example: `principles/examples/the-state-and-the-place-are-on-the-screen.svg`.
 
-### A second press does one thing
+### D10. A second press does one thing
 
 Called for by: controls. Cross-check: Nielsen 5, Error prevention.
 
@@ -106,7 +106,7 @@ Example, not part of the claim: A banking app's Send payment button. Pass: a sec
 
 Picture of the example: `principles/examples/a-second-press-does-one-thing.svg`.
 
-### Guidance in place, not an error message
+### D11. Guidance in place, not an error message
 
 Called for by: entry, errors. Cross-check: Nielsen 9, Help users recognize, diagnose, and recover from errors.
 
@@ -116,7 +116,7 @@ Example, not part of the claim: A doctor's surgery app's registration form. Pass
 
 Picture of the example: `principles/examples/guidance-in-place-not-an-error-message.svg`.
 
-### Any way a person would write it
+### D12. Any way a person would write it
 
 Called for by: entry. Cross-check: Nielsen 5, Error prevention.
 
@@ -126,7 +126,7 @@ Example, not part of the claim: A calendar app's new event time field. Pass: 3pm
 
 Picture of the example: `principles/examples/any-way-a-person-would-write-it.svg`.
 
-### A slip costs nothing
+### D13. A slip costs nothing
 
 Called for by: loses. Cross-check: Nielsen 5, Error prevention.
 
@@ -136,7 +136,7 @@ Example, not part of the claim: A notes app's editing toolbar. Pass: Done sits a
 
 Picture of the example: `principles/examples/a-slip-costs-nothing.svg`.
 
-### As it was left
+### D14. As it was left
 
 Called for by: every screen. Cross-check: Nielsen 4, Consistency and standards.
 
@@ -146,7 +146,7 @@ Example, not part of the claim: A recipe app's saved recipe. Pass: Edit opens th
 
 Picture of the example: `principles/examples/as-it-was-left.svg`.
 
-### A place is kept across an interruption
+### D15. A place is kept across an interruption
 
 Called for by: steps, entry. Cross-check: Nielsen 3, User control and freedom.
 
@@ -156,7 +156,7 @@ Example, not part of the claim: A mail app's half-written reply. Pass: after a p
 
 Picture of the example: `principles/examples/a-place-is-kept-across-an-interruption.svg`.
 
-### Before a constraint, no distinction
+### D16. Before a constraint, no distinction
 
 Called for by: entry. Cross-check: Nielsen 5, Error prevention.
 
@@ -166,7 +166,7 @@ Example, not part of the claim: A mail app's Attach Photo button. Pass: any phot
 
 Picture of the example: `principles/examples/before-a-constraint-no-distinction.svg`.
 
-### A constraint is seen before the tap
+### D17. A constraint is seen before the tap
 
 Called for by: controls. Cross-check: Nielsen 5, Error prevention.
 
@@ -176,7 +176,7 @@ Example, not part of the claim: A train ticket app's date calendar. Pass: dates 
 
 Picture of the example: `principles/examples/a-constraint-is-seen-before-the-tap.svg`.
 
-### A reminder has a signal and a message
+### D18. A reminder has a signal and a message
 
 Called for by: pushes. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -186,7 +186,7 @@ Example, not part of the claim: A pharmacy app that reminds about medicine. Pass
 
 Picture of the example: `principles/examples/a-reminder-has-a-signal-and-a-message.svg`.
 
-### Sequences differ from the start
+### D19. Sequences differ from the start
 
 Called for by: steps. Cross-check: Nielsen 5, Error prevention.
 
@@ -196,7 +196,7 @@ Example, not part of the claim: A messaging app's compose screen. Pass: Schedule
 
 Picture of the example: `principles/examples/sequences-differ-from-the-start.svg`.
 
-### Lookalikes sit apart
+### D20. Lookalikes sit apart
 
 Called for by: controls. Cross-check: Nielsen 5, Error prevention.
 
@@ -206,7 +206,7 @@ Example, not part of the claim: A video call app's bottom bar. Pass: Mute is a m
 
 Picture of the example: `principles/examples/lookalikes-sit-apart.svg`.
 
-### No modes, or the mode shown
+### D21. No modes, or the mode shown
 
 Called for by: controls. Cross-check: Nielsen 5, Error prevention.
 
@@ -216,7 +216,7 @@ Example, not part of the claim: A drawing app's canvas. Pass: with the eraser ch
 
 Picture of the example: `principles/examples/no-modes-or-the-mode-shown.svg`.
 
-### Two quantities, two shapes
+### D22. Two quantities, two shapes
 
 Called for by: entry, numbers. Cross-check: Nielsen 5, Error prevention.
 
@@ -226,7 +226,7 @@ Example, not part of the claim: An oven app's cook screen. Pass: the temperature
 
 Picture of the example: `principles/examples/two-quantities-two-shapes.svg`.
 
-### The answer names what was acted on
+### D23. The answer names what was acted on
 
 Called for by: controls. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -236,7 +236,7 @@ Example, not part of the claim: A cloud drive's Delete action. Pass: a bar reads
 
 Picture of the example: `principles/examples/the-answer-names-what-was-acted-on.svg`.
 
-### Undo before friction
+### D24. Undo before friction
 
 Called for by: loses. Cross-check: Nielsen 3, User control and freedom.
 
@@ -246,7 +246,7 @@ Example, not part of the claim: A photo app's Delete button. Pass: the photo goe
 
 Picture of the example: `principles/examples/undo-before-friction.svg`.
 
-### A confirmation shows the thing, not only the act
+### D25. A confirmation shows the thing, not only the act
 
 Called for by: loses. Cross-check: Nielsen 5, Error prevention.
 
@@ -256,7 +256,7 @@ Example, not part of the claim: A contacts app, where deleting asks first. Pass:
 
 Picture of the example: `principles/examples/a-confirmation-shows-the-thing-not-only-the-act.svg`.
 
-### A confirmation is read only when it surprises
+### D26. A confirmation is read only when it surprises
 
 Called for by: loses. Cross-check: Nielsen 5, Error prevention.
 
@@ -266,7 +266,7 @@ Example, not part of the claim: A spreadsheet app's Close Window, which always a
 
 Picture of the example: `principles/examples/a-confirmation-is-read-only-when-it-surprises.svg`.
 
-### Two guards of different kinds
+### D27. Two guards of different kinds
 
 Called for by: loses. Cross-check: Nielsen 5, Error prevention.
 
@@ -276,7 +276,7 @@ Example, not part of the claim: A cloud drive's folder list. Pass: Delete Folder
 
 Picture of the example: `principles/examples/two-guards-of-different-kinds.svg`.
 
-### An entry far from the usual is queried
+### D28. An entry far from the usual is queried
 
 Called for by: entry. Cross-check: Nielsen 5, Error prevention.
 
@@ -286,7 +286,7 @@ Example, not part of the claim: A taxi app's tip screen. Pass: a 200% tip asks T
 
 Picture of the example: `principles/examples/an-entry-far-from-the-usual-is-queried.svg`.
 
-### An error more than one person makes is the screen's
+### D29. An error more than one person makes is the screen's
 
 Called for by: entry, errors. Cross-check: Nielsen 9, Help users recognize, diagnose, and recover from errors.
 
@@ -296,7 +296,7 @@ Example, not part of the claim: A cinema ticket app's seat map, where many buyer
 
 Picture of the example: `principles/examples/an-error-more-than-one-person-makes-is-the-screen-s.svg`.
 
-### No order the task does not have
+### D30. No order the task does not have
 
 Called for by: steps, entry. Cross-check: Nielsen 3, User control and freedom.
 
@@ -306,7 +306,7 @@ Example, not part of the claim: A hotel booking's guest form, whose fields have 
 
 Picture of the example: `principles/examples/no-order-the-task-does-not-have.svg`.
 
-### A skipped step stays open
+### D31. A skipped step stays open
 
 Called for by: steps. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -316,7 +316,7 @@ Example, not part of the claim: A tax filing app's checklist. Pass: the skipped 
 
 Picture of the example: `principles/examples/a-skipped-step-stays-open.svg`.
 
-### The difficult part is one part
+### D32. The difficult part is one part
 
 Called for by: loses. Cross-check: Nielsen 5, Error prevention.
 
@@ -326,7 +326,7 @@ Example, not part of the claim: A phone's Settings app, where erasing is made ha
 
 Picture of the example: `principles/examples/the-difficult-part-is-one-part.svg`.
 
-### Over the screen, not in its place
+### D33. Over the screen, not in its place
 
 Called for by: covers. Cross-check: Nielsen 3, User control and freedom.
 
@@ -336,7 +336,7 @@ Example, not part of the claim: A taxi app's map of nearby cars. Pass: tapping a
 
 Picture of the example: `principles/examples/over-the-screen-not-in-its-place.svg`.
 
-### The answer lands at the tap
+### D34. The answer lands at the tap
 
 Called for by: controls. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -346,7 +346,7 @@ Example, not part of the claim: A clothing shop app's product page. Pass: after 
 
 Picture of the example: `principles/examples/the-answer-lands-at-the-tap.svg`.
 
-### Guidance comes as the entry is made
+### D35. Guidance comes as the entry is made
 
 Called for by: entry, errors. Cross-check: Nielsen 9, Help users recognize, diagnose, and recover from errors.
 
@@ -356,7 +356,7 @@ Example, not part of the claim: An airline app's passenger form. Pass: a passpor
 
 Picture of the example: `principles/examples/guidance-comes-as-the-entry-is-made.svg`.
 
-### An interruption only where something would be lost
+### D36. An interruption only where something would be lost
 
 Called for by: errors, covers. Cross-check: Nielsen 9, Help users recognize, diagnose, and recover from errors.
 
@@ -366,7 +366,7 @@ Example, not part of the claim: A car insurance claim form. Pass: a missing poli
 
 Picture of the example: `principles/examples/an-interruption-only-where-something-would-be-lost.svg`.
 
-### A wait can be abandoned
+### D37. A wait can be abandoned
 
 Called for by: wait. Cross-check: Nielsen 3, User control and freedom.
 
@@ -376,7 +376,7 @@ Example, not part of the claim: A video streaming app's film download. Pass: a C
 
 Picture of the example: `principles/examples/a-wait-can-be-abandoned.svg`.
 
-### Free while waiting
+### D38. Free while waiting
 
 Called for by: wait. Cross-check: Nielsen 7, Flexibility and efficiency of use.
 
@@ -386,7 +386,7 @@ Example, not part of the claim: A podcast app's episode download. Pass: while it
 
 Picture of the example: `principles/examples/free-while-waiting.svg`.
 
-### Something to read before everything is ready
+### D39. Something to read before everything is ready
 
 Called for by: wait. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -396,7 +396,7 @@ Example, not part of the claim: A news app's front page. Pass: headlines from th
 
 Picture of the example: `principles/examples/something-to-read-before-everything-is-ready.svg`.
 
-### A wait sits between steps
+### D40. A wait sits between steps
 
 Called for by: wait, steps. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -406,7 +406,7 @@ Example, not part of the claim: A hotel booking's search form, where availabilit
 
 Picture of the example: `principles/examples/a-wait-sits-between-steps.svg`.
 
-### A fault is not theirs to diagnose
+### D41. A fault is not theirs to diagnose
 
 Called for by: errors, wait. Cross-check: Nielsen 9, Help users recognize, diagnose, and recover from errors.
 
@@ -416,7 +416,7 @@ Example, not part of the claim: A video call app's dropped call. Pass: it reads 
 
 Picture of the example: `principles/examples/a-fault-is-not-theirs-to-diagnose.svg`.
 
-### The loose end is the app's
+### D42. The loose end is the app's
 
 Called for by: steps. Cross-check: Nielsen 5, Error prevention.
 
@@ -426,7 +426,7 @@ Example, not part of the claim: A car-sharing app's End Rental button. Pass: end
 
 Picture of the example: `principles/examples/the-loose-end-is-the-app-s.svg`.
 
-### A mode lets go by itself
+### D43. A mode lets go by itself
 
 Called for by: controls. Cross-check: Nielsen 3, User control and freedom.
 
@@ -436,7 +436,7 @@ Example, not part of the claim: A phone keyboard's Shift key. Pass: Shift capita
 
 Picture of the example: `principles/examples/a-mode-lets-go-by-itself.svg`.
 
-### The user's own mark
+### D44. The user's own mark
 
 Called for by: list. Cross-check: Nielsen 3, User control and freedom.
 
@@ -446,7 +446,7 @@ Example, not part of the claim: A shopping list app's list. Pass: tapping an ite
 
 Picture of the example: `principles/examples/the-user-s-own-mark.svg`.
 
-### The screen holds still
+### D45. The screen holds still
 
 Called for by: every screen. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -456,7 +456,7 @@ Example, not part of the claim: A to-do app's list. Pass: ticking a task strikes
 
 Picture of the example: `principles/examples/the-screen-holds-still.svg`.
 
-### A choice is not hurried
+### D46. A choice is not hurried
 
 Called for by: list. Cross-check: Nielsen 3, User control and freedom.
 
@@ -466,7 +466,7 @@ Example, not part of the claim: A streaming service's plan picker. Pass: the thr
 
 Picture of the example: `principles/examples/a-choice-is-not-hurried.svg`.
 
-### A way out in sight
+### D47. A way out in sight
 
 Called for by: covers. Cross-check: Nielsen 3, User control and freedom.
 
@@ -476,7 +476,7 @@ Example, not part of the claim: A news app's full-screen video, which covers the
 
 Picture of the example: `principles/examples/a-way-out-in-sight.svg`.
 
-### An empty place says why
+### D48. An empty place says why
 
 Called for by: list. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -486,7 +486,7 @@ Example, not part of the claim: A library app's Holds tab. Pass: when empty it r
 
 Picture of the example: `principles/examples/an-empty-place-says-why.svg`.
 
-### The default is never the loss
+### D49. The default is never the loss
 
 Called for by: loses. Cross-check: Nielsen 5, Error prevention.
 
@@ -496,7 +496,7 @@ Example, not part of the claim: A password manager's Delete Vault prompt. Pass: 
 
 Picture of the example: `principles/examples/the-default-is-never-the-loss.svg`.
 
-### One place, one gesture
+### D50. One place, one gesture
 
 Called for by: controls, motion. Cross-check: Nielsen 5, Error prevention.
 
@@ -506,7 +506,7 @@ Example, not part of the claim: A shop's carousel of product cards that swipes s
 
 Picture of the example: `principles/examples/one-place-one-gesture.svg`.
 
-### Nothing plays without a way to stop it
+### D51. Nothing plays without a way to stop it
 
 Called for by: sound. Cross-check: Nielsen 3, User control and freedom.
 
@@ -516,7 +516,7 @@ Example, not part of the claim: A news feed with videos. Pass: each video plays 
 
 Picture of the example: `principles/examples/nothing-plays-without-a-way-to-stop-it.svg`.
 
-### A time limit is the person's to lengthen
+### D52. A time limit is the person's to lengthen
 
 Called for by: wait. Cross-check: Nielsen 3, User control and freedom.
 
@@ -526,7 +526,7 @@ Example, not part of the claim: A banking app that signs out after five minutes 
 
 Picture of the example: `principles/examples/a-time-limit-is-the-person-s-to-lengthen.svg`.
 
-### What moves on its own can be stopped
+### D53. What moves on its own can be stopped
 
 Called for by: motion. Cross-check: Nielsen 3, User control and freedom.
 
@@ -536,7 +536,7 @@ Example, not part of the claim: A shopping app's home screen with a carousel of 
 
 Picture of the example: `principles/examples/what-moves-on-its-own-can-be-stopped.svg`.
 
-### What the app pushes in can wait
+### D54. What the app pushes in can wait
 
 Called for by: pushes. Cross-check: Nielsen 3, User control and freedom.
 
@@ -546,7 +546,7 @@ Example, not part of the claim: A share trading app that drops market headlines 
 
 Picture of the example: `principles/examples/what-the-app-pushes-in-can-wait.svg`.
 
-### A tap acts when the finger lifts
+### D55. A tap acts when the finger lifts
 
 Called for by: controls. Cross-check: Nielsen 3, User control and freedom.
 
@@ -556,7 +556,7 @@ Example, not part of the claim: A video call app's End call button. Pass: pressi
 
 Picture of the example: `principles/examples/a-tap-acts-when-the-finger-lifts.svg`.
 
-### Typed stays typed
+### D56. Typed stays typed
 
 Called for by: entry. Cross-check: Nielsen 3, User control and freedom.
 
@@ -566,7 +566,7 @@ Example, not part of the claim: A messaging app's new contact form. Pass: the su
 
 Picture of the example: `principles/examples/typed-stays-typed.svg`.
 
-### A limit is told, never cut
+### D57. A limit is told, never cut
 
 Called for by: entry. Cross-check: Nielsen 5, Error prevention.
 
@@ -576,7 +576,7 @@ Example, not part of the claim: A marketplace app's item description, limited to
 
 Picture of the example: `principles/examples/a-limit-is-told-never-cut.svg`.
 
-### Checked by sight, not typed twice
+### D58. Checked by sight, not typed twice
 
 Called for by: entry. Cross-check: Nielsen 5, Error prevention.
 
@@ -586,7 +586,7 @@ Example, not part of the claim: A streaming app's new-password screen. Pass: one
 
 Picture of the example: `principles/examples/checked-by-sight-not-typed-twice.svg`.
 
-### Only what the person can fix is told at the entry
+### D59. Only what the person can fix is told at the entry
 
 Called for by: errors. Cross-check: Nielsen 9, Help users recognize, diagnose, and recover from errors.
 
@@ -596,7 +596,7 @@ Example, not part of the claim: A car-sharing app's sign-up, open only to driver
 
 Picture of the example: `principles/examples/only-what-the-person-can-fix-is-told-at-the-entry.svg`.
 
-### Back is in sight and loses nothing
+### D60. Back is in sight and loses nothing
 
 Called for by: steps. Cross-check: Nielsen 3, User control and freedom.
 
@@ -606,7 +606,7 @@ Example, not part of the claim: A train booking app's three-step purchase. Pass:
 
 Picture of the example: `principles/examples/back-is-in-sight-and-loses-nothing.svg`.
 
-### A change from the review returns to the review
+### D61. A change from the review returns to the review
 
 Called for by: steps. Cross-check: Nielsen 3, User control and freedom.
 
@@ -616,7 +616,7 @@ Example, not part of the claim: A furniture shop's order review. Pass: Change be
 
 Picture of the example: `principles/examples/a-change-from-the-review-returns-to-the-review.svg`.
 
-### Where it was sent is shown, and it can be sent again
+### D62. Where it was sent is shown, and it can be sent again
 
 Called for by: account. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -626,7 +626,7 @@ Example, not part of the claim: A food delivery app's sign-up code by text. Pass
 
 Picture of the example: `principles/examples/where-it-was-sent-is-shown-and-it-can-be-sent-again.svg`.
 
-### What is about the person can be changed by them
+### D63. What is about the person can be changed by them
 
 Called for by: account. Cross-check: Nielsen 3, User control and freedom.
 
@@ -636,7 +636,7 @@ Example, not part of the claim: A ride-hailing app's profile. Pass: the name dri
 
 Picture of the example: `principles/examples/what-is-about-the-person-can-be-changed-by-them.svg`.
 
-### A long task opens on its parts
+### D64. A long task opens on its parts
 
 Called for by: steps. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -646,7 +646,7 @@ Example, not part of the claim: A moving-house app that switches the energy, the
 
 Picture of the example: `principles/examples/a-long-task-opens-on-its-parts.svg`.
 
-### Easy questions before hard ones
+### D65. Easy questions before hard ones
 
 Called for by: steps, entry. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -656,7 +656,7 @@ Example, not part of the claim: A mortgage app's application. Pass: it opens on 
 
 Picture of the example: `principles/examples/easy-questions-before-hard-ones.svg`.
 
-### The rules for an entry are shown before it and ticked as met
+### D66. The rules for an entry are shown before it and ticked as met
 
 Called for by: entry. Cross-check: Nielsen 5, Error prevention.
 
@@ -666,7 +666,7 @@ Example, not part of the claim: A games console app's username field, which take
 
 Picture of the example: `principles/examples/the-rules-for-an-entry-are-shown-before-it-and-ticked-as-met.svg`.
 
-### The keyboard covers nothing being worked on
+### D67. The keyboard covers nothing being worked on
 
 Called for by: entry. Cross-check: Nielsen 6, Recognition rather than recall.
 
@@ -676,7 +676,7 @@ Example, not part of the claim: A parking app's number plate field. Pass: as the
 
 Picture of the example: `principles/examples/the-keyboard-covers-nothing-being-worked-on.svg`.
 
-### What the finger sets stays in sight
+### D68. What the finger sets stays in sight
 
 Called for by: controls, motion. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -686,7 +686,7 @@ Example, not part of the claim: A photo editor's Exposure slider, marked in step
 
 Picture of the example: `principles/examples/what-the-finger-sets-stays-in-sight.svg`.
 
-### A correction holds
+### D69. A correction holds
 
 Called for by: generated. Cross-check: Nielsen 3, User control and freedom.
 
@@ -696,7 +696,7 @@ Example, not part of the claim: A photo app's face labels. Pass: after the perso
 
 Picture of the example: `principles/examples/a-correction-holds.svg`.
 
-### The keyboard comes when it is asked for
+### D70. The keyboard comes when it is asked for
 
 Called for by: entry. Cross-check: Nielsen 7, Flexibility and efficiency of use.
 
@@ -706,7 +706,7 @@ Example, not part of the claim: A hotel booking app's search screen, with a dest
 
 Picture of the example: `principles/examples/the-keyboard-comes-when-it-is-asked-for.svg`.
 
-### A swipe that loses something waits for the lift
+### D71. A swipe that loses something waits for the lift
 
 Called for by: motion, loses. Cross-check: Nielsen 3, User control and freedom.
 
@@ -718,7 +718,7 @@ Picture of the example: `principles/examples/a-swipe-that-loses-something-waits-
 
 ## Responsibility: Act in people’s best interest.
 
-### A block is kept for serious mistakes, and kept light
+### D72. A block is kept for serious mistakes, and kept light
 
 Called for by: loses. Cross-check: Nielsen 5, Error prevention.
 
@@ -728,7 +728,7 @@ Example, not part of the claim: A photo editor's Close button with unsaved edits
 
 Picture of the example: `principles/examples/a-block-is-kept-for-serious-mistakes-and-kept-light.svg`.
 
-### What the app filled in looks like the app's
+### D73. What the app filled in looks like the app's
 
 Called for by: generated, entry. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -738,7 +738,7 @@ Example, not part of the claim: A map app's location dot. Pass: when GPS is lost
 
 Picture of the example: `principles/examples/what-the-app-filled-in-looks-like-the-app-s.svg`.
 
-### Getting in asks nothing to be remembered
+### D74. Getting in asks nothing to be remembered
 
 Called for by: account. Cross-check: Nielsen 6, Recognition rather than recall.
 
@@ -748,7 +748,7 @@ Example, not part of the claim: A water company app's sign-in. Pass: Sign in wit
 
 Picture of the example: `principles/examples/getting-in-asks-nothing-to-be-remembered.svg`.
 
-### Nothing flashes more than three times a second
+### D75. Nothing flashes more than three times a second
 
 Called for by: motion. Cross-check: Nielsen 5, Error prevention.
 
@@ -758,7 +758,7 @@ Example, not part of the claim: A weather app's severe storm alert. Pass: the al
 
 Picture of the example: `principles/examples/nothing-flashes-more-than-three-times-a-second.svg`.
 
-### Only what is needed is asked
+### D76. Only what is needed is asked
 
 Called for by: entry. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -768,7 +768,7 @@ Example, not part of the claim: A pizza delivery app's checkout. Pass: it asks f
 
 Picture of the example: `principles/examples/only-what-is-needed-is-asked.svg`.
 
-### Why it is asked is said
+### D77. Why it is asked is said
 
 Called for by: entry. Cross-check: Nielsen 10, Help and documentation.
 
@@ -778,7 +778,7 @@ Example, not part of the claim: A pharmacy app's sign-up, which asks for a mobil
 
 Picture of the example: `principles/examples/why-it-is-asked-is-said.svg`.
 
-### A finished task leaves a receipt
+### D78. A finished task leaves a receipt
 
 Called for by: steps. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -788,7 +788,7 @@ Example, not part of the claim: A concert ticket app's purchase. Pass: the end s
 
 Picture of the example: `principles/examples/a-finished-task-leaves-a-receipt.svg`.
 
-### What it takes is said before it starts
+### D79. What it takes is said before it starts
 
 Called for by: steps. Cross-check: Nielsen 10, Help and documentation.
 
@@ -798,7 +798,7 @@ Example, not part of the claim: A bank app's open-an-account flow. Pass: the fir
 
 Picture of the example: `principles/examples/what-it-takes-is-said-before-it-starts.svg`.
 
-### Use before an account
+### D80. Use before an account
 
 Called for by: account. Cross-check: Nielsen 7, Flexibility and efficiency of use.
 
@@ -808,7 +808,7 @@ Example, not part of the claim: A recipe app. Pass: recipes open and can be read
 
 Picture of the example: `principles/examples/use-before-an-account.svg`.
 
-### Consent is asked, not assumed
+### D81. Consent is asked, not assumed
 
 Called for by: account. Cross-check: Nielsen 3, User control and freedom.
 
@@ -818,7 +818,7 @@ Example, not part of the claim: A weather app's first launch, where location cou
 
 Picture of the example: `principles/examples/consent-is-asked-not-assumed.svg`.
 
-### Hidden where others may see
+### D82. Hidden where others may see
 
 Called for by: account. Cross-check: Nielsen 5, Error prevention.
 
@@ -828,7 +828,7 @@ Example, not part of the claim: A banking app's card details. Pass: the number s
 
 Picture of the example: `principles/examples/hidden-where-others-may-see.svg`.
 
-### A fast way out where being seen could harm
+### D83. A fast way out where being seen could harm
 
 Called for by: account. Cross-check: Nielsen 3, User control and freedom.
 
@@ -838,7 +838,7 @@ Example, not part of the claim: A sexual health clinic's booking app. Pass: an E
 
 Picture of the example: `principles/examples/a-fast-way-out-where-being-seen-could-harm.svg`.
 
-### Every option offered is carried out
+### D84. Every option offered is carried out
 
 Called for by: settings. Cross-check: Nielsen 5, Error prevention.
 
@@ -848,7 +848,7 @@ Example, not part of the claim: A dentist's booking app, whose Send reminders by
 
 Picture of the example: `principles/examples/every-option-offered-is-carried-out.svg`.
 
-### Asked before anything private is sent where others may read it
+### D85. Asked before anything private is sent where others may read it
 
 Called for by: account, pushes. Cross-check: Nielsen 5, Error prevention.
 
@@ -858,7 +858,7 @@ Example, not part of the claim: A pharmacy app that texts when a prescription is
 
 Picture of the example: `principles/examples/asked-before-anything-private-is-sent-where-others-may-read-it.svg`.
 
-### A tap that leaves, downloads or needs a sign-in says so in its words
+### D86. A tap that leaves, downloads or needs a sign-in says so in its words
 
 Called for by: navigation. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -868,7 +868,7 @@ Example, not part of the claim: An energy supplier's app, on the bill screen. Pa
 
 Picture of the example: `principles/examples/a-tap-that-leaves-downloads-or-needs-a-sign-in-says-so-in-its-words.svg`.
 
-### Nothing about the person is guessed
+### D87. Nothing about the person is guessed
 
 Called for by: entry. Cross-check: Nielsen 2, Match between the system and the real world.
 
@@ -878,7 +878,7 @@ Example, not part of the claim: A family holiday booking app, adding a child to 
 
 Picture of the example: `principles/examples/nothing-about-the-person-is-guessed.svg`.
 
-### An account made in the app can be ended in the app
+### D88. An account made in the app can be ended in the app
 
 Called for by: account. Cross-check: Nielsen 3, User control and freedom.
 
@@ -888,7 +888,7 @@ Example, not part of the claim: A photo printing app's Account screen. Pass: Del
 
 Picture of the example: `principles/examples/an-account-made-in-the-app-can-be-ended-in-the-app.svg`.
 
-### A guess is shown only as sure as it is
+### D89. A guess is shown only as sure as it is
 
 Called for by: generated. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -898,7 +898,7 @@ Example, not part of the claim: A banking app's spending categories. Pass: a cha
 
 Picture of the example: `principles/examples/a-guess-is-shown-only-as-sure-as-it-is.svg`.
 
-### A suggestion's reason is what the person did
+### D90. A suggestion's reason is what the person did
 
 Called for by: generated. Cross-check: Nielsen 2, Match between the system and the real world.
 
@@ -908,7 +908,7 @@ Example, not part of the claim: A podcast app's suggestion row. Pass: it reads B
 
 Picture of the example: `principles/examples/a-suggestion-s-reason-is-what-the-person-did.svg`.
 
-### The app does not delete or spend on its own
+### D91. The app does not delete or spend on its own
 
 Called for by: generated, loses. Cross-check: Nielsen 5, Error prevention.
 
@@ -918,7 +918,7 @@ Example, not part of the claim: An email app's suggested reply. Pass: it puts So
 
 Picture of the example: `principles/examples/the-app-does-not-delete-or-spend-on-its-own.svg`.
 
-### What a feature does poorly is told before and as it happens
+### D92. What a feature does poorly is told before and as it happens
 
 Called for by: generated. Cross-check: Nielsen 10, Help and documentation.
 
@@ -928,7 +928,7 @@ Example, not part of the claim: A document scanner app in a dim room. Pass: the 
 
 Picture of the example: `principles/examples/what-a-feature-does-poorly-is-told-before-and-as-it-happens.svg`.
 
-### What the app works out could be true
+### D93. What the app works out could be true
 
 Called for by: generated, numbers. Cross-check: Nielsen 5, Error prevention.
 
@@ -938,7 +938,7 @@ Example, not part of the claim: A household budgeting app's suggested monthly fo
 
 Picture of the example: `principles/examples/what-the-app-works-out-could-be-true.svg`.
 
-### An answer the app made can be checked where it stands
+### D94. An answer the app made can be checked where it stands
 
 Called for by: generated. Cross-check: Nielsen 10, Help and documentation.
 
@@ -950,7 +950,7 @@ Picture of the example: `principles/examples/an-answer-the-app-made-can-be-check
 
 ## Familiarity: Build on what people know.
 
-### Signified, not labelled after
+### D95. Signified, not labelled after
 
 Called for by: every screen. Cross-check: Nielsen 6, Recognition rather than recall.
 
@@ -960,7 +960,7 @@ Example, not part of the claim: A voice memo app's recordings list. Pass: a Shar
 
 Picture of the example: `principles/examples/signified-not-labelled-after.svg`.
 
-### The platform's way for a control
+### D96. The platform's way for a control
 
 Called for by: every screen. Cross-check: Nielsen 4, Consistency and standards.
 
@@ -970,7 +970,7 @@ Example, not part of the claim: A photo app's single-photo view. Pass: a pinch z
 
 Picture of the example: `principles/examples/the-platform-s-way-for-a-control.svg`.
 
-### Found again as it was kept
+### D97. Found again as it was kept
 
 Called for by: list. Cross-check: Nielsen 6, Recognition rather than recall.
 
@@ -980,7 +980,7 @@ Example, not part of the claim: A notes app's search field. Pass: a note titled 
 
 Picture of the example: `principles/examples/found-again-as-it-was-kept.svg`.
 
-### Stays where it was learned
+### D98. Stays where it was learned
 
 Called for by: change. Cross-check: Nielsen 4, Consistency and standards.
 
@@ -990,7 +990,7 @@ Example, not part of the claim: A phone dialer's Call button. Pass: after an upd
 
 Picture of the example: `principles/examples/stays-where-it-was-learned.svg`.
 
-### A direction that is a point of view gets a word
+### D99. A direction that is a point of view gets a word
 
 Called for by: controls. Cross-check: Nielsen 2, Match between the system and the real world.
 
@@ -1000,7 +1000,7 @@ Example, not part of the claim: A calendar app's week header, where an arrow can
 
 Picture of the example: `principles/examples/a-direction-that-is-a-point-of-view-gets-a-word.svg`.
 
-### A direction is named by the flow, not by a side
+### D100. A direction is named by the flow, not by a side
 
 Called for by: controls. Cross-check: Nielsen 2, Match between the system and the real world.
 
@@ -1010,7 +1010,7 @@ Example, not part of the claim: A mail app's message screen. Pass: Back sits at 
 
 Picture of the example: `principles/examples/a-direction-is-named-by-the-flow-not-by-a-side.svg`.
 
-### Same job, same place on every screen
+### D101. Same job, same place on every screen
 
 Called for by: every screen. Cross-check: Nielsen 4, Consistency and standards.
 
@@ -1020,7 +1020,7 @@ Example, not part of the claim: A shop's four-step checkout. Pass: Continue is a
 
 Picture of the example: `principles/examples/same-job-same-place-on-every-screen.svg`.
 
-### One reading, or the convention's
+### D102. One reading, or the convention's
 
 Called for by: every screen. Cross-check: Nielsen 4, Consistency and standards.
 
@@ -1030,7 +1030,7 @@ Example, not part of the claim: A smart lights app's lamp control. Pass: it uses
 
 Picture of the example: `principles/examples/one-reading-or-the-convention-s.svg`.
 
-### Alike in look, alike in kind
+### D103. Alike in look, alike in kind
 
 Called for by: every screen. Cross-check: Nielsen 4, Consistency and standards.
 
@@ -1040,7 +1040,7 @@ Example, not part of the claim: A music app's now-playing screen. Pass: Like and
 
 Picture of the example: `principles/examples/alike-in-look-alike-in-kind.svg`.
 
-### A value of a known kind gets its own control
+### D104. A value of a known kind gets its own control
 
 Called for by: entry. Cross-check: Nielsen 5, Error prevention.
 
@@ -1050,7 +1050,7 @@ Example, not part of the claim: A dentist booking app's appointment form. Pass: 
 
 Picture of the example: `principles/examples/a-value-of-a-known-kind-gets-its-own-control.svg`.
 
-### Words the reader already has
+### D105. Words the reader already has
 
 Called for by: every screen. Cross-check: Nielsen 2, Match between the system and the real world.
 
@@ -1060,7 +1060,7 @@ Example, not part of the claim: A video streaming app's sign-in prompt. Pass: it
 
 Picture of the example: `principles/examples/words-the-reader-already-has.svg`.
 
-### A meaning's colour is one of the four
+### D106. A meaning's colour is one of the four
 
 Called for by: colour. Cross-check: Nielsen 4, Consistency and standards.
 
@@ -1070,7 +1070,7 @@ Example, not part of the claim: A weather app's warnings map. Pass: warnings are
 
 Picture of the example: `principles/examples/a-meaning-s-colour-is-one-of-the-four.svg`.
 
-### Red means wrong and nothing else
+### D107. Red means wrong and nothing else
 
 Called for by: colour, errors. Cross-check: Nielsen 9, Help users recognize, diagnose, and recover from errors.
 
@@ -1080,7 +1080,7 @@ Example, not part of the claim: A utility bill app's account page. Pass: red app
 
 Picture of the example: `principles/examples/red-means-wrong-and-nothing-else.svg`.
 
-### One name per thing
+### D108. One name per thing
 
 Called for by: every screen. Cross-check: Nielsen 4, Consistency and standards.
 
@@ -1090,7 +1090,7 @@ Example, not part of the claim: A recipe app's saved recipes. Pass: they are cal
 
 Picture of the example: `principles/examples/one-name-per-thing.svg`.
 
-### The machine's objects stay inside
+### D109. The machine's objects stay inside
 
 Called for by: every screen. Cross-check: Nielsen 2, Match between the system and the real world.
 
@@ -1100,7 +1100,7 @@ Example, not part of the claim: A notes app's note menu. Pass: it offers Move to
 
 Picture of the example: `principles/examples/the-machine-s-objects-stay-inside.svg`.
 
-### An exception is never learned
+### D110. An exception is never learned
 
 Called for by: controls. Cross-check: Nielsen 4, Consistency and standards.
 
@@ -1110,7 +1110,7 @@ Example, not part of the claim: A messaging app's long-press. Pass: long-press o
 
 Picture of the example: `principles/examples/an-exception-is-never-learned.svg`.
 
-### One gesture per kind of act
+### D111. One gesture per kind of act
 
 Called for by: controls. Cross-check: Nielsen 4, Consistency and standards.
 
@@ -1120,7 +1120,7 @@ Example, not part of the claim: A music app's lists. Pass: a swipe left removes 
 
 Picture of the example: `principles/examples/one-gesture-per-kind-of-act.svg`.
 
-### What the last app taught holds here
+### D112. What the last app taught holds here
 
 Called for by: new. Cross-check: Nielsen 4, Consistency and standards.
 
@@ -1130,7 +1130,7 @@ Example, not part of the claim: A new camera app for people used to the phone's 
 
 Picture of the example: `principles/examples/what-the-last-app-taught-holds-here.svg`.
 
-### A picture alone only where it is known
+### D113. A picture alone only where it is known
 
 Called for by: controls. Cross-check: Nielsen 6, Recognition rather than recall.
 
@@ -1140,7 +1140,7 @@ Example, not part of the claim: A smart lights app's bottom bar. Pass: a bulb ic
 
 Picture of the example: `principles/examples/a-picture-alone-only-where-it-is-known.svg`.
 
-### Verbs act, nouns choose
+### D114. Verbs act, nouns choose
 
 Called for by: controls. Cross-check: Nielsen 2, Match between the system and the real world.
 
@@ -1150,7 +1150,7 @@ Example, not part of the claim: A parcel tracking app's delivery page. Pass: the
 
 Picture of the example: `principles/examples/verbs-act-nouns-choose.svg`.
 
-### A field's size says how much goes in
+### D115. A field's size says how much goes in
 
 Called for by: entry. Cross-check: Nielsen 6, Recognition rather than recall.
 
@@ -1160,7 +1160,7 @@ Example, not part of the claim: A dentist booking app's patient form. Pass: Reas
 
 Picture of the example: `principles/examples/a-field-s-size-says-how-much-goes-in.svg`.
 
-### An unusual word or short form is explained where it stands
+### D116. An unusual word or short form is explained where it stands
 
 Called for by: text. Cross-check: Nielsen 2, Match between the system and the real world.
 
@@ -1170,7 +1170,7 @@ Example, not part of the claim: A mortgage app's offer screen showing APR 5.9%. 
 
 Picture of the example: `principles/examples/an-unusual-word-or-short-form-is-explained-where-it-stands.svg`.
 
-### In the order of its source
+### D117. In the order of its source
 
 Called for by: entry. Cross-check: Nielsen 2, Match between the system and the real world.
 
@@ -1180,7 +1180,7 @@ Example, not part of the claim: A shop's card form at checkout. Pass: card numbe
 
 Picture of the example: `principles/examples/in-the-order-of-its-source.svg`.
 
-### Numbers and times in the person's own form
+### D118. Numbers and times in the person's own form
 
 Called for by: numbers. Cross-check: Nielsen 2, Match between the system and the real world.
 
@@ -1192,7 +1192,7 @@ Picture of the example: `principles/examples/numbers-and-times-in-the-person-s-o
 
 ## Flexibility: Adapt to diverse contexts and needs.
 
-### The practised hand is not slowed
+### D119. The practised hand is not slowed
 
 Called for by: controls. Cross-check: Nielsen 7, Flexibility and efficiency of use.
 
@@ -1202,7 +1202,7 @@ Example, not part of the claim: A to-do app's task list. Pass: ticking a task st
 
 Picture of the example: `principles/examples/the-practised-hand-is-not-slowed.svg`.
 
-### Type and contrast are the person's
+### D120. Type and contrast are the person's
 
 Called for by: every screen. Cross-check: Nielsen 4, Consistency and standards.
 
@@ -1212,7 +1212,7 @@ Example, not part of the claim: A weather app's forecast list. Pass: text uses t
 
 Picture of the example: `principles/examples/type-and-contrast-are-the-person-s.svg`.
 
-### The aid is the plain way
+### D121. The aid is the plain way
 
 Called for by: every screen. Cross-check: Nielsen 7, Flexibility and efficiency of use.
 
@@ -1222,7 +1222,7 @@ Example, not part of the claim: A recipe app's cooking view. Pass: every recipe 
 
 Picture of the example: `principles/examples/the-aid-is-the-plain-way.svg`.
 
-### Said in text
+### D122. Said in text
 
 Called for by: every screen. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -1232,7 +1232,7 @@ Example, not part of the claim: A bus app's arrival alert. Pass: the spoken Bus 
 
 Picture of the example: `principles/examples/said-in-text.svg`.
 
-### Told apart in grey
+### D123. Told apart in grey
 
 Called for by: colour. Cross-check: Nielsen 4, Consistency and standards.
 
@@ -1242,7 +1242,7 @@ Example, not part of the claim: A parcel tracking app's status dots. Pass: Deliv
 
 Picture of the example: `principles/examples/told-apart-in-grey.svg`.
 
-### No pair the colour-blind cannot split
+### D124. No pair the colour-blind cannot split
 
 Called for by: colour. Cross-check: Nielsen 4, Consistency and standards.
 
@@ -1252,7 +1252,7 @@ Example, not part of the claim: A share-trading app's price list. Pass: rising p
 
 Picture of the example: `principles/examples/no-pair-the-colour-blind-cannot-split.svg`.
 
-### Colour is never the only mark
+### D125. Colour is never the only mark
 
 Called for by: colour. Cross-check: Nielsen 4, Consistency and standards.
 
@@ -1262,7 +1262,7 @@ Example, not part of the claim: A calendar app's event list. Pass: a declined ev
 
 Picture of the example: `principles/examples/colour-is-never-the-only-mark.svg`.
 
-### The long way shows the short way
+### D126. The long way shows the short way
 
 Called for by: new. Cross-check: Nielsen 7, Flexibility and efficiency of use.
 
@@ -1272,7 +1272,7 @@ Example, not part of the claim: A notes app whose New Note is also on the Home S
 
 Picture of the example: `principles/examples/the-long-way-shows-the-short-way.svg`.
 
-### Near and wide along the way
+### D127. Near and wide along the way
 
 Called for by: controls. Cross-check: Nielsen 7, Flexibility and efficiency of use.
 
@@ -1282,7 +1282,7 @@ Example, not part of the claim: A podcast app's player, where Play and Skip back
 
 Picture of the example: `principles/examples/near-and-wide-along-the-way.svg`.
 
-### Small and far is mis-tapped
+### D128. Small and far is mis-tapped
 
 Called for by: controls. Cross-check: Nielsen 5, Error prevention.
 
@@ -1292,7 +1292,7 @@ Example, not part of the claim: A cinema ticket app's basket, where a thumb reac
 
 Picture of the example: `principles/examples/small-and-far-is-mis-tapped.svg`.
 
-### The last choice is the quickest again
+### D129. The last choice is the quickest again
 
 Called for by: list. Cross-check: Nielsen 7, Flexibility and efficiency of use.
 
@@ -1302,7 +1302,7 @@ Example, not part of the claim: A coffee shop app's quick-order list. Pass: yest
 
 Picture of the example: `principles/examples/the-last-choice-is-the-quickest-again.svg`.
 
-### A likely value is offered filled in
+### D130. A likely value is offered filled in
 
 Called for by: entry. Cross-check: Nielsen 7, Flexibility and efficiency of use.
 
@@ -1312,7 +1312,7 @@ Example, not part of the claim: An electric car charging app, where most charge 
 
 Picture of the example: `principles/examples/a-likely-value-is-offered-filled-in.svg`.
 
-### A small change by a step, a large one typed
+### D131. A small change by a step, a large one typed
 
 Called for by: entry, numbers. Cross-check: Nielsen 7, Flexibility and efficiency of use.
 
@@ -1322,7 +1322,7 @@ Example, not part of the claim: A printing app's Copies setting, often 1 and som
 
 Picture of the example: `principles/examples/a-small-change-by-a-step-a-large-one-typed.svg`.
 
-### More than one way to do it
+### D132. More than one way to do it
 
 Called for by: controls. Cross-check: Nielsen 7, Flexibility and efficiency of use.
 
@@ -1332,7 +1332,7 @@ Example, not part of the claim: A mail app's message list. Pass: a message is de
 
 Picture of the example: `principles/examples/more-than-one-way-to-do-it.svg`.
 
-### The simplest gesture for the frequent act
+### D133. The simplest gesture for the frequent act
 
 Called for by: controls, motion. Cross-check: Nielsen 7, Flexibility and efficiency of use.
 
@@ -1342,7 +1342,7 @@ Example, not part of the claim: A reading app's page turn. Pass: a one-finger ta
 
 Picture of the example: `principles/examples/the-simplest-gesture-for-the-frequent-act.svg`.
 
-### The frequent within reach of the holding hand
+### D134. The frequent within reach of the holding hand
 
 Called for by: controls. Cross-check: Nielsen 7, Flexibility and efficiency of use.
 
@@ -1352,7 +1352,7 @@ Example, not part of the claim: A camera app on a tall phone. Pass: the shutter 
 
 Picture of the example: `principles/examples/the-frequent-within-reach-of-the-holding-hand.svg`.
 
-### The device's settings hold here
+### D135. The device's settings hold here
 
 Called for by: every screen. Cross-check: Nielsen 4, Consistency and standards.
 
@@ -1362,7 +1362,7 @@ Example, not part of the claim: A banking app at night, with the phone set to da
 
 Picture of the example: `principles/examples/the-device-s-settings-hold-here.svg`.
 
-### The same app at every size
+### D136. The same app at every size
 
 Called for by: every screen. Cross-check: Nielsen 4, Consistency and standards.
 
@@ -1372,7 +1372,7 @@ Example, not part of the claim: A mail app on a phone. Pass: turned sideways, it
 
 Picture of the example: `principles/examples/the-same-app-at-every-size.svg`.
 
-### Named for those who do not see it
+### D137. Named for those who do not see it
 
 Called for by: every screen. Cross-check: Nielsen 4, Consistency and standards.
 
@@ -1382,7 +1382,7 @@ Example, not part of the claim: A music app's toolbar with a screen reader on. P
 
 Picture of the example: `principles/examples/named-for-those-who-do-not-see-it.svg`.
 
-### Motion is never the only sign
+### D138. Motion is never the only sign
 
 Called for by: motion. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -1392,7 +1392,7 @@ Example, not part of the claim: A sign-in box after a wrong password. Pass: the 
 
 Picture of the example: `principles/examples/motion-is-never-the-only-sign.svg`.
 
-### Focus is seen, and seen whole
+### D139. Focus is seen, and seen whole
 
 Called for by: keyboard. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -1402,7 +1402,7 @@ Example, not part of the claim: A banking website's payment form, used with a ke
 
 Picture of the example: `principles/examples/focus-is-seen-and-seen-whole.svg`.
 
-### Nobody gets stuck moving item by item
+### D140. Nobody gets stuck moving item by item
 
 Called for by: keyboard. Cross-check: Nielsen 3, User control and freedom.
 
@@ -1412,7 +1412,7 @@ Example, not part of the claim: A property listings website with a map, reached 
 
 Picture of the example: `principles/examples/nobody-gets-stuck-moving-item-by-item.svg`.
 
-### Arriving is not acting
+### D141. Arriving is not acting
 
 Called for by: keyboard. Cross-check: Nielsen 5, Error prevention.
 
@@ -1422,7 +1422,7 @@ Example, not part of the claim: A flight booking website's search form, used wit
 
 Picture of the example: `principles/examples/arriving-is-not-acting.svg`.
 
-### The menu can be skipped in one step
+### D142. The menu can be skipped in one step
 
 Called for by: keyboard. Cross-check: Nielsen 7, Flexibility and efficiency of use.
 
@@ -1432,7 +1432,7 @@ Example, not part of the claim: A news website's article page, read with a keybo
 
 Picture of the example: `principles/examples/the-menu-can-be-skipped-in-one-step.svg`.
 
-### A one-key shortcut can be turned off
+### D143. A one-key shortcut can be turned off
 
 Called for by: keyboard. Cross-check: Nielsen 5, Error prevention.
 
@@ -1442,7 +1442,7 @@ Example, not part of the claim: An email website where the D key deletes the ope
 
 Picture of the example: `principles/examples/a-one-key-shortcut-can-be-turned-off.svg`.
 
-### What appears on hover stays until sent away
+### D144. What appears on hover stays until sent away
 
 Called for by: keyboard. Cross-check: Nielsen 3, User control and freedom.
 
@@ -1452,7 +1452,7 @@ Example, not part of the claim: A spreadsheet website's cell comment, shown when
 
 Picture of the example: `principles/examples/what-appears-on-hover-stays-until-sent-away.svg`.
 
-### Shaking is never the only way
+### D145. Shaking is never the only way
 
 Called for by: motion. Cross-check: Nielsen 7, Flexibility and efficiency of use.
 
@@ -1462,7 +1462,7 @@ Example, not part of the claim: A notes app where shaking the phone undoes typin
 
 Picture of the example: `principles/examples/shaking-is-never-the-only-way.svg`.
 
-### Controls stand out at 3 to 1
+### D146. Controls stand out at 3 to 1
 
 Called for by: every screen. Cross-check: Nielsen 4, Consistency and standards.
 
@@ -1472,7 +1472,7 @@ Example, not part of the claim: A to-do app's list with a checkbox on each row. 
 
 Picture of the example: `principles/examples/controls-stand-out-at-3-to-1.svg`.
 
-### One direction of scroll at any zoom
+### D147. One direction of scroll at any zoom
 
 Called for by: text. Cross-check: Nielsen 4, Consistency and standards.
 
@@ -1482,7 +1482,7 @@ Example, not part of the claim: A recipe website's method, zoomed to 400 percent
 
 Picture of the example: `principles/examples/one-direction-of-scroll-at-any-zoom.svg`.
 
-### Wider spacing loses nothing
+### D148. Wider spacing loses nothing
 
 Called for by: text. Cross-check: Nielsen 4, Consistency and standards.
 
@@ -1492,7 +1492,7 @@ Example, not part of the claim: A train ticket app's fare button, Off-peak retur
 
 Picture of the example: `principles/examples/wider-spacing-loses-nothing.svg`.
 
-### Words as text, not pictures of words
+### D149. Words as text, not pictures of words
 
 Called for by: text. Cross-check: Nielsen 4, Consistency and standards.
 
@@ -1502,7 +1502,7 @@ Example, not part of the claim: A supermarket app's offer, 3 for 2 on pasta. Pas
 
 Picture of the example: `principles/examples/words-as-text-not-pictures-of-words.svg`.
 
-### An instruction never rests on look or place alone
+### D150. An instruction never rests on look or place alone
 
 Called for by: text. Cross-check: Nielsen 6, Recognition rather than recall.
 
@@ -1512,7 +1512,7 @@ Example, not part of the claim: A photo printing app's order screen. Pass: the h
 
 Picture of the example: `principles/examples/an-instruction-never-rests-on-look-or-place-alone.svg`.
 
-### A status is heard without moving the person
+### D151. A status is heard without moving the person
 
 Called for by: wait, errors. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -1522,7 +1522,7 @@ Example, not part of the claim: A shop app's Add to basket button. Pass: after t
 
 Picture of the example: `principles/examples/a-status-is-heard-without-moving-the-person.svg`.
 
-### More than one route to a place
+### D152. More than one route to a place
 
 Called for by: navigation. Cross-check: Nielsen 7, Flexibility and efficiency of use.
 
@@ -1532,7 +1532,7 @@ Example, not part of the claim: A library app's page for one book. Pass: the boo
 
 Picture of the example: `principles/examples/more-than-one-route-to-a-place.svg`.
 
-### Speech and meaningful sound are captioned
+### D153. Speech and meaningful sound are captioned
 
 Called for by: sound. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -1542,7 +1542,7 @@ Example, not part of the claim: A cooking app's how-to video. Pass: the captions
 
 Picture of the example: `principles/examples/speech-and-meaningful-sound-are-captioned.svg`.
 
-### What is only seen is also said
+### D154. What is only seen is also said
 
 Called for by: sound. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -1552,7 +1552,7 @@ Example, not part of the claim: A furniture shop's assembly video. Pass: a voice
 
 Picture of the example: `principles/examples/what-is-only-seen-is-also-said.svg`.
 
-### Sound alone or picture alone has its text
+### D155. Sound alone or picture alone has its text
 
 Called for by: sound. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -1562,7 +1562,7 @@ Example, not part of the claim: A podcast app's episode page. Pass: a Transcript
 
 Picture of the example: `principles/examples/sound-alone-or-picture-alone-has-its-text.svg`.
 
-### Speech stands 20 dB above the background
+### D156. Speech stands 20 dB above the background
 
 Called for by: sound. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -1572,7 +1572,7 @@ Example, not part of the claim: A language learning app's listening lesson. Pass
 
 Picture of the example: `principles/examples/speech-stands-20-db-above-the-background.svg`.
 
-### Every true answer has a place
+### D157. Every true answer has a place
 
 Called for by: entry. Cross-check: Nielsen 2, Match between the system and the real world.
 
@@ -1582,7 +1582,7 @@ Example, not part of the claim: A travel insurance app asking Do you have any of
 
 Picture of the example: `principles/examples/every-true-answer-has-a-place.svg`.
 
-### As exact as the person knows
+### D158. As exact as the person knows
 
 Called for by: entry. Cross-check: Nielsen 2, Match between the system and the real world.
 
@@ -1592,7 +1592,7 @@ Example, not part of the claim: A home insurance app asking when the boiler was 
 
 Picture of the example: `principles/examples/as-exact-as-the-person-knows.svg`.
 
-### Every real value fits
+### D159. Every real value fits
 
 Called for by: entry. Cross-check: Nielsen 5, Error prevention.
 
@@ -1602,7 +1602,7 @@ Example, not part of the claim: A food delivery app's account name. Pass: one Fu
 
 Picture of the example: `principles/examples/every-real-value-fits.svg`.
 
-### What the device holds fills in
+### D160. What the device holds fills in
 
 Called for by: entry. Cross-check: Nielsen 7, Flexibility and efficiency of use.
 
@@ -1612,7 +1612,7 @@ Example, not part of the claim: A taxi app's sign-up. Pass: tapping Email offers
 
 Picture of the example: `principles/examples/what-the-device-holds-fills-in.svg`.
 
-### What may be needed elsewhere can be copied
+### D161. What may be needed elsewhere can be copied
 
 Called for by: numbers. Cross-check: Nielsen 7, Flexibility and efficiency of use.
 
@@ -1622,7 +1622,7 @@ Example, not part of the claim: A bank app's account details. Pass: the account 
 
 Picture of the example: `principles/examples/what-may-be-needed-elsewhere-can-be-copied.svg`.
 
-### The plain way stays when the help is gone
+### D162. The plain way stays when the help is gone
 
 Called for by: generated, wait. Cross-check: Nielsen 7, Flexibility and efficiency of use.
 
@@ -1634,7 +1634,7 @@ Picture of the example: `principles/examples/the-plain-way-stays-when-the-help-i
 
 ## Simplicity: Be clear and direct.
 
-### A control sits by what it changes
+### D163. A control sits by what it changes
 
 Called for by: controls. Cross-check: Nielsen 2, Match between the system and the real world.
 
@@ -1644,7 +1644,7 @@ Example, not part of the claim: A thermostat app's room screen. Pass: the up and
 
 Picture of the example: `principles/examples/a-control-sits-by-what-it-changes.svg`.
 
-### Controls are read as the model
+### D164. Controls are read as the model
 
 Called for by: controls. Cross-check: Nielsen 2, Match between the system and the real world.
 
@@ -1654,7 +1654,7 @@ Example, not part of the claim: A smart fridge app's temperature screen. Pass: a
 
 Picture of the example: `principles/examples/controls-are-read-as-the-model.svg`.
 
-### Nothing to remember
+### D165. Nothing to remember
 
 Called for by: every screen. Cross-check: Nielsen 6, Recognition rather than recall.
 
@@ -1664,7 +1664,7 @@ Example, not part of the claim: A street-parking app's zone screen. Pass: the zo
 
 Picture of the example: `principles/examples/nothing-to-remember.svg`.
 
-### Three to five in mind, nothing carried
+### D166. Three to five in mind, nothing carried
 
 Called for by: every screen. Cross-check: Nielsen 6, Recognition rather than recall.
 
@@ -1674,7 +1674,7 @@ Example, not part of the claim: A parcel locker app's pickup screen. Pass: the s
 
 Picture of the example: `principles/examples/three-to-five-in-mind-nothing-carried.svg`.
 
-### The app does the arithmetic
+### D167. The app does the arithmetic
 
 Called for by: numbers. Cross-check: Nielsen 6, Recognition rather than recall.
 
@@ -1684,7 +1684,7 @@ Example, not part of the claim: A payments app's split-the-bill screen. Pass: it
 
 Picture of the example: `principles/examples/the-app-does-the-arithmetic.svg`.
 
-### What the answers settle is not asked
+### D168. What the answers settle is not asked
 
 Called for by: entry. Cross-check: Nielsen 5, Error prevention.
 
@@ -1694,7 +1694,7 @@ Example, not part of the claim: A food delivery app's address form. Pass: once t
 
 Picture of the example: `principles/examples/what-the-answers-settle-is-not-asked.svg`.
 
-### Grouped by activity, and an exception keeps the activity
+### D169. Grouped by activity, and an exception keeps the activity
 
 Called for by: controls. Cross-check: Nielsen 2, Match between the system and the real world.
 
@@ -1704,7 +1704,7 @@ Example, not part of the claim: A home cinema remote app's Watch Film screen. Pa
 
 Picture of the example: `principles/examples/grouped-by-activity-and-an-exception-keeps-the-activity.svg`.
 
-### Choices differ where people already look
+### D170. Choices differ where people already look
 
 Called for by: list. Cross-check: Nielsen 6, Recognition rather than recall.
 
@@ -1714,7 +1714,7 @@ Example, not part of the claim: A cloud drive's file list. Pass: two files show 
 
 Picture of the example: `principles/examples/choices-differ-where-people-already-look.svg`.
 
-### What the user came for comes last
+### D171. What the user came for comes last
 
 Called for by: steps. Cross-check: Nielsen 5, Error prevention.
 
@@ -1724,7 +1724,7 @@ Example, not part of the claim: A cash machine's withdrawal. Pass: the card come
 
 Picture of the example: `principles/examples/what-the-user-came-for-comes-last.svg`.
 
-### Learned only what the activity needs
+### D172. Learned only what the activity needs
 
 Called for by: every screen. Cross-check: Nielsen 2, Match between the system and the real world.
 
@@ -1734,7 +1734,7 @@ Example, not part of the claim: A coffee shop app's order screen. Pass: it asks 
 
 Picture of the example: `principles/examples/learned-only-what-the-activity-needs.svg`.
 
-### Complex, not confusing
+### D173. Complex, not confusing
 
 Called for by: every screen. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -1744,7 +1744,7 @@ Example, not part of the claim: A car's climate screen with fourteen controls. P
 
 Picture of the example: `principles/examples/complex-not-confusing.svg`.
 
-### A word is read in its list
+### D174. A word is read in its list
 
 Called for by: list. Cross-check: Nielsen 2, Match between the system and the real world.
 
@@ -1754,7 +1754,7 @@ Example, not part of the claim: A train ticket app's ticket menu. Pass: Return s
 
 Picture of the example: `principles/examples/a-word-is-read-in-its-list.svg`.
 
-### A label is nearest its value
+### D175. A label is nearest its value
 
 Called for by: every screen. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -1764,7 +1764,7 @@ Example, not part of the claim: A loan calculator app's results. Pass: each labe
 
 Picture of the example: `principles/examples/a-label-is-nearest-its-value.svg`.
 
-### Facts in labelled lines, not prose
+### D176. Facts in labelled lines, not prose
 
 Called for by: text. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -1774,7 +1774,7 @@ Example, not part of the claim: An airline app's booking confirmation. Pass: Fli
 
 Picture of the example: `principles/examples/facts-in-labelled-lines-not-prose.svg`.
 
-### The shared words are factored out
+### D177. The shared words are factored out
 
 Called for by: list. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -1784,7 +1784,7 @@ Example, not part of the claim: A phone Settings list of keyboards. Pass: under 
 
 Picture of the example: `principles/examples/the-shared-words-are-factored-out.svg`.
 
-### Sections labelled, in rank
+### D178. Sections labelled, in rank
 
 Called for by: every screen. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -1794,7 +1794,7 @@ Example, not part of the claim: A hotel app's room page. Pass: bold headings Roo
 
 Picture of the example: `principles/examples/sections-labelled-in-rank.svg`.
 
-### The first thing sits first in reading order
+### D179. The first thing sits first in reading order
 
 Called for by: every screen. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -1804,7 +1804,7 @@ Example, not part of the claim: A taxi app's home screen. Pass: the map fills th
 
 Picture of the example: `principles/examples/the-first-thing-sits-first-in-reading-order.svg`.
 
-### The least text that gets most people to the goal
+### D180. The least text that gets most people to the goal
 
 Called for by: every screen. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -1814,7 +1814,7 @@ Example, not part of the claim: A library app's loans page. Pass: one button, Re
 
 Picture of the example: `principles/examples/the-least-text-that-gets-most-people-to-the-goal.svg`.
 
-### Four at a glance
+### D181. Four at a glance
 
 Called for by: numbers, list. Cross-check: Nielsen 6, Recognition rather than recall.
 
@@ -1824,7 +1824,7 @@ Example, not part of the claim: A pharmacy app's tablet tracker. Pass: seven dos
 
 Picture of the example: `principles/examples/four-at-a-glance.svg`.
 
-### A tap is cheaper than a thought
+### D182. A tap is cheaper than a thought
 
 Called for by: glance. Cross-check: Nielsen 7, Flexibility and efficiency of use.
 
@@ -1834,7 +1834,7 @@ Example, not part of the claim: A parking app's start screen, used in a hurry. P
 
 Picture of the example: `principles/examples/a-tap-is-cheaper-than-a-thought.svg`.
 
-### See and choose before recall and type
+### D183. See and choose before recall and type
 
 Called for by: entry. Cross-check: Nielsen 6, Recognition rather than recall.
 
@@ -1844,7 +1844,7 @@ Example, not part of the claim: A translation app's language picker, where the l
 
 Picture of the example: `principles/examples/see-and-choose-before-recall-and-type.svg`.
 
-### Visible in proportion to who needs it
+### D184. Visible in proportion to who needs it
 
 Called for by: every screen. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -1854,7 +1854,7 @@ Example, not part of the claim: A calculator app's keypad. Pass: digits and plus
 
 Picture of the example: `principles/examples/visible-in-proportion-to-who-needs-it.svg`.
 
-### Already seen is recognised small
+### D185. Already seen is recognised small
 
 Called for by: list. Cross-check: Nielsen 6, Recognition rather than recall.
 
@@ -1864,7 +1864,7 @@ Example, not part of the claim: A music app's Recently Played row. Pass: album c
 
 Picture of the example: `principles/examples/already-seen-is-recognised-small.svg`.
 
-### Said outright, not deduced
+### D186. Said outright, not deduced
 
 Called for by: every screen. Cross-check: Nielsen 2, Match between the system and the real world.
 
@@ -1874,7 +1874,7 @@ Example, not part of the claim: A browser's page-failure message. Pass: it reads
 
 Picture of the example: `principles/examples/said-outright-not-deduced.svg`.
 
-### Few settings, none interacting
+### D187. Few settings, none interacting
 
 Called for by: settings. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -1884,7 +1884,7 @@ Example, not part of the claim: A camera app's settings. Pass: Grid and Flash, e
 
 Picture of the example: `principles/examples/few-settings-none-interacting.svg`.
 
-### A judgement by eye, not a number to compute
+### D188. A judgement by eye, not a number to compute
 
 Called for by: numbers. Cross-check: Nielsen 6, Recognition rather than recall.
 
@@ -1894,7 +1894,7 @@ Example, not part of the claim: A phone's storage screen, where the person judge
 
 Picture of the example: `principles/examples/a-judgement-by-eye-not-a-number-to-compute.svg`.
 
-### A choice costs its uncertainty, not its count
+### D189. A choice costs its uncertainty, not its count
 
 Called for by: list. Cross-check: Nielsen 6, Recognition rather than recall.
 
@@ -1904,17 +1904,17 @@ Example, not part of the claim: A coffee shop app's drinks list, known to its re
 
 Picture of the example: `principles/examples/a-choice-costs-its-uncertainty-not-its-count.svg`.
 
-### Steps to tell apart, not to save time
+### D190. Steps to tell apart, not to save time
 
 Called for by: steps. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
 **A choice is split into steps where one look cannot tell its options apart, never to make it quicker, since what the person must decide is the same however it is split and each step adds a fixed time of its own.** In Hyman's fitted lines every answer costs 160 to 212 ms before any bit is decided (Fig. 1, p. 192). Hick's log(n + 1) charges even a single option one unit, since the person must still tell that something has come (p. 13). One choice among eight equally likely options is three bits. Three choices between two are the same three bits plus two more fixed costs, and plus whatever each step takes to appear and to reach. That is arithmetic on the papers' lines. Neither paper tested a chain of choices, so the time half of this claim is inference, labelled as such. The reason to split comes from Miller. Where one judgment cannot tell the options apart, one way round the limit is "to arrange the task in such a way that we make a sequence of several absolute judgments in a row" (p. 90), as speech does with sequences of phonemes (p. 89). That is his argument, not an experiment he reports. A sequence brings in "memory as the handmaiden of discrimination" (p. 91), so earlier steps stay in view, as "The state and the place are on the screen" already requires. Check: where this screen splits a choice into steps, what does each step let the person tell apart that one look could not, and could the options it divides be shown at once? Sources: Hyman, Stimulus Information as a Determinant of Reaction Time, Journal of Experimental Psychology 45 (1953), p. 192 (Fig. 1), `reference/papers/hyman-1953-stimulus-information-as-a-determinant-of-reaction-time.pdf`, PDF page 3; Hick, On the Rate of Gain of Information, Quarterly Journal of Experimental Psychology 4 (1952), p. 13 (II, Theoretical Background), `reference/papers/hick-1952-on-the-rate-of-gain-of-information.pdf`; Miller, The Magical Number Seven, Plus or Minus Two: Some Limits on Our Capacity for Processing Information, Psychological Review 63 (1956), p. 89 (Absolute Judgments of Multidimensional Stimuli), pp. 90–91 (The Span of Immediate Memory), `reference/papers/miller-1956-the-magical-number-seven.md`.
 
-Example, not part of the claim: A clothes shop's size picker. Pass: all eight sizes, XS to 3XL, sit in one row. Fail: the same sizes are split into Small, Medium or Large, then a second screen for the exact size, to seem quicker.
+Example, not part of the claim: A clothes shop's size picker. Pass: all seven sizes, XS to 3XL, sit in one row. Fail: the same sizes are split into Small, Medium or Large, then a second screen for the exact size, to seem quicker.
 
 Picture of the example: `principles/examples/steps-to-tell-apart-not-to-save-time.svg`.
 
-### One feature carries about six levels
+### D191. One feature carries about six levels
 
 Called for by: colour, sound. Cross-check: Nielsen 6, Recognition rather than recall.
 
@@ -1924,7 +1924,7 @@ Example, not part of the claim: A home energy app's room usage map. Pass: usage 
 
 Picture of the example: `principles/examples/one-feature-carries-about-six-levels.svg`.
 
-### A rating scale of about seven points
+### D192. A rating scale of about seven points
 
 Called for by: entry. Cross-check: Nielsen 2, Match between the system and the real world.
 
@@ -1934,7 +1934,7 @@ Example, not part of the claim: A restaurant review app, where a meal is rated. 
 
 Picture of the example: `principles/examples/a-rating-scale-of-about-seven-points.svg`.
 
-### Many kinds, several coarse distinctions
+### D193. Many kinds, several coarse distinctions
 
 Called for by: colour, sound. Cross-check: Nielsen 6, Recognition rather than recall.
 
@@ -1944,7 +1944,7 @@ Example, not part of the claim: A metro app's map of twelve lines, more than col
 
 Picture of the example: `principles/examples/many-kinds-several-coarse-distinctions.svg`.
 
-### Grouped in the person's own units
+### D194. Grouped in the person's own units
 
 Called for by: numbers. Cross-check: Nielsen 6, Recognition rather than recall.
 
@@ -1954,7 +1954,7 @@ Example, not part of the claim: A home router app's Wi-Fi key, which a guest mus
 
 Picture of the example: `principles/examples/grouped-in-the-person-s-own-units.svg`.
 
-### A task over the screen is short and runs one way
+### D195. A task over the screen is short and runs one way
 
 Called for by: covers. Cross-check: Nielsen 3, User control and freedom.
 
@@ -1964,7 +1964,7 @@ Example, not part of the claim: A contacts app's New Contact sheet, over the lis
 
 Picture of the example: `principles/examples/a-task-over-the-screen-is-short-and-runs-one-way.svg`.
 
-### One view over the screen at a time
+### D196. One view over the screen at a time
 
 Called for by: covers. Cross-check: Nielsen 3, User control and freedom.
 
@@ -1974,7 +1974,7 @@ Example, not part of the claim: A video call app with views that lie over the ca
 
 Picture of the example: `principles/examples/one-view-over-the-screen-at-a-time.svg`.
 
-### Going is not doing
+### D197. Going is not doing
 
 Called for by: controls. Cross-check: Nielsen 4, Consistency and standards.
 
@@ -1984,7 +1984,7 @@ Example, not part of the claim: A library app's bottom bar. Pass: Loans, Search 
 
 Picture of the example: `principles/examples/going-is-not-doing.svg`.
 
-### One or two things stand out
+### D198. One or two things stand out
 
 Called for by: every screen. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -1994,7 +1994,7 @@ Example, not part of the claim: A car insurance app's home screen. Pass: one fil
 
 Picture of the example: `principles/examples/one-or-two-things-stand-out.svg`.
 
-### Choices for one decision are seen whole
+### D199. Choices for one decision are seen whole
 
 Called for by: list. Cross-check: Nielsen 6, Recognition rather than recall.
 
@@ -2004,7 +2004,7 @@ Example, not part of the claim: An e-reader app's sheet of five font choices. Pa
 
 Picture of the example: `principles/examples/choices-for-one-decision-are-seen-whole.svg`.
 
-### A long list in an order people can predict
+### D200. A long list in an order people can predict
 
 Called for by: list. Cross-check: Nielsen 6, Recognition rather than recall.
 
@@ -2014,7 +2014,7 @@ Example, not part of the claim: A car hire app's country picker, longer than the
 
 Picture of the example: `principles/examples/a-long-list-in-an-order-people-can-predict.svg`.
 
-### The optional is marked, not the required
+### D201. The optional is marked, not the required
 
 Called for by: entry. Cross-check: Nielsen 6, Recognition rather than recall.
 
@@ -2024,7 +2024,7 @@ Example, not part of the claim: A hotel booking app's guest form. Pass: Special 
 
 Picture of the example: `principles/examples/the-optional-is-marked-not-the-required.svg`.
 
-### One question to a step, to start
+### D202. One question to a step, to start
 
 Called for by: steps, entry. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -2034,7 +2034,7 @@ Example, not part of the claim: A car insurance quote app. Pass: one step asks o
 
 Picture of the example: `principles/examples/one-question-to-a-step-to-start.svg`.
 
-### Each step is headed by its own question
+### D203. Each step is headed by its own question
 
 Called for by: steps. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -2044,7 +2044,7 @@ Example, not part of the claim: A mortgage app's About you section. Pass: its th
 
 Picture of the example: `principles/examples/each-step-is-headed-by-its-own-question.svg`.
 
-### A question opened by an answer is one simple question
+### D204. A question opened by an answer is one simple question
 
 Called for by: entry. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -2054,7 +2054,7 @@ Example, not part of the claim: A parcel app's delivery choices, where Leave wit
 
 Picture of the example: `principles/examples/a-question-opened-by-an-answer-is-one-simple-question.svg`.
 
-### In the question's words
+### D205. In the question's words
 
 Called for by: errors. Cross-check: Nielsen 9, Help users recognize, diagnose, and recover from errors.
 
@@ -2064,7 +2064,7 @@ Example, not part of the claim: A bank app's transfer form, with a Reference fie
 
 Picture of the example: `principles/examples/in-the-question-s-words.svg`.
 
-### Each way of being wrong has its own message
+### D206. Each way of being wrong has its own message
 
 Called for by: errors. Cross-check: Nielsen 9, Help users recognize, diagnose, and recover from errors.
 
@@ -2074,7 +2074,7 @@ Example, not part of the claim: A flight booking app's travel date. Pass: 31 Feb
 
 Picture of the example: `principles/examples/each-way-of-being-wrong-has-its-own-message.svg`.
 
-### The refusals are listed where the screen begins
+### D207. The refusals are listed where the screen begins
 
 Called for by: errors. Cross-check: Nielsen 9, Help users recognize, diagnose, and recover from errors.
 
@@ -2084,7 +2084,7 @@ Example, not part of the claim: A flat rental app's application form, longer tha
 
 Picture of the example: `principles/examples/the-refusals-are-listed-where-the-screen-begins.svg`.
 
-### Leaving the app to confirm is the last resort
+### D208. Leaving the app to confirm is the last resort
 
 Called for by: account. Cross-check: Nielsen 7, Flexibility and efficiency of use.
 
@@ -2094,7 +2094,7 @@ Example, not part of the claim: A note-taking app's sign-up. Pass: notes can be 
 
 Picture of the example: `principles/examples/leaving-the-app-to-confirm-is-the-last-resort.svg`.
 
-### Done recedes, what is left stands out
+### D209. Done recedes, what is left stands out
 
 Called for by: list, steps. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -2104,7 +2104,7 @@ Example, not part of the claim: A tax filing app's checklist, with seven of nine
 
 Picture of the example: `principles/examples/done-recedes-what-is-left-stands-out.svg`.
 
-### Nothing folded inside the folded
+### D210. Nothing folded inside the folded
 
 Called for by: list. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -2114,7 +2114,7 @@ Example, not part of the claim: A mobile network's help screen. Pass: a list of 
 
 Picture of the example: `principles/examples/nothing-folded-inside-the-folded.svg`.
 
-### The glance screen carries least
+### D211. The glance screen carries least
 
 Called for by: glance. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -2126,7 +2126,7 @@ Picture of the example: `principles/examples/the-glance-screen-carries-least.svg
 
 ## Craft: Care about every detail.
 
-### A sound says its source
+### D212. A sound says its source
 
 Called for by: sound. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -2136,7 +2136,7 @@ Example, not part of the claim: A map app's driving directions, which use sound 
 
 Picture of the example: `principles/examples/a-sound-says-its-source.svg`.
 
-### Letters keep the shapes reading was learned on
+### D213. Letters keep the shapes reading was learned on
 
 Called for by: text. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -2146,7 +2146,7 @@ Example, not part of the claim: A bus app's departure board. Pass: destinations 
 
 Picture of the example: `principles/examples/letters-keep-the-shapes-reading-was-learned-on.svg`.
 
-### Text starts at the same edge
+### D214. Text starts at the same edge
 
 Called for by: text. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -2156,7 +2156,7 @@ Example, not part of the claim: A recipe app's ingredients list. Pass: every lin
 
 Picture of the example: `principles/examples/text-starts-at-the-same-edge.svg`.
 
-### A meaningful colour is strong, large and beside its contrast
+### D215. A meaningful colour is strong, large and beside its contrast
 
 Called for by: colour. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -2166,7 +2166,7 @@ Example, not part of the claim: A cinema ticket app's progress bar. Pass: the cu
 
 Picture of the example: `principles/examples/a-meaningful-colour-is-strong-large-and-beside-its-contrast.svg`.
 
-### Opponent colours kept apart
+### D216. Opponent colours kept apart
 
 Called for by: colour. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -2176,7 +2176,7 @@ Example, not part of the claim: A bike hire app's map. Pass: available bikes are
 
 Picture of the example: `principles/examples/opponent-colours-kept-apart.svg`.
 
-### Motion to catch the eye lasts a quarter to half a second
+### D217. Motion to catch the eye lasts a quarter to half a second
 
 Called for by: motion. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -2186,7 +2186,7 @@ Example, not part of the claim: A messaging app's new-message banner. Pass: the 
 
 Picture of the example: `principles/examples/motion-to-catch-the-eye-lasts-a-quarter-to-half-a-second.svg`.
 
-### A second alone
+### D218. A second alone
 
 Called for by: motion. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -2196,7 +2196,7 @@ Example, not part of the claim: A parcel tracking app's delivery notice. Pass: D
 
 Picture of the example: `principles/examples/a-second-alone.svg`.
 
-### Frames before detail
+### D219. Frames before detail
 
 Called for by: motion. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -2206,7 +2206,7 @@ Example, not part of the claim: A weather app's rain radar loop. Pass: on an old
 
 Picture of the example: `principles/examples/frames-before-detail.svg`.
 
-### Told apart by rhythm, not strength
+### D220. Told apart by rhythm, not strength
 
 Called for by: sound. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -2216,7 +2216,7 @@ Example, not part of the claim: A cooking timer app's two alerts, felt with the 
 
 Picture of the example: `principles/examples/told-apart-by-rhythm-not-strength.svg`.
 
-### Motion follows the hand and shows where things went
+### D221. Motion follows the hand and shows where things went
 
 Called for by: motion. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -2226,7 +2226,11 @@ Example, not part of the claim: A notification panel pulled down from the top of
 
 Picture of the example: `principles/examples/motion-follows-the-hand-and-shows-where-things-went.svg`.
 
-### Lines of no more than 80 characters
+Example of one part, not part of the claim: A notes app's ••• button that opens a menu. Pass: the menu starts at nine-tenths of its size and see-through, grows and fades in outward from the button, and on closing shrinks back into it. Fail: the same menu grows out of its own middle, tied to nothing on the screen.
+
+Picture of that example: `principles/examples/a-view-opened-from-a-control-grows-out-of-it.svg`.
+
+### D222. Lines of no more than 80 characters
 
 Called for by: text. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -2236,7 +2240,7 @@ Example, not part of the claim: A news app's article on a tablet held sideways. 
 
 Picture of the example: `principles/examples/lines-of-no-more-than-80-characters.svg`.
 
-### Motion never makes a person wait
+### D223. Motion never makes a person wait
 
 Called for by: motion. Cross-check: Nielsen 3, User control and freedom.
 
@@ -2246,7 +2250,7 @@ Example, not part of the claim: A maps app's place card, which rises from the bo
 
 Picture of the example: `principles/examples/motion-never-makes-a-person-wait.svg`.
 
-### A released thing keeps the finger's speed
+### D224. A released thing keeps the finger's speed
 
 Called for by: motion. Cross-check: Nielsen 2, Match between the system and the real world.
 
@@ -2256,7 +2260,7 @@ Example, not part of the claim: A maps app's sheet of search results, which rest
 
 Picture of the example: `principles/examples/a-released-thing-keeps-the-finger-s-speed.svg`.
 
-### An end gives before it stops
+### D225. An end gives before it stops
 
 Called for by: motion. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -2266,7 +2270,7 @@ Example, not part of the claim: A photo app's album, swiped sideways from one ph
 
 Picture of the example: `principles/examples/an-end-gives-before-it-stops.svg`.
 
-### The more often it is seen, the less it moves
+### D226. The more often it is seen, the less it moves
 
 Called for by: motion. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -2276,7 +2280,7 @@ Example, not part of the claim: A calculator app's keypad. Pass: each key darken
 
 Picture of the example: `principles/examples/the-more-often-it-is-seen-the-less-it-moves.svg`.
 
-### Quick, and fastest at the start
+### D227. Quick, and fastest at the start
 
 Called for by: motion. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -2286,7 +2290,7 @@ Example, not part of the claim: A shopping app's size menu, which drops from the
 
 Picture of the example: `principles/examples/quick-and-fastest-at-the-start.svg`.
 
-### The worst real value still shows
+### D228. The worst real value still shows
 
 Called for by: list, numbers. Cross-check: Nielsen 4, Consistency and standards.
 
@@ -2296,7 +2300,7 @@ Example, not part of the claim: A team chat app's member list. Pass: Aleksandra 
 
 Picture of the example: `principles/examples/the-worst-real-value-still-shows.svg`.
 
-### Nothing is cut that cannot be read whole
+### D229. Nothing is cut that cannot be read whole
 
 Called for by: text, list. Cross-check: Nielsen 6, Recognition rather than recall.
 
@@ -2306,7 +2310,7 @@ Example, not part of the claim: A banking app's list of payments. Pass: the paye
 
 Picture of the example: `principles/examples/nothing-is-cut-that-cannot-be-read-whole.svg`.
 
-### Clear of the device's own parts
+### D230. Clear of the device's own parts
 
 Called for by: every screen. Cross-check: Nielsen 4, Consistency and standards.
 
@@ -2316,7 +2320,7 @@ Example, not part of the claim: A music app's mini player along the foot of the 
 
 Picture of the example: `principles/examples/clear-of-the-device-s-own-parts.svg`.
 
-### Felt before heard
+### D231. Felt before heard
 
 Called for by: sound. Cross-check: Nielsen 1, Visibility of system status.
 
@@ -2326,7 +2330,7 @@ Example, not part of the claim: A banking app's Send button. Pass: on Send the p
 
 Picture of the example: `principles/examples/felt-before-heard.svg`.
 
-### Nested corners share one centre
+### D232. Nested corners share one centre
 
 Called for by: every screen. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -2336,27 +2340,27 @@ Example, not part of the claim: A photo app's album card with 20-point corners a
 
 Picture of the example: `principles/examples/nested-corners-share-one-centre.svg`.
 
-### A border takes the colour of what it sits on
+### D233. A border takes the colour of what it sits on
 
 Called for by: every screen. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
-**A thin border or dividing line is a see-through shade of the text colour, so it looks the same weight on every background it crosses.** This is taste, and no study backs it: a practice guide that cites none says "semi-transparent borders improve edge clarity". The platform offers both kinds: Apple's dynamic colours include a "Separator" that "allows some underlying content to be visible" and an "Opaque separator" that does not, and they adapt to light and dark on their own. A fixed grey looks heavy on a light card and loud on a dark one, while a see-through shade darkens or lightens whatever is under it by the same amount. Check: does any border or line on this screen cross more than one background, or appear in both light and dark mode, and does it look the same weight on each? Sources: Vercel, Web Interface Guidelines (2025) (Design: Crisp borders), `reference/vercel/README.md`; Apple Human Interface Guidelines, Color (System colors: Separator, Opaque separator), `reference/hig/color.md`.
+**A thin border or dividing line is a see-through shade of the text colour, so it looks the same weight on every background it crosses.** This is taste, not a hard rule (the client, 2026-12-01): a screen with a fixed grey line gets a suggestion, never a fail. No study backs it: a practice guide that cites none says "semi-transparent borders improve edge clarity". The platform offers both kinds: Apple's dynamic colours include a "Separator" that "allows some underlying content to be visible" and an "Opaque separator" that does not, and they adapt to light and dark on their own. A fixed grey looks heavy on a light card and loud on a dark one, while a see-through shade darkens or lightens whatever is under it by the same amount. Check: does any border or line on this screen cross more than one background, or appear in both light and dark mode, and does it look the same weight on each? Sources: Vercel, Web Interface Guidelines (2025) (Design: Crisp borders), `reference/vercel/README.md`; Apple Human Interface Guidelines, Color (System colors: Separator, Opaque separator), `reference/hig/color.md`.
 
 Example, not part of the claim: A to-do app's list sitting on both a white page and a tinted header. Pass: the lines between tasks are black at 12% strength, so they look equally faint on white and on the tint. Fail: the same lines are a fixed light grey, crisp on white but almost gone on the tinted header.
 
 Picture of the example: `principles/examples/a-border-takes-the-colour-of-what-it-sits-on.svg`.
 
-### Colours meant to look equally light are equally light
+### D234. Colours meant to look equally light are equally light
 
 Called for by: colour. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
-**Where a set of colours is meant to sit at one level, such as tags, chart lines or a theme's tints, each is picked at the same perceived lightness, so none glares or sinks and the same text reads on every one.** This is taste, and no study of people using screens backs it. The lightness number in the common HSL format does not follow what the eye sees: "Yellow, magenta and cyan appear much lighter than red and blue." The OKLCH format, the polar form of Oklab that web browsers support, is built so that its L is "perceived lightness". Its author notes that his lightness test data came from a colour model, not from people, so it "can't be used to say which model best matches human perception." Where text sits on these colours, the held contrast claims still set how dark or light it must be. Check: does this screen show a set of colours meant to be equal, and in a greyscale screenshot, do they come out the same grey? Sources: Ottosson, A perceptual color space for image processing (2020) (Comparing Oklab to HSV; Comparison with other color spaces), `reference/essays/ottosson-oklab.md`.
+**Where a set of colours is meant to sit at one level, such as tags, chart lines or a theme's tints, each is picked at the same perceived lightness, so none glares or sinks and the same text reads on every one.** This is taste, not a hard rule (the client, 2026-12-01): a screen whose set of colours sits at uneven lightness gets a suggestion, never a fail. No study of people using screens backs it. The lightness number in the common HSL format does not follow what the eye sees: "Yellow, magenta and cyan appear much lighter than red and blue." The OKLCH format, the polar form of Oklab that web browsers support, is built so that its L is "perceived lightness". Its author notes that his lightness test data came from a colour model, not from people, so it "can't be used to say which model best matches human perception." Where text sits on these colours, the held contrast claims still set how dark or light it must be. Check: does this screen show a set of colours meant to be equal, and in a greyscale screenshot, do they come out the same grey? Sources: Ottosson, A perceptual color space for image processing (2020) (Comparing Oklab to HSV; Comparison with other color spaces), `reference/essays/ottosson-oklab.md`.
 
 Example, not part of the claim: A calendar's five category tags with dark labels. Pass: all five are picked at the same OKLCH lightness, so each looks as light as the next and every label reads. Fail: the same five are picked at the same HSL lightness, so the yellow glares and the label on the blue almost vanishes.
 
 Picture of the example: `principles/examples/colours-meant-to-look-equally-light-are.svg`.
 
-### A gradient keeps its colour through the middle
+### D235. A gradient keeps its colour through the middle
 
 Called for by: colour. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -2366,7 +2370,7 @@ Example, not part of the claim: A weather app's temperature bar from cold blue t
 
 Picture of the example: `principles/examples/a-gradient-keeps-its-colour-through-the-middle.svg`.
 
-### An icon matches the weight of its text
+### D236. An icon matches the weight of its text
 
 Called for by: controls. Cross-check: Nielsen 4, Consistency and standards.
 
@@ -2376,27 +2380,27 @@ Example, not part of the claim: A recipe app's Save and Share buttons with semib
 
 Picture of the example: `principles/examples/an-icon-matches-the-weight-of-its-text.svg`.
 
-### A row that scrolls sideways fades at its edges
+### D237. A row that scrolls sideways fades at its edges
 
 Called for by: list. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
-**Where a row of items runs off the side of the screen, the items fade out over the last stretch before each edge instead of being sliced off, and the next item still shows through the fade.** This is a leaning, not a hard rule (the client, 2026-11-24): a screen without the fade gets a suggestion, never a fail. It is taste, and no study backs it. The platform softens content the same way where it scrolls under its own bars: "Scroll edge effects reinforce that boundary, replacing hard dividers with subtle blur to reduce clutter." A practice guide that cites no study asks for the same at floating controls: "fade a small blur/gradient mask where content meets floating chrome." The fade never hides the next item whole, since the item cut off at the edge is what says the row scrolls, as the held "Signified, not labelled after" requires; a fade that hides it is a fail under that claim. Check: does any row on this screen scroll sideways, and does it fade at each edge it runs off, with part of the next item still in sight? Sources: Apple, Get to know the new design system, WWDC25 session 356 (2025) (11:18), `reference/wwdc/wwdc2025-356.md`; Kowalski, Apple Design, emilkowalski/skills (2026) (Scroll edge effects, not hard dividers), `reference/kowalski/skills/apple-design/SKILL.source.md`.
+**Where a row of items runs off the side of the screen, the items fade out over the last stretch before each edge instead of being sliced off, and the next item still shows through the fade.** This is taste, not a hard rule (the client, 2026-11-24): a screen without the fade gets a suggestion, never a fail. No study backs it. The platform softens content the same way where it scrolls under its own bars: "Scroll edge effects reinforce that boundary, replacing hard dividers with subtle blur to reduce clutter." A practice guide that cites no study asks for the same at floating controls: "fade a small blur/gradient mask where content meets floating chrome." The fade never hides the next item whole, since the item cut off at the edge is what says the row scrolls, as the held "Signified, not labelled after" requires; a fade that hides it is a fail under that claim. Check: does any row on this screen scroll sideways, and does it fade at each edge it runs off, with part of the next item still in sight? Sources: Apple, Get to know the new design system, WWDC25 session 356 (2025) (11:18), `reference/wwdc/wwdc2025-356.md`; Kowalski, Apple Design, emilkowalski/skills (2026) (Scroll edge effects, not hard dividers), `reference/kowalski/skills/apple-design/SKILL.source.md`.
 
 Example, not part of the claim: A shop's row of product cards under "New arrivals". Pass: the cards fade out at each side, and the next card still peeks through the fade. Fail: the same cards are sliced off by a hard edge.
 
 Picture of the example: `principles/examples/a-row-that-scrolls-sideways-fades-at-its-edges.svg`.
 
-### An icon swap blurs as it fades
+### D238. An icon swap blurs as it fades
 
 Called for by: motion. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
-**Where one icon or label cross-fades into another in place, both are softened with a slight blur while they cross, so the eye sees one thing change rather than two things stacked.** This is a leaning, not a hard rule (the client, 2026-11-24): a screen without the blur gets a suggestion, never a fail. It is taste, and no study backs it. A practice guide that cites none: "Without blur, you see two distinct objects during a crossfade — the old state and the new state overlapping", and blur "bridges the visual gap by blending the two states together". The blur is slight and lasts only as long as the cross-fade; the held motion claims still set how long the change takes. Check: does any icon or label on this screen swap for another in place, and halfway through, does it read as one softened shape or as two sharp ones? Sources: Kowalski, Design Engineering, emilkowalski/skills (2026) (Use blur to mask imperfect transitions), `reference/kowalski/skills/emil-design-eng/SKILL.source.md`.
+**Where one icon or label cross-fades into another in place, both are softened with a slight blur while they cross, so the eye sees one thing change rather than two things stacked.** This is taste, not a hard rule (the client, 2026-11-24): a screen without the blur gets a suggestion, never a fail. No study backs it. A practice guide that cites none: "Without blur, you see two distinct objects during a crossfade — the old state and the new state overlapping", and blur "bridges the visual gap by blending the two states together". The blur is slight and lasts only as long as the cross-fade; the held motion claims still set how long the change takes. Check: does any icon or label on this screen swap for another in place, and halfway through, does it read as one softened shape or as two sharp ones? Sources: Kowalski, Design Engineering, emilkowalski/skills (2026) (Use blur to mask imperfect transitions), `reference/kowalski/skills/emil-design-eng/SKILL.source.md`.
 
 Example, not part of the claim: A Copy button that turns into a tick once tapped. Pass: halfway through, both icons are softly blurred into one changing shape. Fail: halfway through, a sharp copy icon and a sharp tick sit on top of each other.
 
 Picture of the example: `principles/examples/an-icon-swap-blurs-as-it-fades.svg`.
 
-### In dark mode a raised surface is lighter
+### D239. In dark mode a raised surface is lighter
 
 Called for by: covers. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
@@ -2406,11 +2410,11 @@ Example, not part of the claim: A notes app in dark mode, with a New folder shee
 
 Picture of the example: `principles/examples/in-dark-mode-a-raised-surface-is-lighter.svg`.
 
-### A product photo shows no box of its own
+### D240. A product photo shows no box of its own
 
 Called for by: list. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 
-**A photo of a thing shot on a plain background sits on the screen without its background showing as a box: on a card of another colour, the background drops away and only the thing shows.** This is a leaning, not a hard rule (the client, 2026-11-24): a screen that shows the box gets a suggestion, never a fail. It is taste, and no source on the shelf says it. In light mode, blending a photo shot on white with a "multiply" blend lets the card's colour show through the white. In dark mode that blend darkens the thing itself, so there the photo is cut out from its background, or set on a white tile of its own that reads as part of the card's design. Check: does any photo on this screen sit on a background of another colour, and does its own background show as a box, in light mode and in dark? Sources: none on the shelf; the client's taste.
+**A photo of a thing shot on a plain background sits on the screen without its background showing as a box: on a card of another colour, the background drops away and only the thing shows.** This is taste, not a hard rule (the client, 2026-11-24): a screen that shows the box gets a suggestion, never a fail. No source on the shelf says it. In light mode, blending a photo shot on white with a "multiply" blend lets the card's colour show through the white. In dark mode that blend darkens the thing itself, so there the photo is cut out from its background, or set on a white tile of its own that reads as part of the card's design. Check: does any photo on this screen sit on a background of another colour, and does its own background show as a box, in light mode and in dark? Sources: none on the shelf; the client's taste.
 
 Example, not part of the claim: A shop's product tile with a mug shot on white, on a beige card. Pass: the white drops away and the mug sits on the beige. Fail: the mug sits in a white square in the middle of the beige card.
 
@@ -2418,7 +2422,7 @@ Picture of the example: `principles/examples/a-product-photo-shows-no-box-of-its
 
 ## Delight: Make it human.
 
-### One miss does not zero what was done
+### D241. One miss does not zero what was done
 
 Called for by: numbers. Cross-check: Nielsen 9, Help users recognize, diagnose, and recover from errors.
 
@@ -2428,7 +2432,7 @@ Example, not part of the claim: A language-learning app's home screen the day af
 
 Picture of the example: `principles/examples/one-miss-does-not-zero-what-was-done.svg`.
 
-### An entry is taken without a verdict
+### D242. An entry is taken without a verdict
 
 Called for by: entry. Cross-check: Nielsen 2, Match between the system and the real world.
 

@@ -1,28 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="-apple-system, Helvetica, Arial, sans-serif">
-  <title>The default is never the loss: A password manager&#x27;s Delete Vault prompt</title>
-  <rect width="560" height="300" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="460" viewBox="0 -130 560 460" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <title>The default is never the loss: A password manager&#x27;s Delete Vault prompt, animated</title>
+  <desc>Animated, 7-second loop. Return is pressed, out of habit, while Delete Vault? is showing. Left: Delete is red but not the default, so Return does nothing. Right: Delete is the bold default, so Return deletes the vault and its 212 passwords.</desc>
+<g id="rule-band"><rect x="0" y="-130" width="560" height="130" fill="#f2f2f7"/>
+<rect x="20" y="-120" width="45.0" height="16" rx="8" fill="#e3e3e8"/><text x="42.5" y="-108" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3a3a3c">loses</text>
+<text x="20" y="-84" font-size="14" font-weight="700" fill="#1c1c1e">D49 · The default is never the loss</text>
+<text x="20" y="-64" font-size="12" fill="#3a3a3c">The control a person may take without reading never destroys anything: not the</text>
+<text x="20" y="-48" font-size="12" fill="#3a3a3c">prominent one, not the default, not the one a keyboard&#x27;s Return or a double tap</text>
+<text x="20" y="-32" font-size="12" fill="#3a3a3c">fires. A loss the person did not deliberately choose wears the platform&#x27;s mark of</text>
+<text x="20" y="-16" font-size="12" fill="#3a3a3c">destruction and sits beside a plain Cancel.</text>
+<line x1="0" y1="-0.5" x2="560" y2="-0.5" stroke="#c7c7cc"/></g>
+
+  <rect width="560" height="330" fill="#ffffff"/>
   <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A password manager&#x27;s Delete Vault prompt</text>
-  <!-- Pass -->
-  <rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <rect x="40" y="50" width="220" height="196" rx="14" fill="#f2f2f7"/>
-  <rect x="54" y="90" width="192" height="110" rx="12" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <text x="150" y="120" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Delete Vault?</text>
-  <text x="150" y="140" font-size="11" text-anchor="middle" fill="#8e8e93">All 212 passwords will go.</text>
-  <rect x="66" y="158" width="78" height="30" rx="10" fill="#f2f2f7"/>
-  <text x="105" y="177.32" font-size="12" text-anchor="middle" fill="#007aff">Cancel</text>
-  <rect x="156" y="158" width="78" height="30" rx="10" fill="#f2f2f7"/>
-  <text x="195" y="177.32" font-size="12" text-anchor="middle" fill="#ff3b30">Delete</text>
-  <!-- Fail -->
-  <rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <rect x="300" y="50" width="220" height="196" rx="14" fill="#f2f2f7"/>
-  <rect x="314" y="90" width="192" height="110" rx="12" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <text x="410" y="120" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Delete Vault?</text>
-  <text x="410" y="140" font-size="11" text-anchor="middle" fill="#8e8e93">All 212 passwords will go.</text>
-  <rect x="326" y="158" width="78" height="30" rx="10" fill="#f2f2f7"/>
-  <text x="365" y="177.32" font-size="12" text-anchor="middle" fill="#007aff">Cancel</text>
-  <rect x="416" y="158" width="78" height="30" rx="10" fill="#ff3b30"/>
-  <text x="455" y="177.32" font-size="12" text-anchor="middle" font-weight="600" fill="#ffffff">Delete</text>
-  <text x="455" y="216" font-size="11" text-anchor="middle" fill="#d70015">⏎ Return</text>
-  <text x="150" y="276" text-anchor="middle" font-size="11.5" font-weight="600" fill="#248a3d">Pass: Delete is red, Return fires nothing</text>
-  <text x="410" y="276" text-anchor="middle" font-size="11" font-weight="600" fill="#d70015">Fail: Delete is the bold default Return fires</text>
+  <clipPath id="c14"><rect x="40" y="50" width="220" height="196" rx="14"/></clipPath><g clip-path="url(#c14)"><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.0001;0.0014;0.9929;1.0000" dur="7s" repeatCount="indefinite"/><rect x="40" y="50" width="220" height="196" fill="#fff"/><rect x="40" y="50" width="220" height="196" fill="#f2f2f7"/><rect x="56" y="86" width="188" height="104" rx="12" fill="#fff" stroke="#c7c7cc"/><text x="150" y="112" text-anchor="middle" font-size="13" font-weight="600" fill="#1c1c1e">Delete Vault?</text><text x="150" y="128" text-anchor="middle" font-size="10.5" fill="#8e8e93">All 212 passwords will go.</text><rect x="68" y="146" width="76" height="26" rx="9" fill="#e5e5ea"/><text x="106.0" y="163.5" text-anchor="middle" font-size="11" font-weight="600" fill="#007aff">Cancel</text><rect x="156" y="146" width="76" height="26" rx="9" fill="#fde4e2"/><text x="194.0" y="163.5" text-anchor="middle" font-size="11" font-weight="600" fill="#ff3b30">Delete</text></g></g><rect x="133" y="206" width="34" height="18" rx="4" fill="#f2f2f7" stroke="#c7c7cc"/><text x="150" y="219" text-anchor="middle" font-size="9.5" fill="#1c1c1e">Return</text><rect x="133" y="206" width="34" height="18" rx="4" fill="rgb(0 122 255 / 0.35)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.2229;0.2286;0.2643;0.2700;1.0000" dur="7s" repeatCount="indefinite"/></rect><g class="caption" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.2400;0.2571;0.9857;1.0000" dur="7s" repeatCount="indefinite"/><rect x="87.3" y="256" width="125.3" height="19.5" rx="3" fill="#fff4b0" stroke="#e3c34a" stroke-width="0.8"/><text x="150" y="270.0" text-anchor="middle" font-size="10.5" font-style="italic" fill="#1d6b32">Return fires nothing</text></g><rect x="40" y="50" width="220" height="196" rx="14" fill="none" stroke="#c7c7cc"/><clipPath id="c15"><rect x="300" y="50" width="220" height="196" rx="14"/></clipPath><g clip-path="url(#c15)"><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.0001;0.0014;0.2857;0.3029;1.0000" dur="7s" repeatCount="indefinite"/><rect x="300" y="50" width="220" height="196" fill="#fff"/><rect x="300" y="50" width="220" height="196" fill="#f2f2f7"/><rect x="316" y="86" width="188" height="104" rx="12" fill="#fff" stroke="#c7c7cc"/><text x="410" y="112" text-anchor="middle" font-size="13" font-weight="600" fill="#1c1c1e">Delete Vault?</text><text x="410" y="128" text-anchor="middle" font-size="10.5" fill="#8e8e93">All 212 passwords will go.</text><rect x="328" y="146" width="76" height="26" rx="9" fill="#e5e5ea"/><text x="366.0" y="163.5" text-anchor="middle" font-size="11" font-weight="600" fill="#007aff">Cancel</text><rect x="416" y="146" width="76" height="26" rx="9" fill="#ff3b30"/><text x="454.0" y="163.5" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Delete</text></g></g><rect x="393" y="206" width="34" height="18" rx="4" fill="#f2f2f7" stroke="#c7c7cc"/><text x="410" y="219" text-anchor="middle" font-size="9.5" fill="#1c1c1e">Return</text><rect x="393" y="206" width="34" height="18" rx="4" fill="rgb(0 122 255 / 0.35)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.2229;0.2286;0.2643;0.2700;1.0000" dur="7s" repeatCount="indefinite"/></rect><g clip-path="url(#c15)"><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.2686;0.2857;0.9929;1.0000" dur="7s" repeatCount="indefinite"/><rect x="300" y="50" width="220" height="196" fill="#fff"/><rect x="300" y="50" width="220" height="196" fill="#f2f2f7"/><text x="410" y="140" text-anchor="middle" font-size="13" font-weight="600" fill="#d70015">Vault deleted</text><text x="410" y="158" text-anchor="middle" font-size="10.5" fill="#8e8e93">212 passwords gone</text></g></g><rect x="393" y="206" width="34" height="18" rx="4" fill="#f2f2f7" stroke="#c7c7cc"/><text x="410" y="219" text-anchor="middle" font-size="9.5" fill="#1c1c1e">Return</text><rect x="393" y="206" width="34" height="18" rx="4" fill="rgb(0 122 255 / 0.35)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.2229;0.2286;0.2643;0.2700;1.0000" dur="7s" repeatCount="indefinite"/></rect><rect x="300" y="50" width="220" height="196" rx="14" fill="none" stroke="#c7c7cc"/>
+  <text x="150" y="306" text-anchor="middle" font-size="12.5" font-weight="600" fill="#248a3d">Pass: Delete is red, Return fires nothing</text>
+  <text x="410" y="306" text-anchor="middle" font-size="12.5" font-weight="600" fill="#d70015">Fail: Return deletes the vault</text>
 </svg>

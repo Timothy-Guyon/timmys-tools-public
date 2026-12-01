@@ -1,23 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="-apple-system, Helvetica, Arial, sans-serif">
-  <title>What a feature does poorly is told before and as it happens: A scanner app in a dim room</title>
-  <rect width="560" height="300" fill="#ffffff"/>
-  <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A scanner app in a dim room</text>
-  <!-- Pass -->
-  <rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <rect x="40" y="50" width="220" height="196" rx="14" fill="#1c1c1e"/>
-  <rect x="70" y="70" width="160" height="96" fill="#2c2c2e" stroke="#636366" stroke-width="1"/>
-  <rect x="50" y="174" width="200" height="40" rx="8" fill="rgb(0 0 0 / 0.7)"/>
-  <text x="58" y="190" font-size="11" font-weight="600" fill="#fff">Too dark to read the text.</text>
-  <text x="58" y="206" font-size="10" fill="#d1d1d6">Turn on the light or move.</text>
-  <rect x="190" y="220" width="60" height="22" rx="11" fill="#ffd60a"/>
-  <text x="220" y="234.96" font-size="11" text-anchor="middle" font-weight="600" fill="#1c1c1e">Flash</text>
-  <!-- Fail -->
-  <rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <rect x="300" y="50" width="220" height="196" rx="14" fill="#1c1c1e"/>
-  <rect x="314" y="64" width="192" height="168" rx="6" fill="#ffffff"/>
-  <text x="324" y="94" font-size="12" fill="#1c1c1e">Ťh3 qu!ck br0wn</text>
-  <text x="324" y="116" font-size="12" fill="#1c1c1e">f0x jumq5 ov3r</text>
-  <text x="324" y="138" font-size="12" fill="#1c1c1e">tl1e l@zy d0g</text>
-  <text x="150" y="276" text-anchor="middle" font-size="14.5" font-weight="600" fill="#248a3d">Pass: says too dark, offers Flash</text>
-  <text x="410" y="276" text-anchor="middle" font-size="15" font-weight="600" fill="#d70015">Fail: garbled text, no word why</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="444" viewBox="0 -114 560 444" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <title>What a feature does poorly is told before and as it happens: A document scanner in a dim room, animated</title>
+  <desc>Animated, 8-second loop. A page is scanned in a dim room. Left: the viewfinder says it is too dark to read the text and offers Flash, and with the flash on the text is read. Right: the scan goes ahead and returns garbled text with no word about the light.</desc>
+<g id="rule-band"><rect x="0" y="-114" width="560" height="114" fill="#f2f2f7"/>
+<rect x="20" y="-104" width="69.8" height="16" rx="8" fill="#e3e3e8"/><text x="54.9" y="-92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3a3a3c">generated</text>
+<text x="20" y="-68" font-size="14" font-weight="700" fill="#1c1c1e">D92 · What a feature does poorly is told before and as it happens</text>
+<text x="20" y="-48" font-size="12" fill="#3a3a3c">Where a feature works poorly in conditions a person can meet or change, the screen</text>
+<text x="20" y="-32" font-size="12" fill="#3a3a3c">says so before they rely on it, and when a poor result comes from such a condition,</text>
+<text x="20" y="-16" font-size="12" fill="#3a3a3c">it names the condition and what to change, as it happens.</text>
+<line x1="0" y1="-0.5" x2="560" y2="-0.5" stroke="#c7c7cc"/></g>
+
+  <rect width="560" height="330" fill="#ffffff"/>
+  <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A document scanner in a dim room</text>
+  <clipPath id="c24"><rect x="40" y="50" width="220" height="196" rx="14"/></clipPath><g clip-path="url(#c24)"><rect x="40" y="50" width="220" height="196" fill="#1c1c1e"/></g><rect x="70" y="62" width="160" height="110" rx="4" fill="#3a3a3c"/><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.3375;0.3750;0.9875;1.0000" dur="8s" repeatCount="indefinite"/><rect x="70" y="62" width="160" height="110" rx="4" fill="#f2f2f7"/><rect x="84" y="80" width="120" height="5" rx="2" fill="#8e8e93"/><rect x="84" y="94" width="100" height="5" rx="2" fill="#8e8e93"/><rect x="84" y="108" width="110" height="5" rx="2" fill="#8e8e93"/><rect x="84" y="122" width="80" height="5" rx="2" fill="#8e8e93"/></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.0875;0.1000;0.3500;0.3625;1.0000" dur="8s" repeatCount="indefinite"/><rect x="52" y="180" width="196" height="40" rx="8" fill="rgb(0 0 0 / 0.75)"/><text x="62" y="196" font-size="10.5" fill="#fff">Too dark to read the text.</text><text x="62" y="211" font-size="9.5" fill="#aeaeb2">Turn on the light or move.</text><rect x="196" y="214" width="44" height="20" rx="10" fill="#ffd60a"/><text x="218" y="228" text-anchor="middle" font-size="10" fill="#1c1c1e">Flash</text></g><circle cx="218" cy="224" r="10" fill="rgb(0 0 0 / 0.15)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.2925;0.3000;0.3375;0.3450;1.0000" dur="8s" repeatCount="indefinite"/></circle><g class="caption" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.3975;0.4125;0.9875;1.0000" dur="8s" repeatCount="indefinite"/><rect x="70.7" y="256" width="158.7" height="19.5" rx="3" fill="#fff4b0" stroke="#e3c34a" stroke-width="0.8"/><text x="150" y="270.0" text-anchor="middle" font-size="10.5" font-style="italic" fill="#1d6b32">flash on: the text is read</text></g><rect x="40" y="50" width="220" height="196" rx="14" fill="none" stroke="#c7c7cc"/><clipPath id="c25"><rect x="300" y="50" width="220" height="196" rx="14"/></clipPath><g clip-path="url(#c25)"><rect x="300" y="50" width="220" height="196" fill="#1c1c1e"/></g><rect x="330" y="62" width="160" height="110" rx="4" fill="#3a3a3c"/><circle cx="410" cy="210" r="14" fill="#fff"/><circle cx="410" cy="210" r="13" fill="rgb(0 0 0 / 0.15)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1925;0.2000;0.2375;0.2450;1.0000" dur="8s" repeatCount="indefinite"/></circle><g clip-path="url(#c25)"><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.2350;0.2500;0.9938;1.0000" dur="8s" repeatCount="indefinite"/><rect x="300" y="50" width="220" height="196" fill="#fff"/><rect x="300" y="50" width="220" height="196" fill="#fff"/><text x="320" y="90" font-size="13" fill="#1c1c1e">Th3 qu!ck br0wn</text><text x="320" y="110" font-size="13" fill="#1c1c1e">f0x jumq5 ov3r</text><text x="320" y="130" font-size="13" fill="#1c1c1e">tl1e l@zy d0g</text></g></g><g class="caption" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.2850;0.3000;0.9875;1.0000" dur="8s" repeatCount="indefinite"/><rect x="302.8" y="256" width="214.3" height="19.5" rx="3" fill="#fff4b0" stroke="#e3c34a" stroke-width="0.8"/><text x="410" y="270.0" text-anchor="middle" font-size="10.5" font-style="italic" fill="#b3261e">garbled, and no word about the light</text></g><rect x="300" y="50" width="220" height="196" rx="14" fill="none" stroke="#c7c7cc"/>
+  <text x="150" y="306" text-anchor="middle" font-size="13.5" font-weight="600" fill="#248a3d">Pass: says too dark, offers Flash</text>
+  <text x="410" y="306" text-anchor="middle" font-size="13.5" font-weight="600" fill="#d70015">Fail: garbled text, no word why</text>
 </svg>

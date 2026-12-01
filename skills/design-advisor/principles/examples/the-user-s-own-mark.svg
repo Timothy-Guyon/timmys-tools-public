@@ -1,39 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="-apple-system, Helvetica, Arial, sans-serif">
-  <title>The user&#x27;s own mark: A shopping list app</title>
-  <rect width="560" height="300" fill="#ffffff"/>
-  <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A shopping list app</text>
-  <!-- Pass -->
-  <rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <path d="M40 86 V64 a14 14 0 0 1 14 -14 H246 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/>
-  <line x1="40" y1="86" x2="260" y2="86" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <text x="150" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Shopping</text>
-  <circle cx="64" cy="107" r="9" fill="#34c759"/>
-  <path transform="translate(40 50)" d="M20 57 l3 3 l5 -6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="82" y="112" font-size="13" fill="#8e8e93">Bread</text>
-  <line x1="40" y1="124" x2="260" y2="124" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <circle cx="64" cy="141" r="9" fill="#34c759"/>
-  <path transform="translate(40 50)" d="M20 91 l3 3 l5 -6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="82" y="146" font-size="13" fill="#8e8e93">Milk</text>
-  <line x1="40" y1="158" x2="260" y2="158" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <circle cx="64" cy="175" r="9" fill="none" stroke="#c7c7cc" stroke-width="1.5"/>
-  <text x="82" y="180" font-size="13" fill="#1c1c1e">Apples</text>
-  <line x1="40" y1="192" x2="260" y2="192" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <circle cx="64" cy="209" r="9" fill="none" stroke="#c7c7cc" stroke-width="1.5"/>
-  <text x="82" y="214" font-size="13" fill="#1c1c1e">Rice</text>
-  <line x1="40" y1="226" x2="260" y2="226" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <!-- Fail -->
-  <rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <path d="M300 86 V64 a14 14 0 0 1 14 -14 H506 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/>
-  <line x1="300" y1="86" x2="520" y2="86" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <text x="410" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Shopping</text>
-  <text x="314" y="112" font-size="13" fill="#1c1c1e">Bread</text>
-  <line x1="300" y1="124" x2="520" y2="124" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <text x="314" y="146" font-size="13" fill="#1c1c1e">Milk</text>
-  <line x1="300" y1="158" x2="520" y2="158" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <text x="314" y="180" font-size="13" fill="#1c1c1e">Apples</text>
-  <line x1="300" y1="192" x2="520" y2="192" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <text x="314" y="214" font-size="13" fill="#1c1c1e">Rice</text>
-  <line x1="300" y1="226" x2="520" y2="226" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <text x="150" y="276" text-anchor="middle" font-size="12" font-weight="600" fill="#248a3d">Pass: tapped items tick, and stay ticked</text>
-  <text x="410" y="276" text-anchor="middle" font-size="12.5" font-weight="600" fill="#d70015">Fail: no way to tick, every item alike</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="444" viewBox="0 -114 560 444" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <title>The user&#x27;s own mark: A shopping list app, items picked up, animated</title>
+  <desc>Animated, 7-second loop. Bread and Milk go in the trolley and are tapped. Left: each tap ticks the item and the tick stays. Right: the list cannot be ticked, so the taps do nothing and every item looks the same.</desc>
+<g id="rule-band"><rect x="0" y="-114" width="560" height="114" fill="#f2f2f7"/>
+<rect x="20" y="-104" width="38.8" height="16" rx="8" fill="#e3e3e8"/><text x="39.4" y="-92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3a3a3c">list</text>
+<text x="20" y="-68" font-size="14" font-weight="700" fill="#1c1c1e">D44 · The user&#x27;s own mark</text>
+<text x="20" y="-48" font-size="12" fill="#3a3a3c">A list a person works through lets them mark an entry done, or move it, by their own</text>
+<text x="20" y="-32" font-size="12" fill="#3a3a3c">hand, since people keep their place by marking the world, and a list they cannot</text>
+<text x="20" y="-16" font-size="12" fill="#3a3a3c">mark is copied so it can be.</text>
+<line x1="0" y1="-0.5" x2="560" y2="-0.5" stroke="#c7c7cc"/></g>
+
+  <rect width="560" height="330" fill="#ffffff"/>
+  <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A shopping list app, items picked up</text>
+  <clipPath id="c12"><rect x="40" y="50" width="220" height="196" rx="14"/></clipPath><rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/><path d="M40 86 V64 a14 14 0 0 1 14 -14 H246 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/><line x1="40" y1="86" x2="260" y2="86" stroke="rgb(0 0 0 / 0.12)"/><text x="150" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Shopping</text><circle cx="64" cy="106" r="7" fill="#fff" stroke="#c7c7cc" stroke-width="1.5"/><text x="80" y="110" font-size="12.5" fill="#1c1c1e">Bread</text><line x1="40" y1="120" x2="260" y2="120" stroke="rgb(0 0 0 / 0.12)"/><circle cx="64" cy="134" r="7" fill="#fff" stroke="#c7c7cc" stroke-width="1.5"/><text x="80" y="138" font-size="12.5" fill="#1c1c1e">Milk</text><line x1="40" y1="148" x2="260" y2="148" stroke="rgb(0 0 0 / 0.12)"/><circle cx="64" cy="162" r="7" fill="#fff" stroke="#c7c7cc" stroke-width="1.5"/><text x="80" y="166" font-size="12.5" fill="#1c1c1e">Apples</text><line x1="40" y1="176" x2="260" y2="176" stroke="rgb(0 0 0 / 0.12)"/><circle cx="64" cy="190" r="7" fill="#fff" stroke="#c7c7cc" stroke-width="1.5"/><text x="80" y="194" font-size="12.5" fill="#1c1c1e">Rice</text><line x1="40" y1="204" x2="260" y2="204" stroke="rgb(0 0 0 / 0.12)"/><circle cx="64" cy="106" r="10" fill="rgb(0 0 0 / 0.15)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1343;0.1429;0.1857;0.1943;1.0000" dur="7s" repeatCount="indefinite"/></circle><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1571;0.1643;0.9857;0.9929;1.0000" dur="7s" repeatCount="indefinite"/><circle cx="64" cy="106" r="7" fill="#34c759"/><path d="M60.8 106 l2.2 2.4 l4.3 -4.8" fill="none" stroke="#fff" stroke-width="1.7"/><rect x="78" y="98" width="60" height="16" fill="#fff" opacity="0.5"/></g><circle cx="64" cy="134" r="10" fill="rgb(0 0 0 / 0.15)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.2771;0.2857;0.3286;0.3371;1.0000" dur="7s" repeatCount="indefinite"/></circle><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.3000;0.3071;0.9857;0.9929;1.0000" dur="7s" repeatCount="indefinite"/><circle cx="64" cy="134" r="7" fill="#34c759"/><path d="M60.8 134 l2.2 2.4 l4.3 -4.8" fill="none" stroke="#fff" stroke-width="1.7"/><rect x="78" y="126" width="60" height="16" fill="#fff" opacity="0.5"/></g><g class="caption" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.3257;0.3429;0.9857;1.0000" dur="7s" repeatCount="indefinite"/><rect x="84.6" y="256" width="130.9" height="19.5" rx="3" fill="#fff4b0" stroke="#e3c34a" stroke-width="0.8"/><text x="150" y="270.0" text-anchor="middle" font-size="10.5" font-style="italic" fill="#1d6b32">ticked, and they stay</text></g><rect x="40" y="50" width="220" height="196" rx="14" fill="none" stroke="#c7c7cc"/><clipPath id="c13"><rect x="300" y="50" width="220" height="196" rx="14"/></clipPath><rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/><path d="M300 86 V64 a14 14 0 0 1 14 -14 H506 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/><line x1="300" y1="86" x2="520" y2="86" stroke="rgb(0 0 0 / 0.12)"/><text x="410" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Shopping</text><text x="314" y="110" font-size="12.5" fill="#1c1c1e">Bread</text><line x1="300" y1="120" x2="520" y2="120" stroke="rgb(0 0 0 / 0.12)"/><text x="314" y="138" font-size="12.5" fill="#1c1c1e">Milk</text><line x1="300" y1="148" x2="520" y2="148" stroke="rgb(0 0 0 / 0.12)"/><text x="314" y="166" font-size="12.5" fill="#1c1c1e">Apples</text><line x1="300" y1="176" x2="520" y2="176" stroke="rgb(0 0 0 / 0.12)"/><text x="314" y="194" font-size="12.5" fill="#1c1c1e">Rice</text><line x1="300" y1="204" x2="520" y2="204" stroke="rgb(0 0 0 / 0.12)"/><circle cx="340" cy="106" r="10" fill="rgb(0 0 0 / 0.15)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1343;0.1429;0.1857;0.1943;1.0000" dur="7s" repeatCount="indefinite"/></circle><circle cx="340" cy="134" r="10" fill="rgb(0 0 0 / 0.15)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.2771;0.2857;0.3286;0.3371;1.0000" dur="7s" repeatCount="indefinite"/></circle><g class="caption" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.3257;0.3429;0.9857;1.0000" dur="7s" repeatCount="indefinite"/><rect x="336.2" y="256" width="147.6" height="19.5" rx="3" fill="#fff4b0" stroke="#e3c34a" stroke-width="0.8"/><text x="410" y="270.0" text-anchor="middle" font-size="10.5" font-style="italic" fill="#b3261e">tapped: nothing marks it</text></g><rect x="300" y="50" width="220" height="196" rx="14" fill="none" stroke="#c7c7cc"/>
+  <text x="150" y="306" text-anchor="middle" font-size="12.5" font-weight="600" fill="#248a3d">Pass: tapped items tick, and stay ticked</text>
+  <text x="410" y="306" text-anchor="middle" font-size="12.5" font-weight="600" fill="#d70015">Fail: no way to tick, every item alike</text>
 </svg>

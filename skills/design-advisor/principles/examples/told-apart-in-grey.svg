@@ -10,9 +10,9 @@
   <text x="78" y="111" font-size="12" fill="#1c1c1e">Delivered</text>
   <circle cx="170" cy="106" r="9" fill="#555"/>
   <text x="184" y="111" font-size="12" fill="#1c1c1e">Delivered</text>
-  <circle cx="64" cy="146" r="9" fill="#ffe680"/>
+  <circle cx="64" cy="146" r="9" fill="#b08800"/>
   <text x="78" y="151" font-size="12" fill="#1c1c1e">Pending</text>
-  <circle cx="170" cy="146" r="9" fill="#e0e0e0"/>
+  <circle cx="170" cy="146" r="9" fill="#8d8d8d"/>
   <text x="184" y="151" font-size="12" fill="#1c1c1e">Pending</text>
   <!-- Fail -->
   <rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>

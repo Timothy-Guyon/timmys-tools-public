@@ -1,6 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="-apple-system, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="430" viewBox="0 -130 560 430" font-family="-apple-system, Helvetica, Arial, sans-serif">
   <title>Told apart by rhythm, not strength: A cooking timer&#x27;s two alerts, felt in a pocket, animated</title>
   <desc>Animated, 4-second loop. Each pulse lights as the phone would tap. Left: the oven gives two taps and the hob four. Right: each gives one tap, the hob&#x27;s slightly bigger.</desc>
+<g id="rule-band"><rect x="0" y="-130" width="560" height="130" fill="#f2f2f7"/>
+<rect x="20" y="-120" width="45.0" height="16" rx="8" fill="#e3e3e8"/><text x="42.5" y="-108" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3a3a3c">sound</text>
+<text x="20" y="-84" font-size="14" font-weight="700" fill="#1c1c1e">D220 · Told apart by rhythm, not strength</text>
+<text x="20" y="-64" font-size="12" fill="#3a3a3c">Where the app&#x27;s sounds or haptics must be told apart from one another, they differ</text>
+<text x="20" y="-48" font-size="12" fill="#3a3a3c">in rhythm, the number and spacing of their beats; a difference only in strength,</text>
+<text x="20" y="-32" font-size="12" fill="#3a3a3c">loudness or pitch never tells two events apart, and a difference only in feel is the</text>
+<text x="20" y="-16" font-size="12" fill="#3a3a3c">weakest of the rest.</text>
+<line x1="0" y1="-0.5" x2="560" y2="-0.5" stroke="#c7c7cc"/></g>
+
+
+
+
+
   <rect width="560" height="300" fill="#ffffff"/>
   <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A cooking timer&#x27;s two alerts, felt in a pocket, animated</text>
   <!-- Pass -->

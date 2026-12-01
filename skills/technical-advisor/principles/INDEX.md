@@ -2,6 +2,8 @@
 
 The principles the client holds for how the app is built, one file per question the Technical Advisor is asked about the shape of a change. Each file holds claims. A claim is one bold sentence, what it means in two or three more, its check as a question, and its sources. A claim is general: it says nothing about the work of the moment, so it holds whatever is being built (Timmy, 2026-10-13). A claim lives in exactly one file, and the same claim made by two texts is written once, with both as its sources.
 
+Each claim carries a permanent number in its heading, T1 onward, so it can be cited by number and name, such as "T1, Ubiquitous language". A new claim takes the next free number, T106, wherever it sits in the files, and this line is updated to the one after; a struck claim's number is never reused, and a claim keeps its number when it moves or is reworded (Timmy, 2026-12-01).
+
 The Technical Advisor (`../SKILL.md`) proposes a claim with its source, and the client accepts or strikes it. An accepted claim is written to its file on the client's word, in a commit that names it; a struck one is deleted. Before a code change, and again at review, the checks are read down the files in this order.
 
 | File | The question |

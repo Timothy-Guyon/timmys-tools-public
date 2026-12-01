@@ -1,32 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="-apple-system, Helvetica, Arial, sans-serif">
-  <title>A wait sits between steps: A hotel search where availability takes 4 seconds</title>
-  <rect width="560" height="300" fill="#ffffff"/>
-  <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A hotel search where availability takes 4 seconds</text>
-  <!-- Pass -->
-  <rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <text x="54" y="60" font-size="11" fill="#8e8e93">Arrival</text>
-  <rect x="54" y="65" width="192" height="30" rx="6" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <text x="62" y="85" font-size="13" fill="#1c1c1e">12 Dec</text>
-  <text x="54" y="110" font-size="11" fill="#8e8e93">Departure</text>
-  <rect x="54" y="115" width="192" height="30" rx="6" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <text x="62" y="135" font-size="13" fill="#1c1c1e">14 Dec</text>
-  <text x="54" y="160" font-size="11" fill="#8e8e93">Guests</text>
-  <rect x="54" y="165" width="192" height="30" rx="6" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <text x="62" y="185" font-size="13" fill="#1c1c1e">2</text>
-  <rect x="54" y="208" width="192" height="30" rx="10" fill="#007aff"/>
-  <text x="150" y="228.04" font-size="14" text-anchor="middle" font-weight="600" fill="#ffffff">Search</text>
-  <!-- Fail -->
-  <rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <text x="314" y="60" font-size="11" fill="#8e8e93">Arrival</text>
-  <rect x="314" y="65" width="192" height="30" rx="6" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <text x="322" y="85" font-size="13" fill="#1c1c1e">12 Dec</text>
-  <text x="314" y="110" font-size="11" fill="#8e8e93">Departure</text>
-  <rect x="314" y="115" width="192" height="30" rx="6" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <text x="314" y="160" font-size="11" fill="#8e8e93">Guests</text>
-  <rect x="314" y="165" width="192" height="30" rx="6" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <rect x="300" y="102" width="220" height="144" fill="rgb(255 255 255 / 0.8)"/>
-  <circle cx="410" cy="170" r="12" fill="none" stroke="#8e8e93" stroke-width="3" stroke-dasharray="15 8"/>
-  <text x="410" y="204" font-size="11" text-anchor="middle" fill="#8e8e93">Checking availability…</text>
-  <text x="150" y="276" text-anchor="middle" font-size="14.5" font-weight="600" fill="#248a3d">Pass: the check runs after Search</text>
-  <text x="410" y="276" text-anchor="middle" font-size="13.5" font-weight="600" fill="#d70015">Fail: freezes after the arrival date</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="444" viewBox="0 -114 560 444" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <title>A wait sits between steps: A hotel search where availability takes four seconds, animated</title>
+  <desc>Animated, 8-second loop. Left: arrival, departure and guests are typed one after another, then Search is tapped and the four-second check runs. Right: the same check starts as soon as the arrival date is typed, freezing the form, so a tap on the departure field does nothing until it ends.</desc>
+<g id="rule-band"><rect x="0" y="-114" width="560" height="114" fill="#f2f2f7"/>
+<rect x="20" y="-104" width="38.8" height="16" rx="8" fill="#e3e3e8"/><text x="39.4" y="-92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3a3a3c">wait</text>
+<rect x="64.8" y="-104" width="45.0" height="16" rx="8" fill="#e3e3e8"/><text x="87.3" y="-92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3a3a3c">steps</text>
+<text x="20" y="-68" font-size="14" font-weight="700" fill="#1c1c1e">D40 · A wait sits between steps</text>
+<text x="20" y="-48" font-size="12" fill="#3a3a3c">Where the app must make a person wait, the wait falls after a step is closed, never</text>
+<text x="20" y="-32" font-size="12" fill="#3a3a3c">inside one, since during a step the person holds the goal and the entries in mind</text>
+<text x="20" y="-16" font-size="12" fill="#3a3a3c">and a wait inside loses them.</text>
+<line x1="0" y1="-0.5" x2="560" y2="-0.5" stroke="#c7c7cc"/></g>
+
+  <rect width="560" height="330" fill="#ffffff"/>
+  <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A hotel search where availability takes four seconds</text>
+  <rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/><text x="54" y="64" font-size="10" fill="#8e8e93">Arrival</text><rect x="54" y="68" width="192" height="26" rx="6" fill="#fff" stroke="#c7c7cc"/><text x="62" y="86" font-size="13" fill="#1c1c1e" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.0938;0.1000;0.9500;0.9562;1.0000" dur="8s" repeatCount="indefinite"/>12 Dec</text><text x="54" y="106" font-size="10" fill="#8e8e93">Departure</text><rect x="54" y="110" width="192" height="26" rx="6" fill="#fff" stroke="#c7c7cc"/><text x="62" y="128" font-size="13" fill="#1c1c1e" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1938;0.2000;0.9500;0.9562;1.0000" dur="8s" repeatCount="indefinite"/>14 Dec</text><text x="54" y="148" font-size="10" fill="#8e8e93">Guests</text><rect x="54" y="152" width="192" height="26" rx="6" fill="#fff" stroke="#c7c7cc"/><text x="62" y="170" font-size="13" fill="#1c1c1e" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.2938;0.3000;0.9500;0.9562;1.0000" dur="8s" repeatCount="indefinite"/>2</text><rect x="54" y="196" width="192" height="30" rx="9" fill="#007aff"/><text x="150" y="216" text-anchor="middle" font-size="14" font-weight="600" fill="#fff"><animate attributeName="opacity" values="1;0;1" keyTimes="0.0000;0.4000;0.8750" dur="8s" calcMode="discrete" repeatCount="indefinite"/>Search</text><circle cx="190" cy="211" r="13" fill="rgb(0 0 0 / 0.15)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.3675;0.3750;0.4125;0.4200;1.0000" dur="8s" repeatCount="indefinite"/></circle><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.3938;0.4000;0.6500;0.6562;1.0000" dur="8s" repeatCount="indefinite"/><g transform="translate(110 211)"><g><animateTransform attributeName="transform" type="rotate" values="0;2880" keyTimes="0.0000;1.0000" dur="8s" repeatCount="indefinite"/><path d="M0 -7 A7 7 0 1 1 -7 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g></g><text x="124" y="215" font-size="12" fill="#fff">Checking…</text></g><text x="150" y="216" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.6438;0.6500;0.8750;0.8812;1.0000" dur="8s" repeatCount="indefinite"/>12 rooms free</text><rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/><text x="314" y="64" font-size="10" fill="#8e8e93">Arrival</text><rect x="314" y="68" width="192" height="26" rx="6" fill="#fff" stroke="#c7c7cc"/><text x="322" y="86" font-size="13" fill="#1c1c1e" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.0938;0.1000;0.9500;0.9562;1.0000" dur="8s" repeatCount="indefinite"/>12 Dec</text><text x="314" y="106" font-size="10" fill="#8e8e93">Departure</text><rect x="314" y="110" width="192" height="26" rx="6" fill="#fff" stroke="#c7c7cc"/><text x="322" y="128" font-size="13" fill="#1c1c1e" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.6688;0.6750;0.9500;0.9562;1.0000" dur="8s" repeatCount="indefinite"/>14 Dec</text><text x="314" y="148" font-size="10" fill="#8e8e93">Guests</text><rect x="314" y="152" width="192" height="26" rx="6" fill="#fff" stroke="#c7c7cc"/><text x="322" y="170" font-size="13" fill="#1c1c1e" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.7438;0.7500;0.9500;0.9562;1.0000" dur="8s" repeatCount="indefinite"/>2</text><rect x="314" y="196" width="192" height="30" rx="9" fill="#007aff"/><text x="410" y="216" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">Search</text><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1125;0.1250;0.6250;0.6375;1.0000" dur="8s" repeatCount="indefinite"/><rect x="300" y="50" width="220" height="196" rx="14" fill="rgb(255 255 255 / 0.75)"/><g transform="translate(410 150)"><g><animateTransform attributeName="transform" type="rotate" values="0;2880" keyTimes="0.0000;1.0000" dur="8s" repeatCount="indefinite"/><path d="M0 -12 A12 12 0 1 1 -12 0" fill="none" stroke="#8e8e93" stroke-width="2.5" stroke-linecap="round"/></g></g><text x="410" y="182" text-anchor="middle" font-size="11" fill="#8e8e93">Checking availability…</text></g><circle cx="410" cy="118" r="13" fill="rgb(0 0 0 / 0.15)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.2425;0.2500;0.2875;0.2950;1.0000" dur="8s" repeatCount="indefinite"/></circle><g class="caption" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.2350;0.2500;0.6000;0.6150;1.0000" dur="8s" repeatCount="indefinite"/><rect x="336.2" y="256" width="147.6" height="19.5" rx="3" fill="#fff4b0" stroke="#e3c34a" stroke-width="0.8"/><text x="410" y="270.0" text-anchor="middle" font-size="10.5" font-style="italic" fill="#b3261e">can&#x27;t type the departure</text></g>
+  <text x="150" y="306" text-anchor="middle" font-size="13.5" font-weight="600" fill="#248a3d">Pass: the check runs after Search</text>
+  <text x="410" y="306" text-anchor="middle" font-size="13.5" font-weight="600" fill="#d70015">Fail: freezes after the arrival date</text>
 </svg>

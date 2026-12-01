@@ -1,23 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="-apple-system, Helvetica, Arial, sans-serif">
-  <title>The answer lands at the tap: A clothing shop&#x27;s product page, Add to Bag tapped</title>
-  <rect width="560" height="300" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="460" viewBox="0 -130 560 460" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <title>The answer lands at the tap: A clothing shop&#x27;s product page, Add to Bag tapped, animated</title>
+  <desc>Animated, 6-second loop. Add to Bag is tapped. Left: the button itself turns green and reads Added to Bag, right where the finger and eye are. Right: the button stays the same and a small Added to bag note appears up by the price, away from where the person is looking.</desc>
+<g id="rule-band"><rect x="0" y="-130" width="560" height="130" fill="#f2f2f7"/>
+<rect x="20" y="-120" width="63.6" height="16" rx="8" fill="#e3e3e8"/><text x="51.8" y="-108" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3a3a3c">controls</text>
+<text x="20" y="-84" font-size="14" font-weight="700" fill="#1c1c1e">D34 · The answer lands at the tap</text>
+<text x="20" y="-64" font-size="12" fill="#3a3a3c">What a screen says after a tap appears where the eyes are, on the thing tapped or</text>
+<text x="20" y="-48" font-size="12" fill="#3a3a3c">touching it, since sharp sight covers only about a thumbnail&#x27;s width held at arm&#x27;s</text>
+<text x="20" y="-32" font-size="12" fill="#3a3a3c">length: about a centimetre on a phone held a foot away, one or two on a computer</text>
+<text x="20" y="-16" font-size="12" fill="#3a3a3c">screen; a message elsewhere is in the periphery and is missed.</text>
+<line x1="0" y1="-0.5" x2="560" y2="-0.5" stroke="#c7c7cc"/></g>
+
+  <rect width="560" height="330" fill="#ffffff"/>
   <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A clothing shop&#x27;s product page, Add to Bag tapped</text>
-  <!-- Pass -->
-  <rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <rect x="54" y="64" width="192" height="80" rx="8" fill="#f2f2f7"/>
-  <text x="54" y="166" font-size="14" font-weight="600" fill="#1c1c1e">Linen shirt</text>
-  <text x="246" y="166" font-size="14" text-anchor="end" fill="#1c1c1e">£35</text>
-  <rect x="54" y="200" width="192" height="34" rx="10" fill="#34c759"/>
-  <text x="150" y="222.04" font-size="14" text-anchor="middle" font-weight="600" fill="#ffffff">✓ Added to Bag</text>
-  <!-- Fail -->
-  <rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <rect x="314" y="64" width="192" height="80" rx="8" fill="#f2f2f7"/>
-  <text x="314" y="166" font-size="14" font-weight="600" fill="#1c1c1e">Linen shirt</text>
-  <text x="506" y="166" font-size="14" text-anchor="end" fill="#1c1c1e">£35</text>
-  <text x="314" y="184" font-size="11" fill="#248a3d">Added to bag</text>
-  <rect x="314" y="200" width="192" height="34" rx="10" fill="#007aff"/>
-  <text x="410" y="222.04" font-size="14" text-anchor="middle" font-weight="600" fill="#ffffff">Add to Bag</text>
-  <rect x="308" y="172" width="90" height="18" rx="4" fill="none" stroke="#d70015" stroke-width="2" stroke-dasharray="3 3"/>
-  <text x="150" y="276" text-anchor="middle" font-size="14" font-weight="600" fill="#248a3d">Pass: the button reads Added to Bag</text>
-  <text x="410" y="276" text-anchor="middle" font-size="11.5" font-weight="600" fill="#d70015">Fail: note appears far above, by the price</text>
+  <rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/><rect x="54" y="62" width="192" height="90" rx="8" fill="#f2f2f7"/><text x="54" y="174" font-size="13" font-weight="600" fill="#1c1c1e">Linen shirt</text><text x="246" y="174" font-size="13" text-anchor="end" fill="#1c1c1e">£35</text><rect x="54" y="198" width="192" height="32" rx="9" fill="#007aff"/><text x="150.0" y="218.5" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">Add to Bag</text><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1783;0.1917;0.9000;0.9133;1.0000" dur="6s" repeatCount="indefinite"/><rect x="54" y="198" width="192" height="32" rx="9" fill="#34c759"/><text x="150.0" y="218.5" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">✓ Added to Bag</text></g><circle cx="190" cy="214" r="13" fill="rgb(0 0 0 / 0.15)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1233;0.1333;0.1833;0.1933;1.0000" dur="6s" repeatCount="indefinite"/></circle><rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/><rect x="314" y="62" width="192" height="90" rx="8" fill="#f2f2f7"/><text x="314" y="174" font-size="13" font-weight="600" fill="#1c1c1e">Linen shirt</text><text x="506" y="174" font-size="13" text-anchor="end" fill="#1c1c1e">£35</text><rect x="314" y="198" width="192" height="32" rx="9" fill="#007aff"/><text x="410.0" y="218.5" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">Add to Bag</text><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1783;0.1917;0.9000;0.9133;1.0000" dur="6s" repeatCount="indefinite"/><text x="314" y="190" font-size="10.5" fill="#248a3d">Added to bag</text></g><g class="caption" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.2133;0.2333;0.9000;0.9200;1.0000" dur="6s" repeatCount="indefinite"/><rect x="302.0" y="256" width="216.0" height="18.4" rx="3" fill="#fff4b0" stroke="#e3c34a" stroke-width="0.8"/><text x="410" y="268.9" text-anchor="middle" font-size="9.4" font-style="italic" fill="#b3261e">the eye is on the button: nothing changed</text><path d="M450.0 256.0 L450.0 238.0" fill="none" stroke="#c9a227" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="25.0" stroke-dashoffset="25.0"><animate attributeName="stroke-dashoffset" values="25.0;25.0;0;0;25.0;25.0" keyTimes="0.0000;0.2317;0.2917;0.9167;0.9183;1.0000" dur="6s" repeatCount="indefinite"/></path><polygon points="450.0,233.0 453.5,240.0 446.5,240.0" fill="#c9a227" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.2833;0.2917;0.9000;0.9083;1.0000" dur="6s" repeatCount="indefinite"/></polygon></g><circle cx="450" cy="214" r="13" fill="rgb(0 0 0 / 0.15)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1233;0.1333;0.1833;0.1933;1.0000" dur="6s" repeatCount="indefinite"/></circle>
+  <text x="150" y="306" text-anchor="middle" font-size="12.5" font-weight="600" fill="#248a3d">Pass: the button reads Added to Bag</text>
+  <text x="410" y="306" text-anchor="middle" font-size="12.5" font-weight="600" fill="#d70015">Fail: a note appears far above, by the price</text>
 </svg>

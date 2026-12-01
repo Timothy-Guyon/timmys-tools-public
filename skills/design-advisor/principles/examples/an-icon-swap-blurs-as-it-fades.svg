@@ -1,6 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="-apple-system, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="414" viewBox="0 -114 560 414" font-family="-apple-system, Helvetica, Arial, sans-serif">
 <title>An icon swap blurs as it fades: a Copy button turning into a tick and back, animated</title>
 <desc>Animated. Each half-second swap: on the left both icons blur as they cross-fade; on the right they cross-fade sharp, so two icons show stacked mid-swap.</desc>
+<g id="rule-band"><rect x="0" y="-114" width="560" height="114" fill="#f2f2f7"/>
+<rect x="20" y="-104" width="45.0" height="16" rx="8" fill="#fdebd3"/><text x="42.5" y="-92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8a4400">taste</text>
+<rect x="71.0" y="-104" width="51.2" height="16" rx="8" fill="#e3e3e8"/><text x="96.6" y="-92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3a3a3c">motion</text>
+<text x="20" y="-68" font-size="14" font-weight="700" fill="#1c1c1e">D238 · An icon swap blurs as it fades</text>
+<text x="20" y="-48" font-size="12" fill="#3a3a3c">Where one icon or label cross-fades into another in place, both are softened with a</text>
+<text x="20" y="-32" font-size="12" fill="#3a3a3c">slight blur while they cross, so the eye sees one thing change rather than two</text>
+<text x="20" y="-16" font-size="12" fill="#3a3a3c">things stacked.</text>
+<line x1="0" y1="-0.5" x2="560" y2="-0.5" stroke="#c7c7cc"/></g>
+
+
+
+
+
 <defs><filter id="fc1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="0"><animate attributeName="stdDeviation" values="0;0;4;4;0;0" keyTimes="0;0.25;0.375;0.75;0.875;1" dur="4s" repeatCount="indefinite"/></feGaussianBlur></filter><filter id="ft1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"><animate attributeName="stdDeviation" values="4;4;0;0;4;4" keyTimes="0;0.25;0.375;0.75;0.875;1" dur="4s" repeatCount="indefinite"/></feGaussianBlur></filter></defs>
 <rect width="560" height="300" fill="#ffffff"/>
 <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A Copy button turning into a tick and back</text>

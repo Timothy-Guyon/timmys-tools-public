@@ -1,6 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="-apple-system, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="414" viewBox="0 -114 560 414" font-family="-apple-system, Helvetica, Arial, sans-serif">
   <title>A second alone: A parcel app&#x27;s Driver arriving notice, animated</title>
   <desc>Animated, 4-second loop. Left: Driver arriving appears and stays. Right: it is replaced by a Rate your driver card half a second after it appears.</desc>
+<g id="rule-band"><rect x="0" y="-114" width="560" height="114" fill="#f2f2f7"/>
+<rect x="20" y="-104" width="51.2" height="16" rx="8" fill="#e3e3e8"/><text x="45.6" y="-92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3a3a3c">motion</text>
+<text x="20" y="-68" font-size="14" font-weight="700" fill="#1c1c1e">D218 · A second alone</text>
+<text x="20" y="-48" font-size="12" fill="#3a3a3c">A thing that appears on a screen on its own is left alone for about a second before</text>
+<text x="20" y="-32" font-size="12" fill="#3a3a3c">anything else appears or moves, since a person needs that long to react to what has</text>
+<text x="20" y="-16" font-size="12" fill="#3a3a3c">arrived.</text>
+<line x1="0" y1="-0.5" x2="560" y2="-0.5" stroke="#c7c7cc"/></g>
+
+
+
+
+
   <rect width="560" height="300" fill="#ffffff"/>
   <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A parcel app&#x27;s Driver arriving notice, animated</text>
   <!-- Pass -->

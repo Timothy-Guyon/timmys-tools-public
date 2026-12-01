@@ -1,31 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="-apple-system, Helvetica, Arial, sans-serif">
-  <title>Every action is answered at once: A shop&#x27;s product page, Add to Bag tapped</title>
-  <rect width="560" height="300" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="460" viewBox="0 -130 560 460" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <title>Every action is answered at once: A shop&#x27;s product page, Add to Bag tapped, animated</title>
+  <desc>Animated, 6-second loop. Add to Bag is tapped and the shop&#x27;s server takes two seconds to reply, then the bag badge reads 1. Left: within a tenth of a second the button shows pressed and reads Adding…. Right: the same button shows nothing until the reply comes.</desc>
+<g id="rule-band"><rect x="0" y="-130" width="560" height="130" fill="#f2f2f7"/>
+<rect x="20" y="-120" width="88.4" height="16" rx="8" fill="#e3e3e8"/><text x="64.2" y="-108" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3a3a3c">every screen</text>
+<text x="20" y="-84" font-size="14" font-weight="700" fill="#1c1c1e">D8 · Every action is answered at once</text>
+<text x="20" y="-64" font-size="12" fill="#3a3a3c">Every action on a screen is answered within a tenth of a second by what happened, in</text>
+<text x="20" y="-48" font-size="12" fill="#3a3a3c">words that read as what to do next, quiet for the small and seen for the large;</text>
+<text x="20" y="-32" font-size="12" fill="#3a3a3c">where the work takes longer, the screen shows at once that the request was received</text>
+<text x="20" y="-16" font-size="12" fill="#3a3a3c">and is under way.</text>
+<line x1="0" y1="-0.5" x2="560" y2="-0.5" stroke="#c7c7cc"/></g>
+
+  <rect width="560" height="330" fill="#ffffff"/>
   <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A shop&#x27;s product page, Add to Bag tapped</text>
-  <!-- Pass -->
-  <rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <path d="M40 86 V64 a14 14 0 0 1 14 -14 H246 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/>
-  <line x1="40" y1="86" x2="260" y2="86" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <text x="150" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Trainers</text>
-  <text x="250" y="73" font-size="13" text-anchor="end" fill="#007aff">Bag</text>
-  <rect x="54" y="96" width="192" height="84" rx="8" fill="#f2f2f7"/>
-  <text x="150" y="144" font-size="12" text-anchor="middle" fill="#8e8e93">photo</text>
-  <rect x="54" y="194" width="192" height="36" rx="10" fill="#0060cc"/>
-  <text x="150" y="217.04" font-size="14" text-anchor="middle" font-weight="600" fill="#ffffff">Adding…</text>
-  <circle cx="252" cy="58" r="7" fill="#ff3b30"/>
-  <text x="252" y="62" font-size="10" text-anchor="middle" font-weight="600" fill="#fff">1</text>
-  <text x="150" y="242" font-size="10" text-anchor="middle" fill="#248a3d">0.1 s after the tap</text>
-  <!-- Fail -->
-  <rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <path d="M300 86 V64 a14 14 0 0 1 14 -14 H506 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/>
-  <line x1="300" y1="86" x2="520" y2="86" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <text x="410" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Trainers</text>
-  <text x="510" y="73" font-size="13" text-anchor="end" fill="#007aff">Bag</text>
-  <rect x="314" y="96" width="192" height="84" rx="8" fill="#f2f2f7"/>
-  <text x="410" y="144" font-size="12" text-anchor="middle" fill="#8e8e93">photo</text>
-  <rect x="314" y="194" width="192" height="36" rx="10" fill="#007aff"/>
-  <text x="410" y="217.04" font-size="14" text-anchor="middle" font-weight="600" fill="#ffffff">Add to Bag</text>
-  <text x="410" y="242" font-size="10" text-anchor="middle" fill="#d70015">2 s after the tap: unchanged</text>
-  <text x="150" y="276" text-anchor="middle" font-size="12.5" font-weight="600" fill="#248a3d">Pass: pressed and Adding… within 0.1 s</text>
-  <text x="410" y="276" text-anchor="middle" font-size="14" font-weight="600" fill="#d70015">Fail: nothing shows for two seconds</text>
+  <rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/><path d="M40 86 V64 a14 14 0 0 1 14 -14 H246 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/><line x1="40" y1="86" x2="260" y2="86" stroke="rgb(0 0 0 / 0.12)"/><text x="150" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Trainers</text><text x="238" y="73" font-size="13" text-anchor="end" fill="#007aff">Bag</text><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.4917;0.5000;0.9333;0.9417;1.0000" dur="6s" repeatCount="indefinite"/><circle cx="247" cy="60" r="7" fill="#ff3b30"/><text x="247" y="64" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">1</text></g><rect x="54" y="96" width="192" height="80" rx="8" fill="#f2f2f7"/><text x="150" y="140" text-anchor="middle" font-size="11" fill="#8e8e93">photo</text><rect x="54" y="188" width="192" height="34" rx="9" fill="#007aff"><animate attributeName="fill" values="#007aff;#0051a8;#007aff" keyTimes="0.0000;0.1833;0.5000" dur="6s" calcMode="discrete" repeatCount="indefinite"/></rect><text x="150" y="210" text-anchor="middle" font-size="14" font-weight="600" fill="#fff"><animate attributeName="opacity" values="1;0;1" keyTimes="0.0000;0.1833;0.5000" dur="6s" calcMode="discrete" repeatCount="indefinite"/>Add to Bag</text><text x="150" y="210" text-anchor="middle" font-size="14" font-weight="600" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0.0000;0.1833;0.5000" dur="6s" calcMode="discrete" repeatCount="indefinite"/>Adding…</text><circle cx="190" cy="205" r="13" fill="rgb(0 0 0 / 0.15)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1400;0.1500;0.2000;0.2100;1.0000" dur="6s" repeatCount="indefinite"/></circle><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1467;0.1667;0.5500;0.5700;1.0000" dur="6s" repeatCount="indefinite"/><rect x="70" y="229" width="160" height="4" rx="2" fill="#e5e5ea"/><rect x="70" y="229" width="0" height="4" rx="2" fill="#8e8e93"><animate attributeName="width" values="0;0;160;160" keyTimes="0.0000;0.1667;0.5000;1.0000" dur="6s" repeatCount="indefinite"/></rect><text x="150" y="242" text-anchor="middle" font-size="9.5" fill="#8e8e93">the shop's server is replying</text></g><rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/><path d="M300 86 V64 a14 14 0 0 1 14 -14 H506 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/><line x1="300" y1="86" x2="520" y2="86" stroke="rgb(0 0 0 / 0.12)"/><text x="410" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Trainers</text><text x="498" y="73" font-size="13" text-anchor="end" fill="#007aff">Bag</text><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.4917;0.5000;0.9333;0.9417;1.0000" dur="6s" repeatCount="indefinite"/><circle cx="507" cy="60" r="7" fill="#ff3b30"/><text x="507" y="64" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">1</text></g><rect x="314" y="96" width="192" height="80" rx="8" fill="#f2f2f7"/><text x="410" y="140" text-anchor="middle" font-size="11" fill="#8e8e93">photo</text><rect x="314" y="188" width="192" height="34" rx="9" fill="#007aff"></rect><text x="410" y="210" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">Add to Bag</text><circle cx="450" cy="205" r="13" fill="rgb(0 0 0 / 0.15)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1400;0.1500;0.2000;0.2100;1.0000" dur="6s" repeatCount="indefinite"/></circle><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1467;0.1667;0.5500;0.5700;1.0000" dur="6s" repeatCount="indefinite"/><rect x="330" y="229" width="160" height="4" rx="2" fill="#e5e5ea"/><rect x="330" y="229" width="0" height="4" rx="2" fill="#8e8e93"><animate attributeName="width" values="0;0;160;160" keyTimes="0.0000;0.1667;0.5000;1.0000" dur="6s" repeatCount="indefinite"/></rect><text x="410" y="242" text-anchor="middle" font-size="9.5" fill="#8e8e93">the shop's server is replying</text></g>
+  <text x="150" y="306" text-anchor="middle" font-size="13.5" font-weight="600" fill="#248a3d">Pass: pressed and Adding… at once</text>
+  <text x="410" y="306" text-anchor="middle" font-size="13.5" font-weight="600" fill="#d70015">Fail: nothing shows for two seconds</text>
 </svg>

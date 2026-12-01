@@ -1,26 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="-apple-system, Helvetica, Arial, sans-serif">
-  <title>Undo before friction: A photo app&#x27;s Delete button</title>
-  <rect width="560" height="300" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="444" viewBox="0 -114 560 444" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <title>Undo before friction: A photo app&#x27;s Delete button, animated</title>
+  <desc>Animated, 8-second loop. The photo is deleted. Left: it goes at once to Recently Deleted, an Undo Delete link appears, and tapping it brings the photo back. Right: an Are you sure? dialog appears, Delete is tapped from habit, and the photo is erased for good.</desc>
+<g id="rule-band"><rect x="0" y="-114" width="560" height="114" fill="#f2f2f7"/>
+<rect x="20" y="-104" width="45.0" height="16" rx="8" fill="#e3e3e8"/><text x="42.5" y="-92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3a3a3c">loses</text>
+<rect x="71.0" y="-104" width="94.6" height="16" rx="8" fill="#dbe9ff"/><text x="118.3" y="-92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0b4fa8">accessibility</text>
+<text x="20" y="-68" font-size="14" font-weight="700" fill="#1c1c1e">D24 · Undo before friction</text>
+<text x="20" y="-48" font-size="12" fill="#3a3a3c">Every action a screen takes can be reversed afterwards, several steps back; what the</text>
+<text x="20" y="-32" font-size="12" fill="#3a3a3c">user deletes is moved out of sight and kept, not destroyed; and only an action that</text>
+<text x="20" y="-16" font-size="12" fill="#3a3a3c">cannot be reversed is made harder to take.</text>
+<line x1="0" y1="-0.5" x2="560" y2="-0.5" stroke="#c7c7cc"/></g>
+
+  <rect width="560" height="330" fill="#ffffff"/>
   <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A photo app&#x27;s Delete button</text>
-  <!-- Pass -->
-  <rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <rect x="40" y="50" width="220" height="196" rx="14" fill="#1c1c1e"/>
-  <rect x="70" y="70" width="160" height="100" rx="4" fill="#3a5a40"/>
-  <rect x="48" y="200" width="204" height="34" rx="8" fill="#1c1c1e"/>
-  <text x="58" y="222" font-size="12" fill="#ffffff">In Recently Deleted</text>
-  <text x="242" y="222" font-size="12" text-anchor="end" font-weight="600" fill="#64d2ff">Undo Delete</text>
-  <!-- Fail -->
-  <rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <rect x="300" y="50" width="220" height="196" rx="14" fill="#1c1c1e"/>
-  <rect x="330" y="70" width="160" height="100" rx="4" fill="#3a5a40"/>
-  <rect x="300" y="50" width="220" height="196" rx="14" fill="rgb(0 0 0 / 0.25)"/>
-  <rect x="325" y="106" width="170" height="100" rx="12" fill="#f2f2f7"/>
-  <text x="410" y="130" font-size="13" text-anchor="middle" font-weight="600" fill="#1c1c1e">Are you sure?</text>
-  <text x="410" y="150" font-size="11" text-anchor="middle" fill="#1c1c1e">This cannot be undone.</text>
-  <line x1="325" y1="172" x2="495" y2="172" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <text x="367.5" y="194" font-size="13" text-anchor="middle" fill="#007aff">Cancel</text>
-  <text x="452.5" y="194" font-size="13" text-anchor="middle" font-weight="600" fill="#ff3b30">Delete</text>
-  <line x1="410" y1="172" x2="410" y2="206" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <text x="150" y="276" text-anchor="middle" font-size="15" font-weight="600" fill="#248a3d">Pass: kept 30 days, with Undo</text>
-  <text x="410" y="276" text-anchor="middle" font-size="11.5" font-weight="600" fill="#d70015">Fail: erased for good after Are you sure?</text>
+  <clipPath id="c11"><rect x="40" y="50" width="220" height="196" rx="14"/></clipPath><rect x="40" y="50" width="220" height="196" rx="14" fill="#1c1c1e"/><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0" keyTimes="0.0000;0.0001;0.0013;0.1625;0.1875;0.4000;0.4250;0.9938;1.0000" dur="8s" repeatCount="indefinite"/><rect x="70" y="70" width="160" height="110" rx="4" fill="#3d5a40"/><circle cx="190" cy="100" r="12" fill="#e9c46a"/></g><path d="M144 205 h12 M146 205 v14 h8 v-14 M148 202 h4" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="150" cy="210" r="13" fill="rgb(0 0 0 / 0.15)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1175;0.1250;0.1625;0.1700;1.0000" dur="8s" repeatCount="indefinite"/></circle><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1600;0.1750;0.4125;0.4275;1.0000" dur="8s" repeatCount="indefinite"/><text x="150" y="235" text-anchor="middle" font-size="11" fill="#fff">In Recently Deleted · <tspan fill="#64d2ff">Undo Delete</tspan></text></g><circle cx="190" cy="231" r="11" fill="rgb(0 0 0 / 0.15)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.3550;0.3625;0.4000;0.4075;1.0000" dur="8s" repeatCount="indefinite"/></circle><g class="caption" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1725;0.1875;0.3625;0.3775;1.0000" dur="8s" repeatCount="indefinite"/><rect x="79.0" y="256" width="142.0" height="19.5" rx="3" fill="#fff4b0" stroke="#e3c34a" stroke-width="0.8"/><text x="150" y="270.0" text-anchor="middle" font-size="10.5" font-style="italic" fill="#1d6b32">kept 30 days, with Undo</text><path d="M190.0 256.0 L190.0 247.0" fill="none" stroke="#c9a227" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="16.0" stroke-dashoffset="16.0"><animate attributeName="stroke-dashoffset" values="16.0;16.0;0;0;16.0;16.0" keyTimes="0.0000;0.1862;0.2313;0.3750;0.3762;1.0000" dur="8s" repeatCount="indefinite"/></path><polygon points="190.0,242.0 193.5,249.0 186.5,249.0" fill="#c9a227" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.2250;0.2313;0.3625;0.3687;1.0000" dur="8s" repeatCount="indefinite"/></polygon></g><clipPath id="c12"><rect x="300" y="50" width="220" height="196" rx="14"/></clipPath><rect x="300" y="50" width="220" height="196" rx="14" fill="#1c1c1e"/><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.0001;0.0013;0.3250;0.3500;1.0000" dur="8s" repeatCount="indefinite"/><rect x="330" y="70" width="160" height="110" rx="4" fill="#3d5a40"/><circle cx="450" cy="100" r="12" fill="#e9c46a"/></g><path d="M404 205 h12 M406 205 v14 h8 v-14 M408 202 h4" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="410" cy="210" r="13" fill="rgb(0 0 0 / 0.15)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1175;0.1250;0.1625;0.1700;1.0000" dur="8s" repeatCount="indefinite"/></circle><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1525;0.1625;0.3125;0.3225;1.0000" dur="8s" repeatCount="indefinite"/><rect x="330" y="110" width="160" height="80" rx="12" fill="#f2f2f7"/><text x="410" y="134" text-anchor="middle" font-size="13" font-weight="600" fill="#1c1c1e">Are you sure?</text><text x="410" y="151" text-anchor="middle" font-size="10.5" fill="#3a3a3c">This cannot be undone.</text><line x1="330" y1="162" x2="490" y2="162" stroke="#c7c7cc"/><line x1="410" y1="162" x2="410" y2="190" stroke="#c7c7cc"/><text x="370" y="181" text-anchor="middle" font-size="12" fill="#007aff">Cancel</text><text x="450" y="181" text-anchor="middle" font-size="12" fill="#ff3b30">Delete</text></g><circle cx="450" cy="176" r="11" fill="rgb(0 0 0 / 0.15)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.2550;0.2625;0.3000;0.3075;1.0000" dur="8s" repeatCount="indefinite"/></circle><g class="caption" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.3225;0.3375;0.9875;1.0000" dur="8s" repeatCount="indefinite"/><rect x="302.0" y="256" width="216.0" height="18.4" rx="3" fill="#fff4b0" stroke="#e3c34a" stroke-width="0.8"/><text x="410" y="268.9" text-anchor="middle" font-size="9.4" font-style="italic" fill="#b3261e">Delete tapped from habit: erased for good</text></g>
+  <text x="150" y="306" text-anchor="middle" font-size="12.5" font-weight="600" fill="#248a3d">Pass: kept 30 days, with Undo</text>
+  <text x="410" y="306" text-anchor="middle" font-size="12.5" font-weight="600" fill="#d70015">Fail: erased for good after Are you sure?</text>
 </svg>

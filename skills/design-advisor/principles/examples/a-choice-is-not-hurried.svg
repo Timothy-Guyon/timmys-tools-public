@@ -1,37 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="-apple-system, Helvetica, Arial, sans-serif">
-  <title>A choice is not hurried: A streaming service&#x27;s plan picker</title>
-  <rect width="560" height="300" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="444" viewBox="0 -114 560 444" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <title>A choice is not hurried: A streaming service&#x27;s plan picker, animated</title>
+  <desc>Animated, 8-second loop. The person compares three plans. Left: the plans wait while they look from one to the next. Right: a red countdown ticks down from 0:59, after which the discount is withdrawn.</desc>
+<g id="rule-band"><rect x="0" y="-114" width="560" height="114" fill="#f2f2f7"/>
+<rect x="20" y="-104" width="38.8" height="16" rx="8" fill="#e3e3e8"/><text x="39.4" y="-92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3a3a3c">list</text>
+<text x="20" y="-68" font-size="14" font-weight="700" fill="#1c1c1e">D46 · A choice is not hurried</text>
+<text x="20" y="-48" font-size="12" fill="#3a3a3c">A screen does not press a person to choose against a clock, since a choice made</text>
+<text x="20" y="-32" font-size="12" fill="#3a3a3c">faster than the person can take it in is partly a guess, wrong in proportion to the</text>
+<text x="20" y="-16" font-size="12" fill="#3a3a3c">time cut.</text>
+<line x1="0" y1="-0.5" x2="560" y2="-0.5" stroke="#c7c7cc"/></g>
+
+  <rect width="560" height="330" fill="#ffffff"/>
   <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A streaming service&#x27;s plan picker</text>
-  <!-- Pass -->
-  <rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <path d="M40 86 V64 a14 14 0 0 1 14 -14 H246 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/>
-  <line x1="40" y1="86" x2="260" y2="86" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <text x="150" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Choose a plan</text>
-  <text x="54" y="112" font-size="14" fill="#1c1c1e">Basic</text>
-  <text x="246" y="112" font-size="13" text-anchor="end" fill="#8e8e93">£5</text>
-  <line x1="40" y1="124" x2="260" y2="124" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <text x="54" y="146" font-size="14" fill="#1c1c1e">Standard</text>
-  <text x="246" y="146" font-size="13" text-anchor="end" fill="#8e8e93">£9</text>
-  <line x1="40" y1="158" x2="260" y2="158" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <text x="54" y="180" font-size="14" fill="#1c1c1e">Premium</text>
-  <text x="246" y="180" font-size="13" text-anchor="end" fill="#8e8e93">£13</text>
-  <line x1="40" y1="192" x2="260" y2="192" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <!-- Fail -->
-  <rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <path d="M300 86 V64 a14 14 0 0 1 14 -14 H506 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/>
-  <line x1="300" y1="86" x2="520" y2="86" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <text x="410" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Choose a plan</text>
-  <text x="314" y="112" font-size="14" fill="#1c1c1e">Basic</text>
-  <text x="506" y="112" font-size="13" text-anchor="end" fill="#8e8e93">£5</text>
-  <line x1="300" y1="124" x2="520" y2="124" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <text x="314" y="146" font-size="14" fill="#1c1c1e">Standard</text>
-  <text x="506" y="146" font-size="13" text-anchor="end" fill="#8e8e93">£9</text>
-  <line x1="300" y1="158" x2="520" y2="158" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <text x="314" y="180" font-size="14" fill="#1c1c1e">Premium</text>
-  <text x="506" y="180" font-size="13" text-anchor="end" fill="#8e8e93">£13</text>
-  <line x1="300" y1="192" x2="520" y2="192" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <rect x="310" y="200" width="200" height="34" rx="8" fill="#fff1f0"/>
-  <text x="410" y="222" font-size="13" text-anchor="middle" font-weight="600" fill="#d70015">Offer ends in 0:59</text>
-  <text x="150" y="276" text-anchor="middle" font-size="14" font-weight="600" fill="#248a3d">Pass: the plans wait while compared</text>
-  <text x="410" y="276" text-anchor="middle" font-size="12.5" font-weight="600" fill="#d70015">Fail: 60-second countdown on a discount</text>
+  <rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/><path d="M40 86 V64 a14 14 0 0 1 14 -14 H246 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/><line x1="40" y1="86" x2="260" y2="86" stroke="rgb(0 0 0 / 0.12)"/><text x="150" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Choose a plan</text><text x="54" y="105" font-size="12.5" fill="#1c1c1e">Basic</text><text x="246" y="105" font-size="12" text-anchor="end" fill="#8e8e93">£5</text><line x1="40" y1="114" x2="260" y2="114" stroke="rgb(0 0 0 / 0.12)"/><text x="54" y="133" font-size="12.5" fill="#1c1c1e">Standard</text><text x="246" y="133" font-size="12" text-anchor="end" fill="#8e8e93">£9</text><line x1="40" y1="142" x2="260" y2="142" stroke="rgb(0 0 0 / 0.12)"/><text x="54" y="161" font-size="12.5" fill="#1c1c1e">Premium</text><text x="246" y="161" font-size="12" text-anchor="end" fill="#8e8e93">£13</text><line x1="40" y1="170" x2="260" y2="170" stroke="rgb(0 0 0 / 0.12)"/><circle cx="230" cy="105" r="11" fill="rgb(0 122 255 / 0.18)" opacity="0"><animate attributeName="cx" values="230;230;230;230;230;230" keyTimes="0.0000;0.0750;0.2000;0.3250;0.4500;1.0000" dur="8s" repeatCount="indefinite"/><animate attributeName="cy" values="105;105;133;161;133;133" keyTimes="0.0000;0.0750;0.2000;0.3250;0.4500;1.0000" dur="8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.0525;0.0625;0.4875;0.4975;1.0000" dur="8s" repeatCount="indefinite"/></circle><g class="caption" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.0475;0.0625;0.9875;1.0000" dur="8s" repeatCount="indefinite"/><rect x="104.0" y="256" width="91.9" height="19.5" rx="3" fill="#fff4b0" stroke="#e3c34a" stroke-width="0.8"/><text x="150" y="270.0" text-anchor="middle" font-size="10.5" font-style="italic" fill="#1d6b32">take your time</text></g><rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/><path d="M300 86 V64 a14 14 0 0 1 14 -14 H506 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/><line x1="300" y1="86" x2="520" y2="86" stroke="rgb(0 0 0 / 0.12)"/><text x="410" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Choose a plan</text><text x="314" y="105" font-size="12.5" fill="#1c1c1e">Basic</text><text x="506" y="105" font-size="12" text-anchor="end" fill="#8e8e93">£5</text><line x1="300" y1="114" x2="520" y2="114" stroke="rgb(0 0 0 / 0.12)"/><text x="314" y="133" font-size="12.5" fill="#1c1c1e">Standard</text><text x="506" y="133" font-size="12" text-anchor="end" fill="#8e8e93">£9</text><line x1="300" y1="142" x2="520" y2="142" stroke="rgb(0 0 0 / 0.12)"/><text x="314" y="161" font-size="12.5" fill="#1c1c1e">Premium</text><text x="506" y="161" font-size="12" text-anchor="end" fill="#8e8e93">£13</text><line x1="300" y1="170" x2="520" y2="170" stroke="rgb(0 0 0 / 0.12)"/><circle cx="490" cy="105" r="11" fill="rgb(0 122 255 / 0.18)" opacity="0"><animate attributeName="cx" values="490;490;490;490;490;490" keyTimes="0.0000;0.0750;0.2000;0.3250;0.4500;1.0000" dur="8s" repeatCount="indefinite"/><animate attributeName="cy" values="105;105;133;161;133;133" keyTimes="0.0000;0.0750;0.2000;0.3250;0.4500;1.0000" dur="8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.0525;0.0625;0.4875;0.4975;1.0000" dur="8s" repeatCount="indefinite"/></circle><rect x="312" y="186" width="196" height="26" rx="6" fill="#ffecec"/><text x="410" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#d70015" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.0011;0.0013;0.1250;0.1251;1.0000" dur="8s" repeatCount="indefinite"/>Offer ends in 0:59</text><text x="410" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#d70015" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1261;0.1263;0.2500;0.2501;1.0000" dur="8s" repeatCount="indefinite"/>Offer ends in 0:58</text><text x="410" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#d70015" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.2511;0.2512;0.3750;0.3751;1.0000" dur="8s" repeatCount="indefinite"/>Offer ends in 0:57</text><text x="410" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#d70015" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.3761;0.3762;0.5000;0.5001;1.0000" dur="8s" repeatCount="indefinite"/>Offer ends in 0:56</text><text x="410" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#d70015" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.5011;0.5012;0.6250;0.6251;1.0000" dur="8s" repeatCount="indefinite"/>Offer ends in 0:55</text><text x="410" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#d70015" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.6261;0.6262;0.7500;0.7501;1.0000" dur="8s" repeatCount="indefinite"/>Offer ends in 0:54</text><text x="410" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#d70015" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.7511;0.7512;0.8750;0.8751;1.0000" dur="8s" repeatCount="indefinite"/>Offer ends in 0:53</text><text x="410" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#d70015" opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0.0000;0.8761;0.8762;1.0000" dur="8s" repeatCount="indefinite"/>Offer ends in 0:52</text>
+  <text x="150" y="306" text-anchor="middle" font-size="13.5" font-weight="600" fill="#248a3d">Pass: the plans wait while compared</text>
+  <text x="410" y="306" text-anchor="middle" font-size="13.5" font-weight="600" fill="#d70015">Fail: a countdown hurries the choice</text>
 </svg>

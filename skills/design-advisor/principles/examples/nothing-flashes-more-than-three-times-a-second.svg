@@ -1,27 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="-apple-system, Helvetica, Arial, sans-serif">
-  <title>Nothing flashes more than three times a second: A weather app&#x27;s severe storm alert</title>
-  <rect width="560" height="300" fill="#ffffff"/>
-  <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A weather app&#x27;s severe storm alert</text>
-  <!-- Pass -->
-  <rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <path d="M40 86 V64 a14 14 0 0 1 14 -14 H246 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/>
-  <line x1="40" y1="86" x2="260" y2="86" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <text x="150" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Weather</text>
-  <rect x="50" y="96" width="200" height="40" rx="8" fill="#ff3b30"/>
-  <text x="150" y="121" font-size="13" text-anchor="middle" font-weight="600" fill="#fff">Severe storm warning</text>
-  <text x="150" y="200" font-size="30" text-anchor="middle" font-weight="600" fill="#1c1c1e">14°</text>
-  <!-- Fail -->
-  <rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <path d="M300 86 V64 a14 14 0 0 1 14 -14 H506 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/>
-  <line x1="300" y1="86" x2="520" y2="86" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <text x="410" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Weather</text>
-  <rect x="310" y="96" width="38" height="40" rx="6" fill="#ff3b30" stroke="#ff3b30" stroke-width="1"/>
-  <rect x="352" y="96" width="38" height="40" rx="6" fill="#ffffff" stroke="#ff3b30" stroke-width="1"/>
-  <rect x="394" y="96" width="38" height="40" rx="6" fill="#ff3b30" stroke="#ff3b30" stroke-width="1"/>
-  <rect x="436" y="96" width="38" height="40" rx="6" fill="#ffffff" stroke="#ff3b30" stroke-width="1"/>
-  <rect x="478" y="96" width="38" height="40" rx="6" fill="#ff3b30" stroke="#ff3b30" stroke-width="1"/>
-  <text x="410" y="154" font-size="11" text-anchor="middle" fill="#d70015">5 flashes per second</text>
-  <text x="410" y="200" font-size="30" text-anchor="middle" font-weight="600" fill="#1c1c1e">14°</text>
-  <text x="150" y="276" text-anchor="middle" font-size="15" font-weight="600" fill="#248a3d">Pass: turns red once and stays</text>
-  <text x="410" y="276" text-anchor="middle" font-size="11" font-weight="600" fill="#d70015">Fail: flashes red and white 5 times a second</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="444" viewBox="0 -114 560 444" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <title>Nothing flashes more than three times a second: A weather app&#x27;s severe storm alert arriving, animated</title>
+  <desc>Animated, 6-second loop, kept safe: the flashing is slowed to one flash a second, under the three-a-second limit. Left: the alert banner turns red once and stays red. Right: the same banner flashes red and white; the real one would flash five times a second.</desc>
+<g id="rule-band"><rect x="0" y="-114" width="560" height="114" fill="#f2f2f7"/>
+<rect x="20" y="-104" width="51.2" height="16" rx="8" fill="#e3e3e8"/><text x="45.6" y="-92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3a3a3c">motion</text>
+<rect x="77.2" y="-104" width="94.6" height="16" rx="8" fill="#dbe9ff"/><text x="124.5" y="-92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0b4fa8">accessibility</text>
+<text x="20" y="-68" font-size="14" font-weight="700" fill="#1c1c1e">D75 · Nothing flashes more than three times a second</text>
+<text x="20" y="-48" font-size="12" fill="#3a3a3c">Nothing on a screen flashes more than three times in any one second, unless the</text>
+<text x="20" y="-32" font-size="12" fill="#3a3a3c">flashing area is small and dim enough to fall below the general and red flash</text>
+<text x="20" y="-16" font-size="12" fill="#3a3a3c">thresholds.</text>
+<line x1="0" y1="-0.5" x2="560" y2="-0.5" stroke="#c7c7cc"/></g>
+
+  <rect width="560" height="330" fill="#ffffff"/>
+  <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A weather app&#x27;s severe storm alert arriving</text>
+  <rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/><path d="M40 86 V64 a14 14 0 0 1 14 -14 H246 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/><line x1="40" y1="86" x2="260" y2="86" stroke="rgb(0 0 0 / 0.12)"/><text x="150" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Weather</text><rect x="50" y="96" width="200" height="40" rx="8" fill="#e5e5ea" stroke="#ff3b30" stroke-width="0"><animate attributeName="fill" values="#e5e5ea;#e5e5ea;#ff3b30;#ff3b30" keyTimes="0.0000;0.1667;0.2167;1.0000" dur="6s" repeatCount="indefinite"/></rect><text x="150" y="121" text-anchor="middle" font-size="13" font-weight="600" fill="#8e8e93"><animate attributeName="fill" values="#8e8e93;#8e8e93;#ffffff;#ffffff" keyTimes="0.0000;0.1667;0.2167;1.0000" dur="6s" repeatCount="indefinite"/>Severe storm warning</text><text x="150" y="196" text-anchor="middle" font-size="34" font-weight="600" fill="#1c1c1e">14°</text><rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/><path d="M300 86 V64 a14 14 0 0 1 14 -14 H506 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/><line x1="300" y1="86" x2="520" y2="86" stroke="rgb(0 0 0 / 0.12)"/><text x="410" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Weather</text><rect x="310" y="96" width="200" height="40" rx="8" fill="#e5e5ea" stroke="#ff3b30" stroke-width="1"><animate attributeName="fill" values="#e5e5ea;#ff3b30;#ffffff;#ff3b30;#ffffff;#ff3b30;#ffffff;#ff3b30;#ffffff;#ff3b30;#ffffff" keyTimes="0.0000;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167" dur="6s" calcMode="discrete" repeatCount="indefinite"/></rect><text x="410" y="121" text-anchor="middle" font-size="13" font-weight="600" fill="#8e8e93"><animate attributeName="fill" values="#8e8e93;#ffffff;#ff3b30;#ffffff;#ff3b30;#ffffff;#ff3b30;#ffffff;#ff3b30;#ffffff;#ff3b30" keyTimes="0.0000;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167" dur="6s" calcMode="discrete" repeatCount="indefinite"/>Severe storm warning</text><text x="410" y="196" text-anchor="middle" font-size="34" font-weight="600" fill="#1c1c1e">14°</text><g class="caption" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.0002;0.0083;0.9917;1.0000" dur="6s" repeatCount="indefinite"/><rect x="302.0" y="256" width="216.0" height="16.8" rx="3" fill="#fff4b0" stroke="#e3c34a" stroke-width="0.8"/><text x="410" y="267.3" text-anchor="middle" font-size="7.8" font-style="italic" fill="#b3261e">slowed here; the real one flashes 5 times a second</text><path d="M508.0 256.0 L530.0 250.0 L530.0 116.0 L520.0 116.0" fill="none" stroke="#c9a227" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="173.8" stroke-dashoffset="173.8"><animate attributeName="stroke-dashoffset" values="173.8;173.8;0;0;173.8;173.8" keyTimes="0.0000;0.0067;0.0667;0.9997;0.9998;1.0000" dur="6s" repeatCount="indefinite"/></path><polygon points="515.0,116.0 522.0,112.5 522.0,119.5" fill="#c9a227" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.0583;0.0667;0.9917;1.0000" dur="6s" repeatCount="indefinite"/></polygon></g>
+  <text x="150" y="306" text-anchor="middle" font-size="13.5" font-weight="600" fill="#248a3d">Pass: turns red once and stays</text>
+  <text x="410" y="306" text-anchor="middle" font-size="13.5" font-weight="600" fill="#d70015">Fail: flashes red and white</text>
 </svg>

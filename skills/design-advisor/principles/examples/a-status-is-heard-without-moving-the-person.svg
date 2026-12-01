@@ -1,31 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="-apple-system, Helvetica, Arial, sans-serif">
-  <title>A status is heard without moving the person: A shop&#x27;s Add to basket with a screen reader</title>
-  <rect width="560" height="300" fill="#ffffff"/>
-  <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A shop&#x27;s Add to basket with a screen reader</text>
-  <!-- Pass -->
-  <rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <path d="M40 86 V64 a14 14 0 0 1 14 -14 H246 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/>
-  <line x1="40" y1="86" x2="260" y2="86" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <text x="150" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Shoes</text>
-  <text x="250" y="73" font-size="13" text-anchor="end" fill="#007aff">Basket</text>
-  <circle cx="252" cy="58" r="7" fill="#ff3b30"/>
-  <text x="252" y="62" font-size="9" text-anchor="middle" font-weight="600" fill="#fff">3</text>
-  <rect x="54" y="190" width="192" height="34" rx="10" fill="#007aff"/>
-  <text x="150" y="211.32" font-size="12" text-anchor="middle" font-weight="600" fill="#ffffff">Add to basket</text>
-  <rect x="50" y="186" width="200" height="42" rx="12" fill="none" stroke="#1c1c1e" stroke-width="2"/>
-  <text x="150" y="150" font-size="12" text-anchor="middle" font-style="italic" fill="#248a3d">“Added, 3 items in basket”</text>
-  <!-- Fail -->
-  <rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <path d="M300 86 V64 a14 14 0 0 1 14 -14 H506 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/>
-  <line x1="300" y1="86" x2="520" y2="86" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <text x="410" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Shoes</text>
-  <text x="510" y="73" font-size="13" text-anchor="end" fill="#007aff">Basket</text>
-  <circle cx="512" cy="58" r="7" fill="#ff3b30"/>
-  <text x="512" y="62" font-size="9" text-anchor="middle" font-weight="600" fill="#fff">3</text>
-  <rect x="314" y="190" width="192" height="34" rx="10" fill="#007aff"/>
-  <text x="410" y="211.32" font-size="12" text-anchor="middle" font-weight="600" fill="#ffffff">Add to basket</text>
-  <rect x="310" y="186" width="200" height="42" rx="12" fill="none" stroke="#1c1c1e" stroke-width="2"/>
-  <text x="410" y="150" font-size="12" text-anchor="middle" font-style="italic" fill="#d70015">(silence)</text>
-  <text x="150" y="276" text-anchor="middle" font-size="11" font-weight="600" fill="#248a3d">Pass: says Added, 3 items, stays on the button</text>
-  <text x="410" y="276" text-anchor="middle" font-size="15" font-weight="600" fill="#d70015">Fail: badge changes in silence</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="444" viewBox="0 -114 560 444" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <title>A status is heard without moving the person: A shop app with a screen reader, Add to basket tapped, animated</title>
+  <desc>Animated, 8-second loop. A screen reader&#x27;s focus is on Add to basket, and the person taps it. Both: the basket badge goes from 2 to 3. Left: the screen reader says Added, 3 items in basket, and the focus stays on the button. Right: the screen reader says nothing.</desc>
+<g id="rule-band"><rect x="0" y="-114" width="560" height="114" fill="#f2f2f7"/>
+<rect x="20" y="-104" width="38.8" height="16" rx="8" fill="#e3e3e8"/><text x="39.4" y="-92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3a3a3c">wait</text>
+<rect x="64.8" y="-104" width="51.2" height="16" rx="8" fill="#e3e3e8"/><text x="90.4" y="-92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3a3a3c">errors</text>
+<rect x="122.0" y="-104" width="94.6" height="16" rx="8" fill="#dbe9ff"/><text x="169.3" y="-92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0b4fa8">accessibility</text>
+<text x="20" y="-68" font-size="14" font-weight="700" fill="#1c1c1e">D151 · A status is heard without moving the person</text>
+<text x="20" y="-48" font-size="12" fill="#3a3a3c">A message that says how an action went, that something is under way, or that</text>
+<text x="20" y="-32" font-size="12" fill="#3a3a3c">something is wrong, shown without moving the person, also reaches a person using a</text>
+<text x="20" y="-16" font-size="12" fill="#3a3a3c">screen reader, spoken without taking them from their place.</text>
+<line x1="0" y1="-0.5" x2="560" y2="-0.5" stroke="#c7c7cc"/></g>
+
+  <rect width="560" height="330" fill="#ffffff"/>
+  <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A shop app with a screen reader, Add to basket tapped</text>
+  <clipPath id="c45"><rect x="40" y="50" width="220" height="196" rx="14"/></clipPath><rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/><path d="M40 86 V64 a14 14 0 0 1 14 -14 H246 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/><line x1="40" y1="86" x2="260" y2="86" stroke="rgb(0 0 0 / 0.12)"/><text x="150" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Mug</text><rect x="100" y="96" width="100" height="70" rx="8" fill="#f2f2f7"/><path d="M132 112 h30 v34 a6 6 0 0 1 -6 6 h-18 a6 6 0 0 1 -6 -6 Z M162 120 h8 a6 6 0 0 1 0 14 h-8" fill="none" stroke="#8e8e93" stroke-width="3"/><circle cx="240" cy="68" r="9" fill="#ff3b30"/><text x="240" y="72" font-size="10" font-weight="600" text-anchor="middle" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.0011;0.0013;0.2000;0.2001;1.0000" dur="8s" repeatCount="indefinite"/>2</text><text x="240" y="72" font-size="10" font-weight="600" text-anchor="middle" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1999;0.2000;0.9975;0.9976;1.0000" dur="8s" repeatCount="indefinite"/>3</text><rect x="60" y="176" width="180" height="30" rx="9" fill="#007aff"/><text x="150.0" y="195.5" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">Add to basket</text><rect x="56" y="172" width="188" height="38" rx="11" fill="none" stroke="#1c1c1e" stroke-width="2.5"/><circle cx="150" cy="191" r="13" fill="rgb(0 0 0 / 0.15)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1550;0.1625;0.2000;0.2075;1.0000" dur="8s" repeatCount="indefinite"/></circle><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.2000;0.2125;0.6250;0.6375;1.0000" dur="8s" repeatCount="indefinite"/><rect x="50" y="216" width="200" height="24" rx="12" fill="#1c1c1e"/><path d="M60 225 h4 l5 -4 v14 l-5 -4 h-4 Z" fill="#fff"/><text x="76" y="232" font-size="10" fill="#fff">“Added, 3 items in basket”</text></g><g class="caption" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.6350;0.6500;0.9875;1.0000" dur="8s" repeatCount="indefinite"/><rect x="73.4" y="256" width="153.1" height="19.5" rx="3" fill="#fff4b0" stroke="#e3c34a" stroke-width="0.8"/><text x="150" y="270.0" text-anchor="middle" font-size="10.5" font-style="italic" fill="#1d6b32">focus stays on the button</text></g><rect x="40" y="50" width="220" height="196" rx="14" fill="none" stroke="#c7c7cc"/><clipPath id="c46"><rect x="300" y="50" width="220" height="196" rx="14"/></clipPath><rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/><path d="M300 86 V64 a14 14 0 0 1 14 -14 H506 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/><line x1="300" y1="86" x2="520" y2="86" stroke="rgb(0 0 0 / 0.12)"/><text x="410" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Mug</text><rect x="360" y="96" width="100" height="70" rx="8" fill="#f2f2f7"/><path d="M392 112 h30 v34 a6 6 0 0 1 -6 6 h-18 a6 6 0 0 1 -6 -6 Z M422 120 h8 a6 6 0 0 1 0 14 h-8" fill="none" stroke="#8e8e93" stroke-width="3"/><circle cx="500" cy="68" r="9" fill="#ff3b30"/><text x="500" y="72" font-size="10" font-weight="600" text-anchor="middle" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.0011;0.0013;0.2000;0.2001;1.0000" dur="8s" repeatCount="indefinite"/>2</text><text x="500" y="72" font-size="10" font-weight="600" text-anchor="middle" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1999;0.2000;0.9975;0.9976;1.0000" dur="8s" repeatCount="indefinite"/>3</text><rect x="320" y="176" width="180" height="30" rx="9" fill="#007aff"/><text x="410.0" y="195.5" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">Add to basket</text><rect x="316" y="172" width="188" height="38" rx="11" fill="none" stroke="#1c1c1e" stroke-width="2.5"/><circle cx="410" cy="191" r="13" fill="rgb(0 0 0 / 0.15)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1550;0.1625;0.2000;0.2075;1.0000" dur="8s" repeatCount="indefinite"/></circle><g class="caption" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.2100;0.2250;0.9875;1.0000" dur="8s" repeatCount="indefinite"/><rect x="336.2" y="256" width="147.6" height="19.5" rx="3" fill="#fff4b0" stroke="#e3c34a" stroke-width="0.8"/><text x="410" y="270.0" text-anchor="middle" font-size="10.5" font-style="italic" fill="#b3261e">badge changes in silence</text></g><rect x="300" y="50" width="220" height="196" rx="14" fill="none" stroke="#c7c7cc"/>
+  <text x="150" y="306" text-anchor="middle" font-size="13.5" font-weight="600" fill="#248a3d">Pass: says Added, 3 items in basket</text>
+  <text x="410" y="306" text-anchor="middle" font-size="13.5" font-weight="600" fill="#d70015">Fail: the badge changes in silence</text>
 </svg>

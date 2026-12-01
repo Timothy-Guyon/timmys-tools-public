@@ -1,77 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="-apple-system, Helvetica, Arial, sans-serif">
-  <title>The keyboard covers nothing being worked on: A parking app&#x27;s number plate field, keyboard up</title>
-  <rect width="560" height="300" fill="#ffffff"/>
-  <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A parking app&#x27;s number plate field, keyboard up</text>
-  <!-- Pass -->
-  <rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <rect x="40" y="154" width="220" height="92" fill="#d1d4da"/>
-  <rect x="44" y="162" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="65" y="162" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="86" y="162" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="107" y="162" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="128" y="162" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="149" y="162" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="170" y="162" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="191" y="162" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="212" y="162" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="233" y="162" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="54" y="188" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="75" y="188" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="96" y="188" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="117" y="188" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="138" y="188" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="159" y="188" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="180" y="188" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="201" y="188" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="222" y="188" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="64" y="214" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="85" y="214" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="106" y="214" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="127" y="214" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="148" y="214" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="169" y="214" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="190" y="214" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="211" y="214" width="18" height="20" rx="3" fill="#fff"/>
-  <text x="54" y="64" font-size="11" fill="#8e8e93">Number plate</text>
-  <rect x="54" y="69" width="192" height="30" rx="6" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <text x="62" y="89" font-size="13" fill="#1c1c1e">AB12 CDE</text>
-  <rect x="54" y="114" width="192" height="30" rx="10" fill="#007aff"/>
-  <text x="150" y="133.32" font-size="12" text-anchor="middle" font-weight="600" fill="#ffffff">Pay £3.20</text>
-  <!-- Fail -->
-  <rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <rect x="300" y="154" width="220" height="92" fill="#d1d4da"/>
-  <rect x="304" y="162" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="325" y="162" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="346" y="162" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="367" y="162" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="388" y="162" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="409" y="162" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="430" y="162" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="451" y="162" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="472" y="162" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="493" y="162" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="314" y="188" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="335" y="188" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="356" y="188" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="377" y="188" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="398" y="188" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="419" y="188" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="440" y="188" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="461" y="188" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="482" y="188" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="324" y="214" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="345" y="214" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="366" y="214" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="387" y="214" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="408" y="214" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="429" y="214" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="450" y="214" width="18" height="20" rx="3" fill="#fff"/>
-  <rect x="471" y="214" width="18" height="20" rx="3" fill="#fff"/>
-  <text x="314" y="90" font-size="11" fill="#8e8e93">Number plate</text>
-  <rect x="314" y="95" width="192" height="30" rx="6" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <text x="322" y="115" font-size="13" fill="#1c1c1e">AB12 CDE</text>
-  <rect x="314" y="200" width="192" height="30" rx="10" fill="#007aff" opacity="0.25"/>
-  <rect x="310" y="196" width="200" height="38" rx="8" fill="none" stroke="#d70015" stroke-width="2" stroke-dasharray="3 3"/>
-  <text x="150" y="276" text-anchor="middle" font-size="11.5" font-weight="600" fill="#248a3d">Pass: field and Pay sit above the keyboard</text>
-  <text x="410" y="276" text-anchor="middle" font-size="15" font-weight="600" fill="#d70015">Fail: keyboard covers Pay</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="444" viewBox="0 -114 560 444" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <title>The keyboard covers nothing being worked on: A parking app&#x27;s number plate field, animated</title>
+  <desc>Animated, 7-second loop. The number plate field is tapped and the keyboard rises. Left: the field, its label and the Pay button move up with it and sit just above the keyboard. Right: the keyboard rises over the Pay button, which can be reached only by closing the keyboard.</desc>
+<g id="rule-band"><rect x="0" y="-114" width="560" height="114" fill="#f2f2f7"/>
+<rect x="20" y="-104" width="45.0" height="16" rx="8" fill="#e3e3e8"/><text x="42.5" y="-92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3a3a3c">entry</text>
+<text x="20" y="-68" font-size="14" font-weight="700" fill="#1c1c1e">D67 · The keyboard covers nothing being worked on</text>
+<text x="20" y="-48" font-size="12" fill="#3a3a3c">Where the on-screen keyboard is up, the field being typed in, what the person needs</text>
+<text x="20" y="-32" font-size="12" fill="#3a3a3c">to read to fill it and the button that sends it stay in view above the keyboard, and</text>
+<text x="20" y="-16" font-size="12" fill="#3a3a3c">any controls placed on the bar above the keyboard belong to the entry under way.</text>
+<line x1="0" y1="-0.5" x2="560" y2="-0.5" stroke="#c7c7cc"/></g>
+
+  <rect width="560" height="330" fill="#ffffff"/>
+  <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A parking app&#x27;s number plate field</text>
+  <clipPath id="c3"><rect x="40" y="50" width="220" height="196" rx="14"/></clipPath><rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/><g clip-path="url(#c3)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -84;0 -84;0 0;0 0" keyTimes="0.0000;0.1429;0.1857;0.7714;0.8143;1.0000" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0.1 0.25 1;0.25 0.1 0.25 1;0.25 0.1 0.25 1;0.25 0.1 0.25 1;0.25 0.1 0.25 1"/><text x="52" y="146" font-size="10" fill="#8e8e93">Number plate</text><rect x="52" y="150" width="196" height="26" rx="6" fill="#fff" stroke="#c7c7cc"></rect><rect x="52" y="196" width="196" height="30" rx="9" fill="#007aff"/><text x="150.0" y="215.5" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">Pay £3.20</text><clipPath id="ty4"><rect x="59" y="153" width="0" height="21"><animate attributeName="width" values="0;0;68.48;68.48;0;0" keyTimes="0.0000;0.2286;0.3714;0.9929;0.9943;1.0000" dur="7s" repeatCount="indefinite"/></rect></clipPath><text x="60" y="168" font-size="13" font-weight="normal" fill="#1c1c1e" clip-path="url(#ty4)">AB12 CDE</text></g><g><animateTransform attributeName="transform" type="translate" values="0 100;0 100;0 0;0 0;0 100;0 100" keyTimes="0.0000;0.1429;0.1857;0.7714;0.8143;1.0000" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0.1 0.25 1;0.25 0.1 0.25 1;0.25 0.1 0.25 1;0.25 0.1 0.25 1;0.25 0.1 0.25 1"/><rect x="40" y="146" width="220" height="100" fill="#d1d4da"/><rect x="44" y="154" width="18" height="24" rx="4" fill="#fff"/><rect x="65" y="154" width="18" height="24" rx="4" fill="#fff"/><rect x="86" y="154" width="18" height="24" rx="4" fill="#fff"/><rect x="107" y="154" width="18" height="24" rx="4" fill="#fff"/><rect x="128" y="154" width="18" height="24" rx="4" fill="#fff"/><rect x="149" y="154" width="18" height="24" rx="4" fill="#fff"/><rect x="170" y="154" width="18" height="24" rx="4" fill="#fff"/><rect x="191" y="154" width="18" height="24" rx="4" fill="#fff"/><rect x="212" y="154" width="18" height="24" rx="4" fill="#fff"/><rect x="233" y="154" width="18" height="24" rx="4" fill="#fff"/><rect x="54" y="184" width="18" height="24" rx="4" fill="#fff"/><rect x="75" y="184" width="18" height="24" rx="4" fill="#fff"/><rect x="96" y="184" width="18" height="24" rx="4" fill="#fff"/><rect x="117" y="184" width="18" height="24" rx="4" fill="#fff"/><rect x="138" y="184" width="18" height="24" rx="4" fill="#fff"/><rect x="159" y="184" width="18" height="24" rx="4" fill="#fff"/><rect x="180" y="184" width="18" height="24" rx="4" fill="#fff"/><rect x="201" y="184" width="18" height="24" rx="4" fill="#fff"/><rect x="222" y="184" width="18" height="24" rx="4" fill="#fff"/><rect x="74" y="214" width="18" height="24" rx="4" fill="#fff"/><rect x="95" y="214" width="18" height="24" rx="4" fill="#fff"/><rect x="116" y="214" width="18" height="24" rx="4" fill="#fff"/><rect x="137" y="214" width="18" height="24" rx="4" fill="#fff"/><rect x="158" y="214" width="18" height="24" rx="4" fill="#fff"/><rect x="179" y="214" width="18" height="24" rx="4" fill="#fff"/><rect x="200" y="214" width="18" height="24" rx="4" fill="#fff"/></g></g><circle cx="150" cy="163" r="13" fill="rgb(0 0 0 / 0.15)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1057;0.1143;0.1571;0.1657;1.0000" dur="7s" repeatCount="indefinite"/></circle><rect x="40" y="50" width="220" height="196" rx="14" fill="none" stroke="#c7c7cc"/><clipPath id="c5"><rect x="300" y="50" width="220" height="196" rx="14"/></clipPath><rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/><g clip-path="url(#c5)"><g><text x="312" y="146" font-size="10" fill="#8e8e93">Number plate</text><rect x="312" y="150" width="196" height="26" rx="6" fill="#fff" stroke="#c7c7cc"></rect><rect x="312" y="196" width="196" height="30" rx="9" fill="#007aff"/><text x="410.0" y="215.5" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">Pay £3.20</text><clipPath id="ty6"><rect x="319" y="153" width="0" height="21"><animate attributeName="width" values="0;0;68.48;68.48;0;0" keyTimes="0.0000;0.2286;0.3714;0.9929;0.9943;1.0000" dur="7s" repeatCount="indefinite"/></rect></clipPath><text x="320" y="168" font-size="13" font-weight="normal" fill="#1c1c1e" clip-path="url(#ty6)">AB12 CDE</text></g><g><animateTransform attributeName="transform" type="translate" values="0 100;0 100;0 0;0 0;0 100;0 100" keyTimes="0.0000;0.1429;0.1857;0.7714;0.8143;1.0000" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0.1 0.25 1;0.25 0.1 0.25 1;0.25 0.1 0.25 1;0.25 0.1 0.25 1;0.25 0.1 0.25 1"/><rect x="300" y="146" width="220" height="100" fill="#d1d4da"/><rect x="304" y="154" width="18" height="24" rx="4" fill="#fff"/><rect x="325" y="154" width="18" height="24" rx="4" fill="#fff"/><rect x="346" y="154" width="18" height="24" rx="4" fill="#fff"/><rect x="367" y="154" width="18" height="24" rx="4" fill="#fff"/><rect x="388" y="154" width="18" height="24" rx="4" fill="#fff"/><rect x="409" y="154" width="18" height="24" rx="4" fill="#fff"/><rect x="430" y="154" width="18" height="24" rx="4" fill="#fff"/><rect x="451" y="154" width="18" height="24" rx="4" fill="#fff"/><rect x="472" y="154" width="18" height="24" rx="4" fill="#fff"/><rect x="493" y="154" width="18" height="24" rx="4" fill="#fff"/><rect x="314" y="184" width="18" height="24" rx="4" fill="#fff"/><rect x="335" y="184" width="18" height="24" rx="4" fill="#fff"/><rect x="356" y="184" width="18" height="24" rx="4" fill="#fff"/><rect x="377" y="184" width="18" height="24" rx="4" fill="#fff"/><rect x="398" y="184" width="18" height="24" rx="4" fill="#fff"/><rect x="419" y="184" width="18" height="24" rx="4" fill="#fff"/><rect x="440" y="184" width="18" height="24" rx="4" fill="#fff"/><rect x="461" y="184" width="18" height="24" rx="4" fill="#fff"/><rect x="482" y="184" width="18" height="24" rx="4" fill="#fff"/><rect x="334" y="214" width="18" height="24" rx="4" fill="#fff"/><rect x="355" y="214" width="18" height="24" rx="4" fill="#fff"/><rect x="376" y="214" width="18" height="24" rx="4" fill="#fff"/><rect x="397" y="214" width="18" height="24" rx="4" fill="#fff"/><rect x="418" y="214" width="18" height="24" rx="4" fill="#fff"/><rect x="439" y="214" width="18" height="24" rx="4" fill="#fff"/><rect x="460" y="214" width="18" height="24" rx="4" fill="#fff"/></g></g><circle cx="410" cy="163" r="13" fill="rgb(0 0 0 / 0.15)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1057;0.1143;0.1571;0.1657;1.0000" dur="7s" repeatCount="indefinite"/></circle><rect x="310" y="194" width="200" height="34" rx="10" fill="none" stroke="#d70015" stroke-width="1.5" stroke-dasharray="3 3" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1829;0.2000;0.7571;0.7743;1.0000" dur="7s" repeatCount="indefinite"/></rect><g class="caption" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1829;0.2000;0.7571;0.7743;1.0000" dur="7s" repeatCount="indefinite"/><rect x="333.4" y="256" width="153.1" height="19.5" rx="3" fill="#fff4b0" stroke="#e3c34a" stroke-width="0.8"/><text x="410" y="270.0" text-anchor="middle" font-size="10.5" font-style="italic" fill="#b3261e">Pay is under the keyboard</text><path d="M410.0 256.0 L410.0 237.0" fill="none" stroke="#c9a227" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26.0" stroke-dashoffset="26.0"><animate attributeName="stroke-dashoffset" values="26.0;26.0;0;0;26.0;26.0" keyTimes="0.0000;0.1986;0.2500;0.7714;0.7729;1.0000" dur="7s" repeatCount="indefinite"/></path><polygon points="410.0,232.0 413.5,239.0 406.5,239.0" fill="#c9a227" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.2429;0.2500;0.7571;0.7643;1.0000" dur="7s" repeatCount="indefinite"/></polygon></g><rect x="300" y="50" width="220" height="196" rx="14" fill="none" stroke="#c7c7cc"/>
+  <text x="150" y="306" text-anchor="middle" font-size="12.5" font-weight="600" fill="#248a3d">Pass: field and Pay sit above the keyboard</text>
+  <text x="410" y="306" text-anchor="middle" font-size="12.5" font-weight="600" fill="#d70015">Fail: keyboard covers Pay</text>
 </svg>

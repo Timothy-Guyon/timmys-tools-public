@@ -1,30 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="-apple-system, Helvetica, Arial, sans-serif">
-  <title>Typed stays typed: A messaging app&#x27;s new contact form</title>
-  <rect width="560" height="300" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="444" viewBox="0 -114 560 444" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <title>Typed stays typed: A messaging app&#x27;s new contact form, animated</title>
+  <desc>Animated, 6-second loop. The surname Mcdonagh is typed letter by letter. Left: it stays exactly as typed. Right: as the word is finished, the field swaps it for McDonald.</desc>
+<g id="rule-band"><rect x="0" y="-114" width="560" height="114" fill="#f2f2f7"/>
+<rect x="20" y="-104" width="45.0" height="16" rx="8" fill="#e3e3e8"/><text x="42.5" y="-92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3a3a3c">entry</text>
+<text x="20" y="-68" font-size="14" font-weight="700" fill="#1c1c1e">D56 · Typed stays typed</text>
+<text x="20" y="-48" font-size="12" fill="#3a3a3c">What a person types is not changed under them, corrected, capitalised or rewritten</text>
+<text x="20" y="-32" font-size="12" fill="#3a3a3c">in another form, and what they gave is shown back to them as they gave it, save a</text>
+<text x="20" y="-16" font-size="12" fill="#3a3a3c">number the platform formats for its kind.</text>
+<line x1="0" y1="-0.5" x2="560" y2="-0.5" stroke="#c7c7cc"/></g>
+
+  <rect width="560" height="330" fill="#ffffff"/>
   <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A messaging app&#x27;s new contact form</text>
-  <!-- Pass -->
-  <rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <path d="M40 86 V64 a14 14 0 0 1 14 -14 H246 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/>
-  <line x1="40" y1="86" x2="260" y2="86" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <text x="150" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">New contact</text>
-  <text x="54" y="100" font-size="11" fill="#8e8e93">First name</text>
-  <rect x="54" y="105" width="192" height="30" rx="6" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <text x="62" y="125" font-size="13" fill="#1c1c1e">Aoife</text>
-  <text x="54" y="150" font-size="11" fill="#8e8e93">Surname</text>
-  <rect x="54" y="155" width="192" height="30" rx="6" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <text x="62" y="175" font-size="13" fill="#1c1c1e">Mcdonagh</text>
-  <!-- Fail -->
-  <rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <path d="M300 86 V64 a14 14 0 0 1 14 -14 H506 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/>
-  <line x1="300" y1="86" x2="520" y2="86" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <text x="410" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">New contact</text>
-  <text x="314" y="100" font-size="11" fill="#8e8e93">First name</text>
-  <rect x="314" y="105" width="192" height="30" rx="6" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <text x="322" y="125" font-size="13" fill="#1c1c1e">Aoife</text>
-  <text x="314" y="150" font-size="11" fill="#8e8e93">Surname</text>
-  <rect x="314" y="155" width="192" height="30" rx="6" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <text x="322" y="175" font-size="13" fill="#1c1c1e">McDonald</text>
-  <text x="314" y="206" font-size="11" fill="#d70015">typed: Mcdonagh</text>
-  <text x="150" y="276" text-anchor="middle" font-size="15" font-weight="600" fill="#248a3d">Pass: Mcdonagh stays as typed</text>
-  <text x="410" y="276" text-anchor="middle" font-size="15" font-weight="600" fill="#d70015">Fail: changed to McDonald</text>
+  <rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/><path d="M40 86 V64 a14 14 0 0 1 14 -14 H246 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/><line x1="40" y1="86" x2="260" y2="86" stroke="rgb(0 0 0 / 0.12)"/><text x="150" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">New contact</text><text x="52" y="100" font-size="10" fill="#8e8e93">First name</text><rect x="52" y="104" width="196" height="26" rx="6" fill="#fff" stroke="#c7c7cc"></rect><text x="60" y="122" font-size="13" fill="#1c1c1e">Aoife</text><text x="52" y="146" font-size="10" fill="#8e8e93">Surname</text><rect x="52" y="150" width="196" height="26" rx="6" fill="#fff" stroke="#c7c7cc"></rect><clipPath id="ty28"><rect x="59" y="153" width="0" height="21"><animate attributeName="width" values="0;0;68.48;68.48;0;0" keyTimes="0.0000;0.0833;0.3500;0.9917;0.9933;1.0000" dur="6s" repeatCount="indefinite"/></rect></clipPath><text x="60" y="168" font-size="13" font-weight="normal" fill="#1c1c1e" clip-path="url(#ty28)">Mcdonagh</text><g class="caption" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.3967;0.4167;0.9833;1.0000" dur="6s" repeatCount="indefinite"/><rect x="106.8" y="256" width="86.3" height="19.5" rx="3" fill="#fff4b0" stroke="#e3c34a" stroke-width="0.8"/><text x="150" y="270.0" text-anchor="middle" font-size="10.5" font-style="italic" fill="#1d6b32">kept as typed</text></g><rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/><path d="M300 86 V64 a14 14 0 0 1 14 -14 H506 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/><line x1="300" y1="86" x2="520" y2="86" stroke="rgb(0 0 0 / 0.12)"/><text x="410" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">New contact</text><text x="312" y="100" font-size="10" fill="#8e8e93">First name</text><rect x="312" y="104" width="196" height="26" rx="6" fill="#fff" stroke="#c7c7cc"></rect><text x="320" y="122" font-size="13" fill="#1c1c1e">Aoife</text><text x="312" y="146" font-size="10" fill="#8e8e93">Surname</text><rect x="312" y="150" width="196" height="26" rx="6" fill="#fff" stroke="#c7c7cc"></rect><clipPath id="ty29"><rect x="319" y="153" width="0" height="21"><animate attributeName="width" values="0;0;68.48;68.48;0;0" keyTimes="0.0000;0.0833;0.3500;0.3833;0.3850;1.0000" dur="6s" repeatCount="indefinite"/></rect></clipPath><text x="320" y="168" font-size="13" font-weight="normal" fill="#1c1c1e" clip-path="url(#ty29)">Mcdonagh</text><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.3767;0.3833;0.9833;0.9900;1.0000" dur="6s" repeatCount="indefinite"/><rect x="316" y="154" width="72" height="18" rx="3" fill="rgb(0 122 255 / 0.15)"/><text x="320" y="168" font-size="13" fill="#1c1c1e">McDonald</text></g><g class="caption" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.3967;0.4167;0.9833;1.0000" dur="6s" repeatCount="indefinite"/><rect x="361.3" y="256" width="97.5" height="19.5" rx="3" fill="#fff4b0" stroke="#e3c34a" stroke-width="0.8"/><text x="410" y="270.0" text-anchor="middle" font-size="10.5" font-style="italic" fill="#b3261e">typed: Mcdonagh</text></g>
+  <text x="150" y="306" text-anchor="middle" font-size="13.5" font-weight="600" fill="#248a3d">Pass: Mcdonagh stays as typed</text>
+  <text x="410" y="306" text-anchor="middle" font-size="13.5" font-weight="600" fill="#d70015">Fail: changed to McDonald</text>
 </svg>

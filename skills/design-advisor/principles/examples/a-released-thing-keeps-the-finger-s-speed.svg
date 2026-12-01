@@ -1,6 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="-apple-system, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="414" viewBox="0 -114 560 414" font-family="-apple-system, Helvetica, Arial, sans-serif">
   <title>A released thing keeps the finger&#x27;s speed: A results sheet with three heights, a quick short flick up, animated</title>
   <desc>Animated, 4-second loop. A short quick flick up from the middle height. Left: the sheet keeps going to full height. Right: the sheet drops back to the middle.</desc>
+<g id="rule-band"><rect x="0" y="-114" width="560" height="114" fill="#f2f2f7"/>
+<rect x="20" y="-104" width="51.2" height="16" rx="8" fill="#e3e3e8"/><text x="45.6" y="-92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3a3a3c">motion</text>
+<text x="20" y="-68" font-size="14" font-weight="700" fill="#1c1c1e">D224 · A released thing keeps the finger&#x27;s speed</text>
+<text x="20" y="-48" font-size="12" fill="#3a3a3c">Where a person lets go of a thing they dragged or flicked, it carries on at the</text>
+<text x="20" y="-32" font-size="12" fill="#3a3a3c">speed the finger had and comes to rest where that speed carries it, slowing as a</text>
+<text x="20" y="-16" font-size="12" fill="#3a3a3c">scrolled list does, so a short, light flick sends it as far as a long drag would.</text>
+<line x1="0" y1="-0.5" x2="560" y2="-0.5" stroke="#c7c7cc"/></g>
+
+
+
+
+
   <rect width="560" height="300" fill="#ffffff"/>
   <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A results sheet with three heights, a quick short flick up, animated</text>
   <!-- Pass -->

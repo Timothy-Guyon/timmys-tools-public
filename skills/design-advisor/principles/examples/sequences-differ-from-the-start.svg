@@ -1,28 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="-apple-system, Helvetica, Arial, sans-serif">
-  <title>Sequences differ from the start: A messaging app&#x27;s compose bar</title>
-  <rect width="560" height="300" fill="#ffffff"/>
-  <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A messaging app&#x27;s compose bar</text>
-  <!-- Pass -->
-  <rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <text x="150" y="110" font-size="12" text-anchor="middle" fill="#8e8e93">Message to Sam</text>
-  <rect x="50" y="200" width="140" height="32" rx="16" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <text x="62" y="221" font-size="12" fill="#1c1c1e">See you at 6</text>
-  <circle cx="210" cy="216" r="15" fill="#f2f2f7"/>
-  <circle cx="210" cy="216" r="7" fill="none" stroke="#1c1c1e" stroke-width="1.5"/>
-  <line x1="210" y1="216" x2="210" y2="212" stroke="#1c1c1e" stroke-width="1.5"/>
-  <line x1="210" y1="216" x2="213" y2="216" stroke="#1c1c1e" stroke-width="1.5"/>
-  <circle cx="242" cy="216" r="15" fill="#007aff"/>
-  <text x="242" y="221" font-size="14" text-anchor="middle" font-weight="600" fill="#fff">↑</text>
-  <!-- Fail -->
-  <rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <text x="410" y="110" font-size="12" text-anchor="middle" fill="#8e8e93">Message to Sam</text>
-  <rect x="310" y="200" width="170" height="32" rx="16" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <text x="322" y="221" font-size="12" fill="#1c1c1e">See you at 6</text>
-  <circle cx="500" cy="216" r="15" fill="#007aff"/>
-  <text x="500" y="221" font-size="14" text-anchor="middle" font-weight="600" fill="#fff">↑</text>
-  <rect x="446" y="160" width="70" height="32" rx="8" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <text x="481" y="181" font-size="11" text-anchor="middle" fill="#007aff">Later</text>
-  <rect x="440" y="156" width="82" height="82" rx="8" fill="none" stroke="#d70015" stroke-width="2" stroke-dasharray="3 3"/>
-  <text x="150" y="276" text-anchor="middle" font-size="14.5" font-weight="600" fill="#248a3d">Pass: Schedule has its own button</text>
-  <text x="410" y="276" text-anchor="middle" font-size="15" font-weight="600" fill="#d70015">Fail: Schedule hides behind Send</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="444" viewBox="0 -114 560 444" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <title>Sequences differ from the start: Scheduling a message for later, animated</title>
+  <desc>Animated, 7-second loop. The person means to schedule See you at 6 for later. Left: Schedule starts from its own clock button, which opens Send later and sends nothing. Right: the same Schedule starts by tapping Send, so the habitual tap sends the message at once, before the Later link shows.</desc>
+<g id="rule-band"><rect x="0" y="-114" width="560" height="114" fill="#f2f2f7"/>
+<rect x="20" y="-104" width="45.0" height="16" rx="8" fill="#e3e3e8"/><text x="42.5" y="-92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3a3a3c">steps</text>
+<text x="20" y="-68" font-size="14" font-weight="700" fill="#1c1c1e">D19 · Sequences differ from the start</text>
+<text x="20" y="-48" font-size="12" fill="#3a3a3c">Two sequences a user performs on a screen, one common and one rare, do not share</text>
+<text x="20" y="-32" font-size="12" fill="#3a3a3c">their opening steps; where they must, the rare one shows a reminder at the step</text>
+<text x="20" y="-16" font-size="12" fill="#3a3a3c">where they part.</text>
+<line x1="0" y1="-0.5" x2="560" y2="-0.5" stroke="#c7c7cc"/></g>
+
+  <rect width="560" height="330" fill="#ffffff"/>
+  <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">Scheduling a message for later</text>
+  <clipPath id="c7"><rect x="40" y="50" width="220" height="196" rx="14"/></clipPath><rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/><text x="150" y="80" text-anchor="middle" font-size="11" fill="#8e8e93">Message to Sam</text><rect x="52" y="200" width="144" height="28" rx="14" fill="#fff" stroke="#c7c7cc"/><clipPath id="ty8"><rect x="63" y="205" width="0" height="20"><animate attributeName="width" values="0;0;93.28;93.28;0;0" keyTimes="0.0000;0.0429;0.1571;0.9929;0.9943;1.0000" dur="7s" repeatCount="indefinite"/></rect></clipPath><text x="64" y="219" font-size="12" font-weight="normal" fill="#1c1c1e" clip-path="url(#ty8)">See you at 6</text><circle cx="244" cy="214" r="12" fill="#007aff"/><path d="M244 220 v-11 m-4.5 4.5 l4.5 -4.5 l4.5 4.5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="214" cy="214" r="12" fill="none" stroke="#3a3a3c" stroke-width="1.4"/><path d="M214 208 v6 l4 2.5" fill="none" stroke="#3a3a3c" stroke-width="1.4"/><circle cx="214" cy="214" r="11" fill="rgb(0 0 0 / 0.15)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.2343;0.2429;0.2857;0.2943;1.0000" dur="7s" repeatCount="indefinite"/></circle><g clip-path="url(#c7)"><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.2686;0.2857;0.7429;0.7600;1.0000" dur="7s" repeatCount="indefinite"/><rect x="40" y="120" width="220" height="126" fill="#f2f2f7"/><text x="150" y="146" text-anchor="middle" font-size="13" font-weight="600" fill="#1c1c1e">Send later</text><text x="150" y="172" text-anchor="middle" font-size="12" fill="#1c1c1e">Today at 18:00</text><rect x="70" y="186" width="160" height="30" rx="9" fill="#007aff"/><text x="150.0" y="205.5" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">Schedule</text></g></g><g class="caption" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.2829;0.3000;0.7429;0.7600;1.0000" dur="7s" repeatCount="indefinite"/><rect x="98.5" y="256" width="103.0" height="19.5" rx="3" fill="#fff4b0" stroke="#e3c34a" stroke-width="0.8"/><text x="150" y="270.0" text-anchor="middle" font-size="10.5" font-style="italic" fill="#1d6b32">nothing sent yet</text></g><clipPath id="c9"><rect x="300" y="50" width="220" height="196" rx="14"/></clipPath><rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/><text x="410" y="80" text-anchor="middle" font-size="11" fill="#8e8e93">Message to Sam</text><rect x="312" y="200" width="166" height="28" rx="14" fill="#fff" stroke="#c7c7cc"/><clipPath id="ty10"><rect x="323" y="205" width="0" height="20"><animate attributeName="width" values="0;0;93.28;93.28;0;0" keyTimes="0.0000;0.0429;0.1571;0.2857;0.2871;1.0000" dur="7s" repeatCount="indefinite"/></rect></clipPath><text x="324" y="219" font-size="12" font-weight="normal" fill="#1c1c1e" clip-path="url(#ty10)">See you at 6</text><circle cx="504" cy="214" r="12" fill="#007aff"/><path d="M504 220 v-11 m-4.5 4.5 l4.5 -4.5 l4.5 4.5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="504" cy="214" r="11" fill="rgb(0 0 0 / 0.15)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.2343;0.2429;0.2857;0.2943;1.0000" dur="7s" repeatCount="indefinite"/></circle><g><animateTransform attributeName="transform" type="translate" values="0 90;0 90;0 0;0 0" keyTimes="0.0000;0.2643;0.3000;1.0000" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0.1 0.25 1;0.25 0.1 0.25 1;0.25 0.1 0.25 1"/><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.2571;0.2643;0.9286;0.9357;1.0000" dur="7s" repeatCount="indefinite"/><rect x="410" y="100" width="96" height="26" rx="13" fill="#007aff"/><text x="458" y="117" text-anchor="middle" font-size="12" fill="#fff">See you at 6</text></g></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.3257;0.3429;0.9286;0.9457;1.0000" dur="7s" repeatCount="indefinite"/><rect x="450" y="160" width="50" height="22" rx="6" fill="#fff" stroke="#c7c7cc"/><text x="475" y="175" text-anchor="middle" font-size="11" fill="#007aff">Later</text></g><g class="caption" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.2971;0.3143;0.9286;0.9457;1.0000" dur="7s" repeatCount="indefinite"/><rect x="352.9" y="256" width="114.2" height="19.5" rx="3" fill="#fff4b0" stroke="#e3c34a" stroke-width="0.8"/><text x="410" y="270.0" text-anchor="middle" font-size="10.5" font-style="italic" fill="#b3261e">sent now, by habit</text></g>
+  <text x="150" y="306" text-anchor="middle" font-size="13.5" font-weight="600" fill="#248a3d">Pass: Schedule has its own button</text>
+  <text x="410" y="306" text-anchor="middle" font-size="13.5" font-weight="600" fill="#d70015">Fail: the first tap is Send</text>
 </svg>

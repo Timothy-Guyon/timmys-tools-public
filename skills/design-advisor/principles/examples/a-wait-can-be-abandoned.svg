@@ -1,26 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="-apple-system, Helvetica, Arial, sans-serif">
-  <title>A wait can be abandoned: A streaming app downloading a film</title>
-  <rect width="560" height="300" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="428" viewBox="0 -98 560 428" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <title>A wait can be abandoned: A streaming app downloading a film, animated</title>
+  <desc>Animated, 7-second loop. A film downloads and the person wants to stop it. Left: Cancel sits beside the progress bar, and tapping it ends the download and leaves the library as it was. Right: the same progress bar has nothing to tap, and the download carries on.</desc>
+<g id="rule-band"><rect x="0" y="-98" width="560" height="98" fill="#f2f2f7"/>
+<rect x="20" y="-88" width="38.8" height="16" rx="8" fill="#e3e3e8"/><text x="39.4" y="-76" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3a3a3c">wait</text>
+<text x="20" y="-52" font-size="14" font-weight="700" fill="#1c1c1e">D37 · A wait can be abandoned</text>
+<text x="20" y="-32" font-size="12" fill="#3a3a3c">A wait can be cut short from where it is shown, and what the person had before it is</text>
+<text x="20" y="-16" font-size="12" fill="#3a3a3c">still there when it is.</text>
+<line x1="0" y1="-0.5" x2="560" y2="-0.5" stroke="#c7c7cc"/></g>
+
+  <rect width="560" height="330" fill="#ffffff"/>
   <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A streaming app downloading a film</text>
-  <!-- Pass -->
-  <rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <path d="M40 86 V64 a14 14 0 0 1 14 -14 H246 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/>
-  <line x1="40" y1="86" x2="260" y2="86" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <text x="150" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Downloads</text>
-  <rect x="54" y="100" width="60" height="40" rx="4" fill="#2c3e50"/>
-  <text x="124" y="116" font-size="13" font-weight="600" fill="#1c1c1e">The Long Road</text>
-  <rect x="124" y="128" width="72" height="6" rx="3" fill="#e5e5ea"/>
-  <rect x="124" y="128" width="40" height="6" rx="3" fill="#007aff"/>
-  <text x="246" y="135" font-size="12" text-anchor="end" fill="#007aff">Cancel</text>
-  <!-- Fail -->
-  <rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
-  <path d="M300 86 V64 a14 14 0 0 1 14 -14 H506 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/>
-  <line x1="300" y1="86" x2="520" y2="86" stroke="rgb(0 0 0 / 0.12)" stroke-width="1"/>
-  <text x="410" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Downloads</text>
-  <rect x="314" y="100" width="60" height="40" rx="4" fill="#2c3e50"/>
-  <text x="384" y="116" font-size="13" font-weight="600" fill="#1c1c1e">The Long Road</text>
-  <rect x="384" y="128" width="122" height="6" rx="3" fill="#e5e5ea"/>
-  <rect x="384" y="128" width="40" height="6" rx="3" fill="#007aff"/>
-  <text x="150" y="276" text-anchor="middle" font-size="15" font-weight="600" fill="#248a3d">Pass: Cancel beside the progress</text>
-  <text x="410" y="276" text-anchor="middle" font-size="14" font-weight="600" fill="#d70015">Fail: progress with no way to stop</text>
+  <rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/><path d="M40 86 V64 a14 14 0 0 1 14 -14 H246 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/><line x1="40" y1="86" x2="260" y2="86" stroke="rgb(0 0 0 / 0.12)"/><text x="150" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Downloads</text><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.0001;0.0014;0.4000;0.4143;1.0000" dur="7s" repeatCount="indefinite"/><rect x="52" y="98" width="48" height="32" rx="4" fill="#2c3e50"/><text x="108" y="110" font-size="12" font-weight="600" fill="#1c1c1e">The Long Road</text><rect x="108" y="120" width="80" height="4" rx="2" fill="#e5e5ea"/><rect x="108" y="120" width="0" height="4" rx="2" fill="#007aff"><animate attributeName="width" values="10;10;75;75" keyTimes="0.0000;0.0286;0.9714;1.0000" dur="7s" repeatCount="indefinite"/></rect><text x="200" y="125" font-size="11" fill="#007aff">Cancel</text></g><circle cx="216" cy="121" r="11" fill="rgb(0 0 0 / 0.15)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.3486;0.3571;0.4000;0.4086;1.0000" dur="7s" repeatCount="indefinite"/></circle><g class="caption" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.4114;0.4286;0.9857;1.0000" dur="7s" repeatCount="indefinite"/><rect x="65.1" y="256" width="169.8" height="19.5" rx="3" fill="#fff4b0" stroke="#e3c34a" stroke-width="0.8"/><text x="150" y="270.0" text-anchor="middle" font-size="10.5" font-style="italic" fill="#1d6b32">cancelled, library as it was</text></g><rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/><path d="M300 86 V64 a14 14 0 0 1 14 -14 H506 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/><line x1="300" y1="86" x2="520" y2="86" stroke="rgb(0 0 0 / 0.12)"/><text x="410" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Downloads</text><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.0001;0.0014;0.9929;1.0000" dur="7s" repeatCount="indefinite"/><rect x="312" y="98" width="48" height="32" rx="4" fill="#2c3e50"/><text x="368" y="110" font-size="12" font-weight="600" fill="#1c1c1e">The Long Road</text><rect x="368" y="120" width="130" height="4" rx="2" fill="#e5e5ea"/><rect x="368" y="120" width="0" height="4" rx="2" fill="#007aff"><animate attributeName="width" values="10;10;125;125" keyTimes="0.0000;0.0286;0.9714;1.0000" dur="7s" repeatCount="indefinite"/></rect></g><circle cx="460" cy="114" r="11" fill="rgb(0 0 0 / 0.15)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.3486;0.3571;0.4000;0.4086;1.0000" dur="7s" repeatCount="indefinite"/></circle><g class="caption" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.3686;0.3857;0.9857;1.0000" dur="7s" repeatCount="indefinite"/><rect x="355.7" y="256" width="108.6" height="19.5" rx="3" fill="#fff4b0" stroke="#e3c34a" stroke-width="0.8"/><text x="410" y="270.0" text-anchor="middle" font-size="10.5" font-style="italic" fill="#b3261e">no way to stop it</text></g>
+  <text x="150" y="306" text-anchor="middle" font-size="13.5" font-weight="600" fill="#248a3d">Pass: Cancel beside the progress</text>
+  <text x="410" y="306" text-anchor="middle" font-size="13.5" font-weight="600" fill="#d70015">Fail: progress with no way to stop</text>
 </svg>
