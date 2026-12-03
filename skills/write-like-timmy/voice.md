@@ -33,6 +33,10 @@ Each rule says what to do, what it replaces, and where it came from. The "not th
    Not this: "Per my previous message, please advise on the status of the deliverable at your earliest convenience."
    This: "Any update on the report? I'd like to send it on by Friday."
    *Stated 2026-11-17.*
+   Two ways to cut the explaining: give a term a short name instead of a definition in brackets, and give a plain list of examples ending in "etc." instead of one hedged example.
+   Not this: "the timing (which days, what hours, how long)" and "the vendor's fees, and whatever else it might end up costing".
+   This: "the timing" and "fees, setup time, support hours etc."
+   *From his edits to a work comment, 2026-12-02, which he called "just a little wordy"; accepted 2026-12-02 ("sgtm").*
 
 5. **Casual: give it a shape.** His casual writing has been "a little too unstructured". Lead with the point, keep one thought to a message or a paragraph, and stop when it is said.
    Not this: one long text that covers the plan, a story from the weekend and, at the very end, the question.
@@ -48,6 +52,11 @@ Each rule says what to do, what it replaces, and where it came from. The "not th
    Not this: "One more thing worth flagging: the deposit is due Friday."
    This: "The deposit is due Friday."
    *Stated 2026-11-23: "I generally don't like announcements of any kind."*
+
+8. **Suggest from the reasoning, not from preference.** Give the reason first. Then put the suggestion in its own sentence or paragraph, as a step toward the goal the reason names, phrased "CBTM to…". Never "I'd…" or "my worry is…", which make it read like a passing thought.
+   Not this: "I'd split this into two phases. My worry is the launch date."
+   This: "The launch date only holds if the first part ships alone. As a step towards that, CBTM to split this into two phases."
+   *Stated 2026-12-02: "I don't like this tone of 'I'd do this I'd do that', if we have to suggest something like this let's say 'CBTM to...' but we want to appeal to strong rationale, not my vague preference." Accepted 2026-12-02 ("sgtm").*
 
 ## Seen in his writing
 
