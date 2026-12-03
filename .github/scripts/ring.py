@@ -62,7 +62,16 @@ def fire(url, token, body):
         "anthropic-beta": "experimental-cc-routine-2026-04-01",
         "Content-Type": "application/json",
     })
-    urllib.request.urlopen(req, timeout=10).read()
+    with urllib.request.urlopen(req, timeout=10) as r:
+        print("ring: API answered %s: %s" % (r.status, answer(r.read(2000))))
+
+
+def answer(raw):
+    """The API's answer to a fire, with ids and links masked: the Action's log
+    is public. Shows what the API did with the ring (a run started, or not)."""
+    text = raw.decode("utf-8", "replace")
+    text = re.sub(r"https?://[^\s\"']+", "<link>", text)
+    return re.sub(r"\b(session|cse|trig|conv|msg|cmsg|run)_[0-9][A-Za-z0-9]{8,}", r"\1_<id>", text)
 
 
 def main():
