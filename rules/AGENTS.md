@@ -38,18 +38,25 @@ Each rule says what to do, why, and where it came from. Only Timmy adds, changes
    The second question is wasted, because the date already answers it. Should the form skip it when the date is known?"
 
    *Since 2026-10-21, when Timmy twice asked to "restate more simply"; reworded 2026-11-19: "It's supposed to be simple, not short"; the order added 2026-11-25, when he said "I don't grok" or "restate more simply" seventeen times in five days, across three projects, about replies that were dense, used a project's own terms, or carried several ideas at once.*
-3. **Use words the client already knows.** This holds for everything they read: replies, questions and pages. Code, commit messages and a thread's own records are exempt. Pick each word in this order:
-   1. The project's own agreed word, from its glossary or docs, saying what it means the first time.
-   2. If the project has none, the standard word people already know from the project's domain or from everyday software.
-   3. Never a word the thread made up while working, or a label that only makes sense from recent work: a letter for an option ("went with B"), a nickname ("the double-ping"), a bare number ("PR 74", "row 2"), or "step 3" of a list no longer in view. Say what the thing is, in a full phrase, every time.
+3. **Use the project's words in everything you write.** Replies, questions, pages, records, notes, code and commit messages all use the same words, because a thread learns its words from whatever it reads. Pick each word in this order:
+   1. The project's own agreed word, from its glossary, saying what it means the first time in a reply.
+   2. If the glossary has none, the standard word people already know from the project's domain or from everyday software.
+   3. If neither fits, the full phrase that says what the thing is, every time, and in the same reply a proposed word for the glossary, put to the client and drafted with whoever proposes the project's words.
 
-   Call each thing by one name, every time. When the client asks for something simpler ("I don't grok", "restate more simply"), simplify the structure (see shared rule 2) and keep the standard words; a metaphor in their place is a made-up word too.
+   Never a word the thread made up while working:
+   - no nickname for a thing ("the double-ping");
+   - no new verb for an action the glossary names: a plain verb with the glossary's word ("removed the option", not "took it off");
+   - no label that only makes sense from recent work: a letter for an option ("went with B"), a bare number ("row 2"), or "step 3" of a list no longer in view;
+   - no name from the code or a stored value in what the client reads, even in backticks: the words they see on screen or in the glossary;
+   - no retired word: once the glossary replaces a word, it is replaced everywhere, and the shared words check (`tools/words.py`) finds any left behind.
+
+   A question to the client names each thing it asks about in those words, and shows the thing before asking about it. Call each thing by one name, every time. When the client asks for something simpler ("I don't grok", "restate more simply"), simplify the structure (see shared rule 2) and keep the agreed words; a metaphor in their place is a made-up word too.
 
    Not this: "On a bent-over row the app lights upper back and lower back for you. If you tap back, they go dark."
 
    This instead: "On a bent-over row a rule fills upper back and lower back for you. If you pick back, their fills come off."
 
-   *Since 2026-10-22, when Timmy didn't recognise "the roster", and 2026-11-17: "what are "guides"?"; widened 2026-11-27, when he asked for no "shorthand that only makes sense in the context of recent work" and for "plain terms, and canonical terms", and said of a reply's made-up "lights": "also kind of an example of shorthand I want to eliminate".*
+   *Since 2026-10-22, when Timmy didn't recognise "the roster", and 2026-11-17: "what are "guides"?"; widened 2026-11-27, when he asked for no "shorthand that only makes sense in the context of recent work" and for "plain terms, and canonical terms"; widened again 2026-12-07, after a sweep of one project's threads found about 115 replies he pushed back on for a made-up or retired word, to cover everything a thread writes: "Pretty much everything should right? That's what makes it 'ubiquitous'".*
 4. **Say "decision", not "call",** for what the client decides ("ruling" also works). *Since 2026-10-22: "call" is ambiguous in software.*
 5. **Examples are examples.** Present them as illustrations, not as the full list. *Since 2026-10-22.*
 6. **Open every reply with the plain answer, then what supports it.** Start with a bold label and one or two plain sentences: **Plainly:** what happened, what you recommend, and what, if anything, you need from the client. Someone who reads nothing else should be able to act on it. Then give the few points that support it, then the details. A summary or long report works the same way, and leaves out the latest small refinements unless they change the picture. A message that only says work is still going is not a reply: say nothing, or one short line. *Since 2026-10-17, when Timmy called a report "way too dense", and 2026-10-22, when a doc's summary drifted toward its newest tweaks; every reply since 2026-11-27, when his own "Plain first" output style moved into these rules.*
@@ -116,6 +123,16 @@ Each rule says what to do, why, and where it came from. Only Timmy adds, changes
 40. **The write-up of a change opens with why the change exists, in its author's own words.** A pull request description starts with what the change is for, as the person who asked for it put it. If they haven't said why, ask them before drafting instead of working it out from the diff. What changed and how it was tested come after. A write-up that opens with a list of edits leaves the reader to guess the point, and puts words about intent in the author's mouth that they never said. *Since 2026-11-30, from a rule candidate out of the client's own work: agent-written descriptions went out without their oversight, and they want to own the intent that goes into them.*
 41. **One thread, one result; the next piece of work starts fresh from a short note.** A thread aims at one result: a merged change, a decision or a document. Once it has that, it writes a hand-off note of five to ten lines (what was decided, what is still open, and where the files are) where the project keeps notes on work in progress (`work/` where the project has one, else a file under `notes/`), and closes. More work on the same topic starts as a new thread whose brief is that note, instead of reopening the old one. A thread whose conversation has grown long (about 200,000 tokens, where the harness shows a size) suggests a hand-off to the client at its next natural break instead of carrying on. A quick follow-up of a turn or two stays in the thread it belongs to, because a new thread pays its own start-up cost. Every reply re-reads the whole conversation, so a long thread costs more with each turn; small pieces of work with a written hand-off keep each turn cheap and leave a note any thread can pick up. *On trial since 2026-12-01, Timmy: "let's trial it", after a measurement showed that re-reading long conversations was most of a week's usage. Reviewed on 2026-12-15: kept, changed or struck.*
 42. **Every thread keeps a short header saying where it came from and where it is going,** so the client can pick it up again cold. It lives in `catchup/<thread id>.md` in the project's shared files (its shared folder, or its repository where it has none), and holds four lines: **Started from** (what the client asked, or what led to the thread, with a link), **Full goal** (everything the work is for), **Current scope** (the part being done now, and what is set aside), and **Decided** (what the client has settled, briefly). Write it in the thread's first turn, and rewrite it only when the goal, the scope or a decision changes, never as a log. The catch-me-up command reads it (see the `catch-me-up` skill). *Since 2026-12-07, Timmy: "a lot stacked up, help me get my bearings and re-acquaint myself", wanting "all I need to get reacquainted": how each thread started, its goals at full and current scope.*
+
+42. **Each layer of instructions is its own `AGENTS.md`, and each holds only what is in its scope.**
+   - **These shared rules** hold for every project.
+   - **A project's root `AGENTS.md`** adds that project's own rules: what it owns (see shared rule 39), the checks to run, and where its glossary, product records and decision records are. It uses no product word and explains no product idea. Those live only in the glossary, the product records and the decision records.
+   - **A folder that is a part of its own** gets its own `AGENTS.md`: what the folder owns, what it leaves to other folders, and the rules for working in it, in the glossary words in scope there. A new folder of that kind gets its file when it is made, with its boundary drawn by whoever owns the project's model, the Technical Advisor where the project uses the advisors.
+   - **A project keeps no instructions file for one tool alone,** such as `CLAUDE.md`, beside its `AGENTS.md`. Where a tool can't read `AGENTS.md` by itself, its own file holds only a pointer to `AGENTS.md`.
+
+   When each fact has one home and each file keeps to its own scope, a thread can't pick up a word or a rule from the wrong place, and nothing has to be kept in step in two files (see shared rule 34).
+
+   *Since 2026-12-05: "We need the boundaries and borders between these different governance artifacts and sources of truth to be sharp."*
 
 ### What stays private
 

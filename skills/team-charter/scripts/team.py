@@ -6,7 +6,7 @@ the product today (PRODUCT.md, RULES.md, REPLAY.md), edited in place; history/ h
 (LOG.md, DECISIONS.md, REVIEWS.md, MISSES.md), added to and never rewritten; work/ holds what is in hand
 (BET.md, IDEAS.md, LATER.md), each thing there leaving when its job ends.
 
-    python3 team.py coin WORD MEANING --bet N --where WHERE --date YYYY-MM-DD [--replaces WORD]
+    python3 team.py coin WORD MEANING --bet N --where WHERE --date YYYY-MM-DD [--replaces WORD] [--never "W, W"]
     python3 team.py park ITEM WHY TRIGGER --date YYYY-MM-DD [--by founder]
     python3 team.py prove WHAT "EARNED BY" --date YYYY-MM-DD
     python3 team.py entry --bet N --opened YYYY-MM-DD --closed YYYY-MM-DD --verdict VERDICT --shipped yes|no
@@ -41,6 +41,8 @@ coin     writes one "Words coined" line into bet N's entry in LOG.md, in the fix
          which has no entry until its retro, into the "Words coined" section of BET.md. A word already coined
          needs --replaces: the word itself, to redefine a live word, or the word it supersedes, to bring back a
          word a later line retired. A live word coined again under another word's --replaces is refused.
+         --never lists words the client rejected for this one that were never coined themselves, such as a
+         nickname a thread made up; they count as retired, and tools/words.py finds them where they are left.
 park     appends a complete row to the parking lot, LATER.md; a missing trigger or date is refused.
 prove    appends a line to the canon, PRODUCT.md; "earned by" must name the bet.
 entry    writes a new entry's skeleton at the top of the log, every section present and PENDING.
@@ -110,7 +112,8 @@ ENTRY = re.compile(r'^## Bet (\d+) \(opened (\d{4}-\d{2}-\d{2}), closed (\d{4}-\
 SECTION = re.compile(r'^- \*\*([^*]+?):?\*\*')
 COINED = re.compile(
     r'^  - \*\*(?P<word>[^*]+)\*\*: (?P<meaning>.+?) Defined in (?P<where>.+?); (?P<date>\d{4}-\d{2}-\d{2})\.'
-    r'(?: Replaces \*\*(?P<replaces>[^*]+)\*\* \(bet (?P<rbet>\d+)\)\.)?$')
+    r'(?: Replaces \*\*(?P<replaces>[^*]+)\*\* \(bet (?P<rbet>\d+)\)\.)?'
+    r'(?: Never said as (?P<never>\*\*[^*]+\*\*(?:, \*\*[^*]+\*\*)*)\.)?$')
 WORDS = 'Words coined'
 OPEN = re.compile(r'^- \*\*Status:\*\* open, bet (\d+)\b')
 SECTIONS = ['Bet', 'Baseline', 'Prediction', 'Shipped to', 'What happened', 'What we learned',
@@ -263,6 +266,36 @@ def order(c):
     return (c['bet'], 1 if c.get('file') == 'BET.md' else 0, c['index'])
 
 
+def retired():
+    """Every retired word as (old, the live word to say instead): a coined word whose last line a different word
+    replaced, followed to the word live today, and each word a live line says is never said."""
+    words = [c for c in coined(read('LOG.md')) + open_coined() if 'word' in c]
+    last = {}
+    for c in sorted(words, key=order):
+        last[c['word'].casefold()] = c
+
+    def today(c):
+        seen = set()
+        while c['word'].casefold() not in seen:
+            seen.add(c['word'].casefold())
+            c = last[c['word'].casefold()]
+            r = replaced_by(c, words)
+            if r is None:
+                return c
+            c = r
+        return c
+
+    out = {}
+    for key, c in last.items():
+        r = replaced_by(c, words)
+        if r and r['word'].casefold() != key:
+            out[c['word']] = today(r)['word']
+        if not r and c.get('never'):
+            for n in re.findall(r'\*\*([^*]+)\*\*', c['never']):
+                out.setdefault(n, c['word'])
+    return sorted(out.items(), key=lambda kv: kv[0].casefold())
+
+
 def replaced_by(c, words):
     """The first later line that replaces c's word, or None while c is live."""
     later = [r for r in words if (r.get('replaces') or '').casefold() == c['word'].casefold() and order(r) > order(c)]
@@ -339,6 +372,11 @@ def cmd_coin(a):
         if not olds:
             fail('--replaces names "%s", which no entry has coined' % a.replaces)
         tail = ' Replaces **%s** (bet %d).' % (olds[-1]['word'], olds[-1]['bet'])
+    if a.never:
+        nevers = [n.strip() for n in a.never.split(',') if n.strip()]
+        if any('*' in n for n in nevers):
+            fail('--never holds a "*", which the line\'s shape uses; give the words plainly')
+        tail += ' Never said as %s.' % ', '.join('**%s**' % n for n in nevers)
     line = '  - **%s**: %s Defined in %s; %s.%s' % (word, meaning, where, when, tail)
     if not COINED.match(line):
         fail('the line would not read back in the shape; check the meaning and where for stray markup: %s' % line)
@@ -444,6 +482,8 @@ def cmd_glossary(a):
         line = '- **%s**: %s Bet %d, %s. Defined in %s.' % (c['word'], c['meaning'], c['bet'], c['date'], c['where'])
         if c.get('replaces'):
             line += ' Replaces **%s** (bet %s).' % (c['replaces'], c['rbet'])
+        if c.get('never'):
+            line += ' Never said as %s.' % c['never']
         r = replaced_by(c, good)
         if r:
             line += ' Replaced by **%s** (bet %d).' % (r['word'], r['bet'])
@@ -1184,6 +1224,7 @@ def main(argv=None):
     c.add_argument('word'); c.add_argument('meaning')
     c.add_argument('--bet', type=int, required=True); c.add_argument('--where', required=True)
     c.add_argument('--date', required=True); c.add_argument('--replaces')
+    c.add_argument('--never', help='comma-separated words the client rejected for this one, never coined themselves')
     c.set_defaults(run=cmd_coin)
     k = sub.add_parser('park', help='append a parking-lot row')
     k.add_argument('item'); k.add_argument('why'); k.add_argument('trigger')
