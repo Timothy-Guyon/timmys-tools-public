@@ -28,7 +28,7 @@ the product today (PRODUCT.md, RULES.md, REPLAY.md), edited in place; history/ h
     python3 team.py applies N WHEN --date YYYY-MM-DD
     python3 team.py ruling N --as accepted|struck|edited|back --note NOTE --date YYYY-MM-DD [--text TEXT]
     python3 team.py overruled N --decision M --date YYYY-MM-DD
-    python3 team.py review TITLE --screen S --screenshot PATH --change C --has T,T --applied "NAME: why" [...]
+    python3 team.py review TITLE --screen S --screenshot PATH --change C --has T,T --page "PAGE: what it showed" [...] --applied "NAME: why" [...]
                            [--skipped "NAME: why" ...] --verdict V --date YYYY-MM-DD
     python3 team.py miss TITLE --what W --instead I --claim "CLAIM HEADING"|none [--review N] --by founder|tester
                          --date YYYY-MM-DD
@@ -79,9 +79,10 @@ pack     writes each accepted rule as one file with title and applies_when, for 
 overruled counts an overrule of an accepted rule; the second sends it back to the client.
 review   records a Design Advisor review of a whole screen in REVIEWS.md: the screen, its screenshot, the change
          that added or moved something, what the screen has (--has, from the triggers in the Design Advisor's
-         claims), each top-tier item and claim applied, each skipped, each with why, and the verdict. It refuses
-         a review that leaves out any of Apple's eight, Nielsen's ten, a claim called for on every screen or a
-         claim a trigger in --has calls for.
+         claims), each top-tier item and claim applied, each skipped, each with why, Apple's page read for each piece of
+         the screen (--page, by its title in the Design Advisor's apple-pages.md) and the verdict. It refuses
+         a review that leaves out any of Apple's eight, Nielsen's ten, a claim called for on every screen, a
+         claim a trigger in --has calls for, or every one of Apple's pages.
 miss     records in MISSES.md a problem the client or a tester met that no review flagged, against the claim that
          should have caught it ("none" where no claim covers it), with what the screen does instead (--instead).
 replay   adds a screen with known problems to REPLAY.md: its screenshot, kept in the project, each claim it breaks
@@ -1027,6 +1028,30 @@ def design_claims():
     return out
 
 
+PAGES = os.path.join(HERE, '..', '..', 'design-advisor', 'principles', 'apple-pages.md')
+
+
+def read_pages(items):
+    """Splits "PAGE: what it showed" lines, refusing a page that is not on the Design Advisor's list of Apple's pages."""
+    if not os.path.exists(PAGES):
+        fail('the list of Apple\'s pages is not at %s' % PAGES)
+    with open(PAGES, encoding='utf-8') as f:
+        known = {m.group(1) for m in re.finditer(r'^- (.+?): https://', f.read(), re.M)}
+    out = {}
+    for x in items or []:
+        x = sentence(x, 'a --page line')
+        m = re.match(r'^(.+?): (\S.*)$', x)
+        if not m:
+            fail('a --page line is written "PAGE: what it showed", not %r' % x)
+        name = m.group(1).strip()
+        if name not in known:
+            fail('%r is not one of Apple\'s pages in apple-pages.md; name the page by its title there' % name)
+        out[name] = m.group(2)
+    if not out:
+        fail('a review reads Apple\'s page for each piece the screen has: --page "PAGE: what it showed"')
+    return out
+
+
 def named(items, what, known):
     """Splits "NAME: why" lines, refusing a name that is not a top-tier item or a claim."""
     out = {}
@@ -1055,6 +1080,7 @@ def cmd_review(a):
     known = set(TOP) | set(claims)
     applied = named(a.applied, 'an applied line', known)
     skipped = named(a.skipped, 'a skipped line', known)
+    pages = read_pages(a.page)
     both = set(applied) & set(skipped)
     if both:
         fail('applied and skipped at once: %s' % ', '.join(sorted(both)))
@@ -1071,6 +1097,7 @@ def cmd_review(a):
              '- **Has:** %s' % ', '.join(has), '- **Applied:**']
     block += ['  - %s: %s' % (k, v) for k, v in applied.items()]
     block += ['- **Skipped:**'] + ['  - %s: %s' % (k, v) for k, v in skipped.items()]
+    block += ['- **Apple\'s pages read:**'] + ['  - %s: %s' % (k, v) for k, v in pages.items()]
     block += ['- **Not called for:** %d claims, by triggers the screen does not have' % (len(claims) - len(called)),
               '- **Verdict:** %s' % sentence(a.verdict, 'the verdict')]
     append_record(lines, block)
@@ -1309,7 +1336,7 @@ def main(argv=None):
     k = sub.add_parser('review', help='record a Design Advisor review of a whole screen')
     k.add_argument('title'); k.add_argument('--screen', required=True); k.add_argument('--screenshot', required=True)
     k.add_argument('--change', required=True); k.add_argument('--has', required=True)
-    k.add_argument('--applied', action='append', required=True); k.add_argument('--skipped', action='append')
+    k.add_argument('--applied', action='append', required=True); k.add_argument('--skipped', action='append'); k.add_argument('--page', action='append')
     k.add_argument('--verdict', required=True); k.add_argument('--date', required=True)
     k.set_defaults(run=cmd_review)
     k = sub.add_parser('miss', help='record a problem met on a screen that no review flagged')
