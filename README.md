@@ -7,10 +7,11 @@ Timmy's tools for any project, minus the private parts, as one Claude Code plugi
 - **Working rules** (`rules/AGENTS.md`): how every thread works with the client (whoever uses these tools), printed as a reminder at each session's start.
 - **Write like Timmy** (`skills/write-like-timmy/`): drafts in Timmy's own voice anything he puts his name to: messages, posts, documents. Its `voice.md` holds his rules and only the examples he chose to publish.
 - **Thread backlog** (`skills/thread-backlog/`): the weekly routine that keeps a project's open threads from piling up: one state per thread, a "needs you" list of at most seven with recommendations, a daily check of what threads wait for, a weekly look at every open thread, a check that each thread shows its true state, and three weekly numbers. Without the private mailbox, its records stay on the machine that runs it.
+- **Catch me up** (`skills/catch-me-up/`): a read-only "catch me up" for coming back after time away: what needs you (at most seven, ranked, with recommendations), what got done since you last looked, what is still moving, and each thread's goal, scope and your asks. It checks live state every run. This copy has no turn-end hook writing thread digests, so threads are read by hand since the last look.
 
 Left out: the notes behind the voice and Timmy's own writing, the advisors' source books (copyrighted; each principle still names its source), the phone and menu bar alerts, and anything personal.
 
-This repository is a mirror. Do not change it here: it is rebuilt from a private repository on every change there, and anything changed here is overwritten. Built from commit `b8806db`.
+This repository is a mirror. Do not change it here: it is rebuilt from a private repository on every change there, and anything changed here is overwritten. Built from commit `e434c5e`.
 
 Issues are the exception: they are how a user of this copy sends a lesson back. Open one with the "Rule candidate" template, one lesson per issue, in general terms only, since this repository is public. Each advisor's skill ends with "Sending a lesson back", which says how a session drafts and files one. A lesson about Timmy's writing voice goes the same way; `skills/write-like-timmy/SKILL.md` says how under "Without the mailbox".
 
