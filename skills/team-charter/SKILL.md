@@ -50,6 +50,8 @@ Asked as a separate agent, an advisor that has questions asks them outright, eac
 
 Do what each says in its lane. When two pull apart, or the client overrules one, the decision is written first (below), then build.
 
+An advisor's finding is acted on, not queued. When an advisor finds the same kind of piece behaving differently in two places, or the session notices it, the session fixes it in its next change and tells the client in one line. Only the exceptions and odd cases go to the client as a question, such as a fix that would reverse a decision of theirs (Timmy, 2026-12-04: "would be even better if you just noticed and dealt with it, only bringing exceptions and odd cases to me").
+
 ## How every advisor talks
 
 - The glossary's words, never a synonym; a value or a shape from the code goes in a code span as the code holds it, never in prose.
