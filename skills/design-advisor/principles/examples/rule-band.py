@@ -28,9 +28,7 @@ for m in re.finditer(r"^### (D\d+)\. (.+?)\n(.*?)(?=^### |\Z)", text, re.S | re.
     for p in re.finditer(r"^(Picture of (?:the|that) example): `principles/examples/([^`]+)`", body, re.M):
         pics.setdefault(p.group(2), []).append((num, name, sent, p.group(1)))
 PARTS = {"a-view-opened-from-a-control-grows-out-of-it.svg":
-         "This part: a view that opens from a control grows out of that control and goes back into it.",
-         "a-fade-never-stands-in-for-a-move.svg":
-         "This part: a fade or cross-fade never stands in for a move that says where a thing went."}
+         "This part: a view that opens from a control grows out of that control and goes back into it."}
 W = 84
 def band(num, name, sent, part):
     lines = textwrap.wrap(sent, W)
