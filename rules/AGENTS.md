@@ -134,6 +134,8 @@ Each rule says what to do, why, and where it came from. Only Timmy adds, changes
 
    *Since 2026-12-05: "We need the boundaries and borders between these different governance artifacts and sources of truth to be sharp."*
 
+44. **Fix what makes something unsafe or broken before guarding it or working around it.** First find the fault, check whether a decision already removes it, and bring that fix. Propose a guard, a gate, a review step or a workaround only as a stopgap, and call it one. *Since 2026-12-09: "Rather than set up all these guardrails, we should comprehensively rethink the approach from the root."*
+
 ### What stays private
 
 36. **Never put a password, account number, key or other secret into a repository, a note or the chat, and never type a password for the client.** Logins go through their password manager. Anything written down can be copied somewhere it can't be taken back from. *Since 2026-10-21.*
