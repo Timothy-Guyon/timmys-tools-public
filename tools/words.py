@@ -13,9 +13,20 @@ own, so the glossary stays the one home of the project's words.
 
 Run it at the project's root. It exits 1 when it finds a retired word and 0 when it finds none, so a check can run
 it. A word that is also an everyday word (such as "record") is found wherever it is written; the reader decides
-whether each one means the retired thing. history/ is skipped, because it is written once and never rewritten.
+whether each one means the retired thing. A retired word that starts with a capital matches only with that capital,
+so "Describer" is found and a folder named describer/ is not.
+
+history/ is skipped, because it is written once and never rewritten. A project lists any other files that are never
+rewritten, such as dated records or reference books, in a plain file it passes in with --skip-file (default
+`.words-skip` at its root): one path per line, a folder ending in "/", a "*" matching any run of characters, and "#"
+starting a comment. Those are skipped too, so the count can reach zero. A line "word: <word>" names a retired word
+that is also an everyday word (such as "record"): it is no longer counted in files, where nearly every use is the
+everyday one, but a draft read from standard input is still checked for it, since the thread reads its own sentence
+and can tell which meaning it is. The script holds no project's paths or words:
+the project gives it both, its glossary and its skip list.
 """
 import argparse
+import fnmatch
 import importlib.util
 import os
 import re
@@ -25,6 +36,32 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEAM = os.path.join(HERE, '..', 'skills', 'team-charter', 'scripts', 'team.py')
 SKIP = ('history/', 'node_modules/', '.git/')
+SKIP_FILE = '.words-skip'
+
+
+def skip_list(name):
+    """The project's own skip list, from the file it names, as (paths never rewritten, everyday words not counted in
+    files); both empty when the default is absent."""
+    try:
+        with open(name, encoding='utf-8') as f:
+            lines = [l.split('#', 1)[0].strip() for l in f]
+    except FileNotFoundError:
+        if name != SKIP_FILE:
+            sys.exit('words.py: no skip file at %s' % name)
+        return [], set()
+    words = {l.split(':', 1)[1].strip().casefold() for l in lines if l.lower().startswith('word:')}
+    return [l for l in lines if l and not l.lower().startswith('word:')], words
+
+
+def skipped(path, patterns):
+    path = os.path.normpath(path).replace(os.sep, '/')
+    for p in patterns:
+        if p.endswith('/'):
+            if path.startswith(p) or fnmatch.fnmatch(path, p + '*'):
+                return True
+        elif path == p or fnmatch.fnmatch(path, p):
+            return True
+    return False
 
 
 def load_team():
@@ -40,8 +77,9 @@ def load_team():
 def finder(words):
     """One pattern for every retired word, and the word each match stands for. A retired word that only differs in
     capitals from the word that replaced it (such as Exercise Finder and exercise finder) is matched by its capitals."""
-    plain = [old for old, new in words if old.casefold() not in new.casefold()]
-    exact = [old for old, new in words if old.casefold() in new.casefold()]
+    exact_case = lambda old, new: old[:1].isupper() or old.casefold() in new.casefold()
+    plain = [old for old, new in words if not exact_case(old, new)]
+    exact = [old for old, new in words if exact_case(old, new)]
     alt = lambda ws: '|'.join(re.escape(w) for w in sorted(ws, key=len, reverse=True))
     parts = []
     if plain:
@@ -49,9 +87,9 @@ def finder(words):
     if exact:
         parts.append('(?:%s)' % alt(exact))
     if not parts:
-        return None, {}
+        return None, {}, {}
     regex = re.compile(r'(?<![\w-])(?:' + '|'.join(parts) + r')(?![\w-])')
-    return regex, {old.casefold(): (old, new) for old, new in words}
+    return regex, {old: (old, new) for old, new in words}, {old.casefold(): (old, new) for old, new in words}
 
 
 def files(paths):
@@ -82,8 +120,10 @@ def main(argv=None):
     p.add_argument('paths', nargs='*', help='files or folders, or - for standard input; every tracked file if none')
     p.add_argument('--lines', action='store_true', help='print each file and line where a word is found')
     p.add_argument('--list', action='store_true', help='print the retired words and what to say instead')
+    p.add_argument('--skip-file', default=SKIP_FILE, help='the project\'s list of paths never rewritten (default %(default)s)')
     a = p.parse_args(argv)
     words = load_team().retired()
+    skip, everyday = skip_list(a.skip_file)
     if a.list:
         for old, new in words:
             print('%s: say %s' % (old, new))
@@ -91,15 +131,16 @@ def main(argv=None):
     if a.paths == ['-']:
         sources = [('draft', sys.stdin.read().split('\n'))]
     else:
-        sources = ((f, lines_of(f)) for f in files(a.paths))
-    regex, by = finder(words)
+        words = [(old, new) for old, new in words if old.casefold() not in everyday]
+        sources = ((f, lines_of(f)) for f in files(a.paths) if not skipped(f, skip))
+    regex, by_case, by = finder(words)
     found = {}
     for name, lines in sources if regex else ():
         for n, line in enumerate(lines, 1):
             if 'Replaces **' in line or 'Never said as **' in line:
                 continue
             for m in regex.finditer(line):
-                old, new = by[m.group(0).casefold()]
+                old, new = by_case.get(m.group(0)) or by[m.group(0).casefold()]
                 found.setdefault((old, new), []).append((name, n))
                 if a.lines or a.paths == ['-']:
                     print('%s:%d: "%s" (say %s)' % (name, n, m.group(0), new))
