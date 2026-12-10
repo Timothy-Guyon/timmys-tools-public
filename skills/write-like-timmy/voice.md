@@ -52,6 +52,10 @@ Each rule says what to do, what it replaces, and where it came from. The "not th
    Not this: "One more thing worth flagging: the deposit is due Friday."
    This: "The deposit is due Friday."
    *Stated 2026-11-23: "I generally don't like announcements of any kind."*
+   A verdict before its reason is an announcement too: a piece that argues for something never opens with the conclusion. It opens with the reason, and the suggestion comes last (see rule 8).
+   Not this: "Ideally X doesn't know about Y at all. It's tempting to put everything in one place, but…"
+   This: "It can be tempting to put all these concepts in one place, but that can cause more problems than the convenience it buys… CBTM to…"
+   *Stated 2026-12-02: "it reads kind of smarmy? … as an opener...it has no rationale, it reads like more of a theatrical announcement of the rationale that follows it." Accepted 2026-12-02 ("do it").*
 
 8. **Suggest from the reasoning, not from preference.** Give the reason first. Then put the suggestion in its own sentence or paragraph, as a step toward the goal the reason names, phrased "CBTM to…". Never "I'd…" or "my worry is…", which make it read like a passing thought.
    Not this: "I'd split this into two phases. My worry is the launch date."
