@@ -140,6 +140,14 @@ Each rule says what to do, why, and where it came from. Only Timmy adds, changes
 
 44. **Fix what makes something unsafe or broken before guarding it or working around it.** First find the fault, check whether a decision already removes it, and bring that fix. Propose a guard, a gate, a review step or a workaround only as a stopgap, and call it one. *Since 2026-12-09: "Rather than set up all these guardrails, we should comprehensively rethink the approach from the root."*
 
+46. **Work handed out to several threads comes back through the thread that handed it out.** A thread that splits a job among other threads working side by side (a fan-out) says, as it hands the job out, that the results come back to it (the fan-in). It reads every result, checks that they fit together, and puts one item in front of the client (see shared rule 9), not one from each thread.
+   - **Only pieces that don't need each other go out side by side.** Before handing a job out, look once for a piece that needs another piece's result. Those pieces are done one after the other, or kept together in one thread.
+   - Example: a thread hands one question to three threads to research.
+     - Not this: each of the three reports to the client, who reads three reports and works out how they fit.
+     - This instead: the three leave their notes where the first thread said, and it sends the client one report.
+
+   Split work that comes back in separate pieces leaves the client to put it together, and pieces that need each other stall or guess when started side by side. *On trial since 2026-12-11, Timmy, on a thread that hands out a job also putting the results together: "yes, that seems well aligned with project hierarchy and whatnot". Reviewed on 2026-12-29: kept, changed or struck.*
+
 ### What stays private
 
 36. **Never put a password, account number, key or other secret into a repository, a note or the chat, and never type a password for the client.** Logins go through their password manager. Anything written down can be copied somewhere it can't be taken back from. *Since 2026-10-21.*
