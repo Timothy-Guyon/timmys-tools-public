@@ -1080,6 +1080,16 @@ Example, not part of the claim: A utility bill app's account page. Pass: red app
 
 Picture of the example: `principles/examples/red-means-wrong-and-nothing-else.svg`.
 
+### D244. A colour means what it means where the app is used
+
+Called for by: colour. Cross-check: Nielsen 2, Match between the system and the real world.
+
+**A colour that carries a meaning is checked against what that colour means in each country the app is used in, and where the meaning differs there, the app follows the place.** Red reads as danger in some cultures and as good news in others, so a colour picked in one country can say the opposite in another; the platform asks that the colours "send the message you intend". Check: for each colour that carries a meaning on this screen, does it mean the same thing in every country the app ships to, and if not, does the app change it there? Sources: Apple Human Interface Guidelines, Color (Inclusive color: Consider how the colors you use might be perceived in other countries and cultures), `reference/hig/color.md`.
+
+Example, not part of the claim: A stock app's watchlist, opened in mainland China. Pass: a rise is red and a fall is green, as on exchanges there. Fail: the same watchlist shows a rise in green.
+
+Picture of the example: `principles/examples/a-colour-means-what-it-means-where-the-app-is-used.svg`.
+
 ### D108. One name per thing
 
 Called for by: every screen. Cross-check: Nielsen 4, Consistency and standards.
@@ -2165,6 +2175,16 @@ Called for by: colour. Cross-check: Nielsen 8, Aesthetic and minimalist design.
 Example, not part of the claim: A cinema ticket app's progress bar. Pass: the current step is a large, saturated blue dot beside grey ones. Fail: the same bar marks the current step with a thin pale-yellow underline on white.
 
 Picture of the example: `principles/examples/a-meaningful-colour-is-strong-large-and-beside-its-contrast.svg`.
+
+### D245. Colour is kept for what needs emphasis
+
+Called for by: colour, controls. Cross-check: Nielsen 8, Aesthetic and minimalist design.
+
+**On a screen, colour goes on the few things that need to stand out, such as a status or the main action, and the other controls stay neutral, so the coloured thing is found at a glance.** When several controls are each filled with a colour, none of them stands out and the main action is lost among them; the platform keeps colour for what benefits from emphasis and asks that the backgrounds of several controls are not all coloured. Check: which things on this screen are coloured, and does each one need to stand out more than what is around it? Sources: Apple Human Interface Guidelines, Color (Liquid Glass color: Apply color sparingly to the Liquid Glass material, and to symbols or text on the material), `reference/hig/color.md`.
+
+Example, not part of the claim: A coffee shop app's order screen. Pass: only Pay is filled with colour, and Add note, Edit and Tip are grey. Fail: the same screen fills all four, each in a different colour.
+
+Picture of the example: `principles/examples/colour-is-kept-for-what-needs-emphasis.svg`.
 
 ### D216. Opponent colours kept apart
 

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <title>Colour is kept for what needs emphasis: A coffee shop app's order screen</title>
+  <rect width="560" height="300" fill="#ffffff"/>
+  <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A coffee shop app's order screen</text>
+  <!-- Pass -->
+  <rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
+  <path d="M40 86 V64 a14 14 0 0 1 14 -14 H246 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/>
+  <text x="150" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Your order</text>
+  <text x="54" y="112" font-size="14" fill="#1c1c1e">2 flat whites</text>
+  <text x="246" y="112" font-size="13" text-anchor="end" fill="#8e8e93">£7.20</text>
+  <line x1="40" y1="124" x2="260" y2="124" stroke="rgb(0 0 0 / 0.12)"/>
+  <rect x="54" y="136" width="60" height="28" rx="14" fill="#e5e5ea"/>
+  <text x="84" y="154.5" font-size="11" text-anchor="middle" font-weight="600" fill="#1c1c1e">Add note</text>
+  <rect x="120" y="136" width="60" height="28" rx="14" fill="#e5e5ea"/>
+  <text x="150" y="154.5" font-size="11" text-anchor="middle" font-weight="600" fill="#1c1c1e">Edit</text>
+  <rect x="186" y="136" width="60" height="28" rx="14" fill="#e5e5ea"/>
+  <text x="216" y="154.5" font-size="11" text-anchor="middle" font-weight="600" fill="#1c1c1e">Tip</text>
+  <rect x="54" y="192" width="192" height="40" rx="20" fill="#007aff"/>
+  <text x="150" y="217" font-size="15" text-anchor="middle" font-weight="600" fill="#ffffff">Pay £7.20</text>
+  <!-- Fail -->
+  <rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
+  <path d="M300 86 V64 a14 14 0 0 1 14 -14 H506 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/>
+  <text x="410" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">Your order</text>
+  <text x="314" y="112" font-size="14" fill="#1c1c1e">2 flat whites</text>
+  <text x="506" y="112" font-size="13" text-anchor="end" fill="#8e8e93">£7.20</text>
+  <line x1="300" y1="124" x2="520" y2="124" stroke="rgb(0 0 0 / 0.12)"/>
+  <rect x="314" y="136" width="60" height="28" rx="14" fill="#af52de"/>
+  <text x="344" y="154.5" font-size="11" text-anchor="middle" font-weight="600" fill="#ffffff">Add note</text>
+  <rect x="380" y="136" width="60" height="28" rx="14" fill="#ff9500"/>
+  <text x="410" y="154.5" font-size="11" text-anchor="middle" font-weight="600" fill="#ffffff">Edit</text>
+  <rect x="446" y="136" width="60" height="28" rx="14" fill="#34c759"/>
+  <text x="476" y="154.5" font-size="11" text-anchor="middle" font-weight="600" fill="#ffffff">Tip</text>
+  <rect x="314" y="192" width="192" height="40" rx="20" fill="#007aff"/>
+  <text x="410" y="217" font-size="15" text-anchor="middle" font-weight="600" fill="#ffffff">Pay £7.20</text>
+  <text x="150" y="276" text-anchor="middle" font-size="15" font-weight="600" fill="#248a3d">Pass: only Pay is coloured</text>
+  <text x="410" y="276" text-anchor="middle" font-size="15" font-weight="600" fill="#d70015">Fail: four colours compete</text>
+</svg>

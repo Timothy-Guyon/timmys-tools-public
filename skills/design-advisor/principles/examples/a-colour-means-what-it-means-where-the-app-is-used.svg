@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <title>A colour means what it means where the app is used: A stock app's watchlist, opened in mainland China</title>
+  <rect width="560" height="300" fill="#ffffff"/>
+  <text x="280" y="28" text-anchor="middle" font-size="15" fill="#1c1c1e">A stock app's watchlist, opened in mainland China</text>
+  <!-- Pass -->
+  <rect x="40" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
+  <path d="M40 86 V64 a14 14 0 0 1 14 -14 H246 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/>
+  <text x="150" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">自选股</text>
+  <text x="54" y="116" font-size="14" fill="#1c1c1e">上证指数</text>
+  <rect x="176" y="99" width="70" height="24" rx="6" fill="#d70015"/>
+  <text x="211" y="116" font-size="12" text-anchor="middle" font-weight="600" fill="#ffffff">▲ 1.2%</text>
+  <line x1="40" y1="130" x2="260" y2="130" stroke="rgb(0 0 0 / 0.12)"/>
+  <text x="54" y="156" font-size="14" fill="#1c1c1e">贵州茅台</text>
+  <rect x="176" y="139" width="70" height="24" rx="6" fill="#d70015"/>
+  <text x="211" y="156" font-size="12" text-anchor="middle" font-weight="600" fill="#ffffff">▲ 0.8%</text>
+  <line x1="40" y1="170" x2="260" y2="170" stroke="rgb(0 0 0 / 0.12)"/>
+  <text x="54" y="196" font-size="14" fill="#1c1c1e">比亚迪</text>
+  <rect x="176" y="179" width="70" height="24" rx="6" fill="#248a3d"/>
+  <text x="211" y="196" font-size="12" text-anchor="middle" font-weight="600" fill="#ffffff">▼ 0.5%</text>
+  <!-- Fail -->
+  <rect x="300" y="50" width="220" height="196" rx="14" fill="#ffffff" stroke="#c7c7cc" stroke-width="1"/>
+  <path d="M300 86 V64 a14 14 0 0 1 14 -14 H506 a14 14 0 0 1 14 14 V86 Z" fill="#f9f9f9"/>
+  <text x="410" y="73" font-size="14" text-anchor="middle" font-weight="600" fill="#1c1c1e">自选股</text>
+  <text x="314" y="116" font-size="14" fill="#1c1c1e">上证指数</text>
+  <rect x="436" y="99" width="70" height="24" rx="6" fill="#248a3d"/>
+  <text x="471" y="116" font-size="12" text-anchor="middle" font-weight="600" fill="#ffffff">▲ 1.2%</text>
+  <line x1="300" y1="130" x2="520" y2="130" stroke="rgb(0 0 0 / 0.12)"/>
+  <text x="314" y="156" font-size="14" fill="#1c1c1e">贵州茅台</text>
+  <rect x="436" y="139" width="70" height="24" rx="6" fill="#248a3d"/>
+  <text x="471" y="156" font-size="12" text-anchor="middle" font-weight="600" fill="#ffffff">▲ 0.8%</text>
+  <line x1="300" y1="170" x2="520" y2="170" stroke="rgb(0 0 0 / 0.12)"/>
+  <text x="314" y="196" font-size="14" fill="#1c1c1e">比亚迪</text>
+  <rect x="436" y="179" width="70" height="24" rx="6" fill="#d70015"/>
+  <text x="471" y="196" font-size="12" text-anchor="middle" font-weight="600" fill="#ffffff">▼ 0.5%</text>
+  <text x="150" y="276" text-anchor="middle" font-size="15" font-weight="600" fill="#248a3d">Pass: a rise is red, as there</text>
+  <text x="410" y="276" text-anchor="middle" font-size="15" font-weight="600" fill="#d70015">Fail: a rise is green</text>
+</svg>
