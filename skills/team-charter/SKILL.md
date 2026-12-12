@@ -116,7 +116,12 @@ Anything else is mechanized only when a session actually skips it.
 
 ## The hierarchy of information and authority
 
-`product/`, then specs, then code, never back. `product/` is the client's and says what gets built; a spec says how a change to source is built; code follows the spec. A spec is in hand only until its change ships: what it says of the product then lives in `product/`, and the spec leaves.
+`product/`, then specs, then code, never back. `product/` is the client's and says what gets built; a spec says what the code must do and how a change to source is built; code follows the spec.
+
+Each names only what is above it. A spec names the task or the decision it serves, and a test or a commit names its spec. Nothing names what was made from it: a product file names no spec, and neither a product file nor a spec names a commit, a pull request or a line of code. A spec may name the modules or folders it changes, which is the plan (Timmy, 2026-12-11). `tools/one_way/one_way.py` checks this and exits 1 where a file points down.
+- Example: "Serves: `product/SCENARIOS.md`, T35" in a spec points up. "Fixed in PR 412" in a spec points down.
+
+A change's spec is in hand until the change ships. What it says the code must do then stays, in the project's living spec where the project keeps one, and the next spec is written against it. What it says of the product lives in `product/`. Neither repeats the other (Timmy, 2026-12-12).
 
 ## Where things live
 
