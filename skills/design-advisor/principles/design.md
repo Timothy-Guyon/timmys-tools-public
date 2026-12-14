@@ -2264,6 +2264,26 @@ Example, not part of the claim: A cooking timer's card that folds shut while its
 
 Picture of the example: `principles/examples/the-real-thing-moves-never-a-picture-of-it.svg`.
 
+### D246. An effect is made from what the screen already holds
+
+Called for by: motion. Cross-check: Nielsen 8, Aesthetic and minimalist design.
+
+**Where something on the screen glows, tints or moves on its own to look good, it is made from something the screen already shows and is moved by a value the app already has, so it says something true about what is on the screen; an effect that reads nothing real is left out.** Apple's own account of how it builds such effects starts here: "I start with what I already have. My existing user interface already contains all the data I need", and "The question isn't what data I need, it's how I transform it". In its example a podcast's cover art becomes the moving background and the playback time drives the motion, so the background moves only while the episode plays. Apple's guidelines ask the same of all motion, "Don't add motion for the sake of adding motion", and of delight, "Don't mistake delight for decoration". How strongly an effect shows can itself be one of those values. D221, Motion follows the hand and shows where things went, holds this for motion a person causes; this claim holds it for what the screen does on its own. Check: for each thing on this screen that glows, tints or moves on its own, which thing the screen already shows is it made from, and which real value moves it or stills it? Sources: Apple, Compose advanced graphics effects with SwiftUI, WWDC26 session 322 (2026) (Design breakdown, 1:40; Driving animation with time, 11:07), `reference/wwdc/wwdc2026-322.md`; Apple Human Interface Guidelines, Motion (Best practices: Add motion purposefully, supporting the experience without overshadowing it), `reference/hig/motion.md`; Apple Human Interface Guidelines, Design principles (Delight: Don't mistake delight for decoration), `reference/hig/design-principles.md`.
+
+Example, not part of the claim: A music player's now-playing screen, played and then paused. Pass: the background is the album cover's own colours, blurred, drifting while the song plays and still once it is paused. Fail: the same screen's background is the same purple and orange swirl for every song, and it keeps swirling while the song is paused.
+
+Picture of the example: `principles/examples/an-effect-is-made-from-what-the-screen-already-holds.svg`.
+
+### D247. A moving background flows inside a shape that holds still
+
+Called for by: motion. Cross-check: Nielsen 8, Aesthetic and minimalist design.
+
+**Where a background moves on its own, its edges and everything on top of it hold still, and only its colour and light flow inside them, slowly and softly; behind anything to be read it is blurred enough that it never competes with the words.** Apple's talk builds such a background this way: the cover art "is going to sit behind the transcript", so it is softened "with a .blur modifier so it doesn't compete", and its motion is smooth noise laid over itself, which gives "organic, flowing blobs" of colour inside a layer that itself stays where it is. Apple's guidelines ask the same of anything behind text: "ensure the text contrasts well with the image", and the system's own glass "blurs and adjusts the luminosity of background content to maintain legibility". The client, on a light effect drawn as thick moving curves, 2026-12-13: "very heavy handed ... too big and thick and curvy. It doesn't have the subtle, smooth vibe that an apple animation would." D221, Motion follows the hand and shows where things went, already keeps what is read from moving for style; this claim says how the background behind it may move. Check: does any background on this screen move on its own, and if so, do its edges and what sits on it stay put while only colour and light flow, is the flow soft and slow, and do the words on it keep their contrast at every moment? Sources: Apple, Compose advanced graphics effects with SwiftUI, WWDC26 session 322 (2026) (Cover art and shader effects, 4:11), `reference/wwdc/wwdc2026-322.md`; Apple Human Interface Guidelines, Image views (Content: Take care when overlaying text on images), `reference/hig/image-views.md`; Apple Human Interface Guidelines, Materials (Liquid Glass), `reference/hig/materials.md`; the client, 2026-12-13.
+
+Example, not part of the claim: A weather app's current-conditions screen, with a moving sky behind the temperature. Pass: the sky's colours drift slowly, blurred, behind a sharp, still 18° and Partly cloudy. Fail: the same sky is thick, sharp bands of colour that sweep and curl across the screen and through the words.
+
+Picture of the example: `principles/examples/a-moving-background-flows-inside-a-shape-that-holds-still.svg`.
+
 ### D222. Lines of no more than 80 characters
 
 Called for by: text. Cross-check: Nielsen 8, Aesthetic and minimalist design.
