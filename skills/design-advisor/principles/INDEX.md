@@ -46,7 +46,7 @@ What on a screen calls for a claim. A review lists which of these the screen has
 
 ## How a screen is reviewed
 
-1. **The whole screen, as a person first meets it.** After any change that adds or moves something, the review is of the whole screen from a phone-size screenshot, never only the piece that changed.
+1. **The whole screen, as a person first meets it.** After any change that adds or moves something, and before the client sees it, the review is of the whole screen from a phone-size screenshot, never only the piece that changed. A component is reviewed the same way, in each of its states.
 2. **The top tier, every item.** Each of Apple's eight, then each of Nielsen's ten, gets its check answered in a sentence from what the screenshot shows.
 3. **The claims the screen calls for.** List the triggers the screen has, pull the claims marked with any of them and those marked `every screen`, and read each claim's check. Nothing else is read unless the screen shows a problem none of these covers.
 4. **Apple's page for each piece.** Name each piece of the screen by Apple's name for it, and what the person is doing by Apple's name for the pattern, from `apple-pages.md`. Read each of those pages, and answer every piece of its advice that speaks to what the screen shows, in its best practices and in the part for the screen's platform: the screen follows it, or it does not and here is what it does instead. A finding cites the page, its heading and the advice, as "Human Interface Guidelines, Search fields, Best practices: Use placeholder text to help people know what they can search for". Where a page and a claim pull apart, the finding names both and the client decides.
