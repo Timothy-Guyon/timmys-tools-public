@@ -24,6 +24,8 @@ that is also an everyday word (such as "record"): it is no longer counted in fil
 everyday one, but a draft read from standard input is still checked for it, since the thread reads its own sentence
 and can tell which meaning it is. The script holds no project's paths or words:
 the project gives it both, its glossary and its skip list.
+
+Enforces: shared rule 3
 """
 import argparse
 import fnmatch

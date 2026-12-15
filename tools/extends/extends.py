@@ -21,6 +21,8 @@ several repositories still sees each one's file. `check` with no DIR uses the re
 `hook` takes the folder from the tool call's `cwd` and the command's own leading `cd`, and exits 2, with what
 failed, when a check fails; it lets every other call through. Stdlib Python; the file holds no project's facts
 here, only the project's own.
+
+Enforces: shared rule 43
 """
 import json
 import os

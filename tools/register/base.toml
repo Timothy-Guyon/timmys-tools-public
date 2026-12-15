@@ -1,0 +1,67 @@
+# The rule register's shared settings for sphinx-needs: what an item is and how items link. Each project's own
+# `ubproject.toml` starts with `extend = ".register/base.toml"` (build.sh copies this file there) and may change any
+# setting. A table it sets, such as `[needs.types]` or `[needs.fields]`, replaces the shared table whole rather than
+# adding to it.
+[needs]
+build_json = true
+
+[needs.fields.home]
+description = "Where the item lives: file and line"
+schema = { type = "string" }
+
+[needs.links.enforces]
+outgoing = "holds"
+incoming = "held by"
+
+[needs.links.covers]
+outgoing = "covers"
+incoming = "covered by"
+
+[needs.links.overrides]
+outgoing = "replaces"
+incoming = "replaced by"
+
+# A rule that says it is checked: the build fails while no check holds it.
+[needs.types.rule]
+title = "Rule, checked"
+prefix = "PR-"
+
+[needs.types.rule.back_links.enforces]
+schema = { minItems = 1 }
+
+[needs.types.unchecked]
+title = "Rule, no check on purpose"
+prefix = "PR-"
+
+# In a project, the shared rules answer to Timmy's Tools' own register, so nothing fails on them here.
+[needs.types.shared]
+title = "Shared rule"
+prefix = "SR"
+
+[needs.types.replaced]
+title = "Shared rule, replaced here"
+prefix = "SR"
+
+[needs.types.check]
+title = "Check"
+prefix = "CHECK-"
+
+[needs.types.check.links.enforces]
+schema = { minItems = 1 }
+target_types = ["rule", "unchecked", "shared"]
+
+# A requirement of a living spec: the build fails while no test covers it.
+[needs.types.requirement]
+title = "Requirement"
+prefix = "REQ-"
+
+[needs.types.requirement.back_links.covers]
+schema = { minItems = 1 }
+
+[needs.types.test]
+title = "Test"
+prefix = "TEST-"
+
+[needs.types.test.links.covers]
+schema = { minItems = 1 }
+target_types = ["requirement"]
