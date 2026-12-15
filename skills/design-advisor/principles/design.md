@@ -1954,6 +1954,16 @@ Example, not part of the claim: A metro app's map of twelve lines, more than col
 
 Picture of the example: `principles/examples/many-kinds-several-coarse-distinctions.svg`.
 
+### D248. An amount is a dial, not a set of states
+
+Called for by: colour, list. Cross-check: Nielsen 4, Consistency and standards.
+
+**Where a screen shows how much of something a thing has, how recent, how full or how far along, that amount is one dial: a single value that moves several features together and in step, so more of the amount always reads as more; it is not cut into a handful of named states each drawn its own way.** Named states are kept for kinds that differ, not for points along one amount. Drawn as states, two things a little apart can look unrelated and two things far apart can look the same, and each new state is one more look to design and to learn. Drawn as a dial, the features rise and fall together, such as how much of the thing the colour covers, how vivid it is and how much it moves, and the person reads more or less at a glance without naming a level (see D191, One feature carries about six levels, and D193, Many kinds, several coarse distinctions). No study backs this; it is the client's rule (2026-12-13: "Dials and parameterization are the way to go for such things."). Check: does anything on this screen show an amount; if so, is it one value moving its features together, and does a little more of the amount always look a little more; or is it a set of named states, each with a look of its own? Sources: the client, 2026-12-13.
+
+Example, not part of the claim: A notes app's list, where newer notes stand out. Pass: each note's colour band is wider and more vivid the newer the note, in even steps down the list. Fail: the same list has three states, today with a badge, this week with a dashed border and older in grey, and two notes a day apart look unrelated.
+
+Picture of the example: `principles/examples/an-amount-is-a-dial-not-a-set-of-states.svg`.
+
 ### D194. Grouped in the person's own units
 
 Called for by: numbers. Cross-check: Nielsen 6, Recognition rather than recall.
