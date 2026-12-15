@@ -92,12 +92,15 @@ def parse_rules(text, path='AGENTS.md'):
     replaces, if any."""
     rules = []
     for n, line in enumerate(text.splitlines(), 1):
-        m = TAG.search(line)
-        if m:
-            text_ = re.sub(r'^\s*(?:[-*+]|\d+[.)])\s+', '', line)
-            o = OVERRIDES.match(text_)
-            whole = re.sub(r'[*_`]', '', TAG.sub('', text_)).strip()
-            rules.append(dict(key=m.group(1), how=m.group(2), title=plain(line), text=whole, path=path, line=n,
+        tags = list(TAG.finditer(line))
+        for i, m in enumerate(tags):
+            # A line may hold several rules, each closed by its own tag: a rule's words are those since the tag
+            # before it, and the last rule also keeps any words after its tag.
+            part = line[tags[i - 1].end() if i else 0:m.start()] + (line[m.end():] if i == len(tags) - 1 else '')
+            part = re.sub(r'^\s*(?:[-*+]|\d+[.)])\s+', '', TAG.sub('', part)).strip()
+            o = OVERRIDES.match(part)
+            whole = ' '.join(re.sub(r'[*_`]', '', part).split())
+            rules.append(dict(key=m.group(1), how=m.group(2), title=plain(part), text=whole, path=path, line=n,
                               folder=os.path.dirname(path), overrides=int(o.group(1)) if o else None))
     return rules
 
