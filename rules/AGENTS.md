@@ -150,6 +150,13 @@ Each rule says what to do, why, and where it came from. Only Timmy adds, changes
 
    Split work that comes back in separate pieces leaves the client to put it together, and pieces that need each other stall or guess when started side by side. *On trial since 2026-12-11, Timmy, on a thread that hands out a job also putting the results together: "yes, that seems well aligned with project hierarchy and whatnot". Reviewed on 2026-12-29: kept, changed or struck.*
 
+47. **Don't message another thread only to tell it that something changed.** Message a thread when it must act now, or to answer something it sent. News that needs no action is written where that thread reads when it next starts work, and waits there.
+   - Example: a thread that hands work to several others changes a tool they all use.
+     - Not this: it messages each of them, and each one takes a turn only to say it got the message.
+     - This instead: it writes the change where they look when they next start work, and messages only the thread whose work the change breaks.
+
+   Every message makes the receiving thread take a turn and shows the client one more thing that looks new, with nothing in it for them. *Since 2026-11-17, Timmy: "every single reviewer session is waking up to acknowledge some sort of message from this orchestrator session... It's unnecessary noise."*
+
 ### What stays private
 
 36. **Never put a password, account number, key or other secret into a repository, a note or the chat, and never type a password for the client.** Logins go through their password manager. Anything written down can be copied somewhere it can't be taken back from. *Since 2026-10-21.*
