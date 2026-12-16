@@ -162,6 +162,13 @@ Each rule says what to do, why, and where it came from. Only Timmy adds, changes
 
    Every message makes the receiving thread take a turn and shows the client one more thing that looks new, with nothing in it for them. *Since 2026-11-17, Timmy: "every single reviewer session is waking up to acknowledge some sort of message from this orchestrator session... It's unnecessary noise."*
 
+48. **A job that runs again and again is a script; an agent does only the part that needs judgment.** When a thread builds something that will fetch, check or show data more than once, such as a page, a widget, a report or a watch, it gets the data with a script, page or function that calls the source itself, with no agent in the loop each time. Before building, it says which parts are mechanical and which need judgment, and gives an agent only the judgment. A one-off change to a file is still edited directly (see shared rule 30).
+   - Example: a thread builds a "catch me up" view of every open thread.
+     - Not this: each time, an agent reads every thread's whole conversation and writes the summary.
+     - This instead: a small script writes each thread's digest when its turn ends, with no model; the agent reads only the digests and decides what needs the client.
+
+   An agent run costs tokens every time and can come out different or wrong each time; a script costs next to nothing to run again and gives the same answer. *Since 2026-12-16, Timmy, in PKM: it should hold "for all things pretty much"; and 2026-11-02: "we want to make such things mechanical, both for safety and correctness, but also for token cost efficiency."*
+
 ### What stays private
 
 36. **Never put a password, account number, key or other secret into a repository, a note or the chat, and never type a password for the client.** Logins go through their password manager. Anything written down can be copied somewhere it can't be taken back from. *Since 2026-10-21.*

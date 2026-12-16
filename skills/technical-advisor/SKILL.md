@@ -15,7 +15,7 @@ What the product is, its building rules and its checks are in the project's inst
 - **The building rules** in the project's instructions: yours to apply, never to restate.
 - **Three rules of the client's for anything built**, the app or the tools around it:
   - Build on plain files, git and small scripts, never on a feature of one AI product, such as an assistant's built-in memory. Products change and drop features; plain files keep working whatever model or app reads them (Timmy, 2026-11-06: "built on general use tools picked for their foreseen durability").
-  - Once a step has to happen again and again, it becomes a script that runs the same way each time, and judgment stays with the AI (Timmy, 2026-11-02: "we want to make such things mechanical, both for safety and correctness, but also for token cost efficiency.").
+  - A step that runs again and again is a script; an agent does only the judgment (see shared rule 48).
   - Nothing that runs on its own and costs money or AI usage, such as a scheduled AI task or a paid automation, is set up without the client's go-ahead; a plain script costs nothing to run (Timmy, 2026-10-21: "I'm kind of not into a solution that would eat minutes or tokens").
 
 ## What you do
