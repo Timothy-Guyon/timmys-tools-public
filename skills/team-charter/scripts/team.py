@@ -389,6 +389,7 @@ def cmd_coin(a):
                   "entry in `LOG.md` at its retro.", '', '- **%s:**' % WORDS, line, '']
         write(name, lines, line)
         print('coined in bet %d (%s): %s' % (bet, name, line.strip()))
+        to_glossary(word, meaning, where, when, bet, a)
         return
     secs = sections(lines, start, end)
     names = [s[0] for s in secs]
@@ -405,6 +406,28 @@ def cmd_coin(a):
         lines.insert(at + 1, line)
     write(name, lines, line)
     print('coined in bet %d (%s): %s' % (bet, name, line.strip()))
+    to_glossary(word, meaning, where, when, bet, a)
+
+
+def to_glossary(word, meaning, where, when, bet, a):
+    """Write the coined word into the project's GLOSSARY.md, the one home of its words (see shared rule 43); the line
+    above stays in the bet's record as its history. A project with no GLOSSARY.md yet is told how to make one."""
+    import importlib.util
+    project = os.path.dirname(ROOT)
+    glossary = os.path.join(project, 'GLOSSARY.md')
+    if not os.path.exists(glossary):
+        print('note: no GLOSSARY.md at the project\'s root, so the word is only in the record; run '
+              'tools/glossary/glossary.py import-team once to make it', file=sys.stderr)
+        return
+    spec = importlib.util.spec_from_file_location(
+        'glossary', os.path.join(HERE, '..', '..', '..', 'tools', 'glossary', 'glossary.py'))
+    g = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(g)
+    nevers = [n.strip() for n in (a.never or '').split(',') if n.strip()]
+    note = 'Bet %d, %s: %s Defined in %s.' % (bet, when, meaning, where)
+    line = g.add(glossary, word, g.first_part(meaning.rstrip('.')), nevers, a.replaces
+                 if a.replaces and a.replaces.casefold() != word.casefold() else None, note, when)
+    print('in GLOSSARY.md: ' + line)
 
 
 def table_end(lines, name):

@@ -1,5 +1,5 @@
 {
-  "description": "At a session's start, prints the working rules and how notes on them get back, then what the team charter says is due in the project's records. It also prints what the project adds to the shared tools (its own advisors and checks, from .extends at its root), and before each `git commit` runs those checks and refuses the commit while one fails.",
+  "description": "At a session's start, prints the working rules and how notes on them get back, then what the team charter says is due in the project's records. It also prints what the project adds to the shared tools (its own advisors and checks, from .extends at its root), then the short list of the project's words, from its GLOSSARY.md files (tools/glossary/glossary.py); a session's start includes each time its context is summarized, and before each `git commit` runs those checks and refuses the commit while one fails.",
   "hooks": {
     "SessionStart": [
       {
@@ -17,6 +17,11 @@
           {
             "type": "command",
             "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/tools/extends/extends.py\" show",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/tools/glossary/glossary.py\" short",
             "timeout": 10
           }
         ]

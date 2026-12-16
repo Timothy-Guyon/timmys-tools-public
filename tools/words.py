@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Find retired words left behind: in a project's files, or in a draft before it is sent (see shared rule 3).
+"""Find words the glossary says never to use: in a project's files, or in a draft before it is sent (see shared
+rule 3).
 
-The retired words come from the project's glossary, through the team charter's writer: a coined word that a later
-word replaced, and each word the client rejected for a live one ("never said as"). Nothing here holds a list of its
-own, so the glossary stays the one home of the project's words.
+The words come from the project's glossaries, `GLOSSARY.md` at each layer (tools/glossary/glossary.py): each entry's
+"Never:" list, a retired word or one the client turned down, with the entry's word to say instead. A file is checked
+against the layers in force in its folder, so a word a folder's own glossary defines is not a never-use word there.
+A project with no `GLOSSARY.md` yet still has its words read from the advisors' records (team.py), until it runs
+`glossary.py import-team` once. Nothing here holds a list of its own, so the glossary stays the one home of the
+project's words.
 
     python3 tools/words.py                 # every file git tracks, outside history/, one line per word found
     python3 tools/words.py --lines         # the same, with each file and line
@@ -38,7 +42,9 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEAM = os.path.join(HERE, '..', 'skills', 'team-charter', 'scripts', 'team.py')
 SKIP = ('history/', 'node_modules/', '.git/')
+OWN = ('GLOSSARY.md', 'GLOSSARY-rulings.md')
 SKIP_FILE = '.words-skip'
+GLOSSARY = os.path.join(HERE, 'glossary', 'glossary.py')
 
 
 def skip_list(name):
@@ -64,6 +70,13 @@ def skipped(path, patterns):
         elif path == p or fnmatch.fnmatch(path, p):
             return True
     return False
+
+
+def load_glossary():
+    spec = importlib.util.spec_from_file_location('glossary', GLOSSARY)
+    g = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(g)
+    return g
 
 
 def load_team():
@@ -124,7 +137,22 @@ def main(argv=None):
     p.add_argument('--list', action='store_true', help='print the retired words and what to say instead')
     p.add_argument('--skip-file', default=SKIP_FILE, help='the project\'s list of paths never rewritten (default %(default)s)')
     a = p.parse_args(argv)
-    words = load_team().retired()
+    g = load_glossary()
+    if os.path.exists(os.path.join(g.project_root(), g.NAME)):
+        pairs_for = {}
+
+        def words_for(name):
+            folder = os.path.dirname(os.path.abspath(name)) if name != 'draft' else None
+            if folder not in pairs_for:
+                pairs_for[folder] = g.never_pairs(folder)
+            return pairs_for[folder]
+        words = words_for('draft')
+    else:
+        words = load_team().retired()
+        words_for = lambda name: words
+        if words:
+            print('note: no GLOSSARY.md here, so the words come from the advisors\' records; run '
+                  'tools/glossary/glossary.py import-team once', file=sys.stderr)
     skip, everyday = skip_list(a.skip_file)
     if a.list:
         for old, new in words:
@@ -132,12 +160,20 @@ def main(argv=None):
         return 0
     if a.paths == ['-']:
         sources = [('draft', sys.stdin.read().split('\n'))]
+        drop = set()
     else:
-        words = [(old, new) for old, new in words if old.casefold() not in everyday]
-        sources = ((f, lines_of(f)) for f in files(a.paths) if not skipped(f, skip))
-    regex, by_case, by = finder(words)
+        drop = everyday
+        sources = ((f, lines_of(f)) for f in files(a.paths)
+                   if not skipped(f, skip) and os.path.basename(f) not in OWN)
+    finders = {}
     found = {}
-    for name, lines in sources if regex else ():
+    for name, lines in sources:
+        ws = tuple((old, new) for old, new in words_for(name) if old.casefold() not in drop)
+        if ws not in finders:
+            finders[ws] = finder(list(ws))
+        regex, by_case, by = finders[ws]
+        if not regex:
+            continue
         for n, line in enumerate(lines, 1):
             if 'Replaces **' in line or 'Never said as **' in line:
                 continue
