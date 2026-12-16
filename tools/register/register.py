@@ -14,8 +14,11 @@ nothing is copied (see shared rule 34).
   or `Enforces: rule test-per-file` for a project's own rule.
 - A project's specs: each `### Requirement:` of `openspec/specs/<capability>/spec.md`. A test names each requirement
   it covers on a line of its own: `Covers: <capability>: <requirement>`.
+- A project's deferred breaks: each TODO that defers a break of a rule where it sits (tools/review/deferrals.py), such
+  as `TODO(YYYY-MM-DD): what is wrong, and why it waits; when it gets fixed (defers rule test-per-file)`. The report
+  names one that defers a rule the register does not hold, or that tries to defer a break in another form.
 
-    python3 register.py [ROOT]                 # print every item and what holds or covers it
+    python3 register.py [ROOT]                 # print every item and what holds or covers it, and each deferred break
     python3 register.py [ROOT] --report        # print what is unheld or uncovered; exit 1 when anything is
     python3 register.py [ROOT] --out-dir DIR   # write needs.json and the page (index.rst) into DIR
 
@@ -32,6 +35,11 @@ import subprocess
 import sys
 
 TOOLS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(TOOLS, 'tools', 'review'))
+try:
+    import deferrals
+except ImportError:  # a copy of these tools without the PR review
+    deferrals = None
 SHARED_RULES = 'rules/AGENTS.md'
 EXAMPLE = 'tools/register/example/'
 NUMBERED = re.compile(r'^(\d+)\.\s+\*\*(.+?)\*\*')
@@ -277,6 +285,11 @@ def main(argv=None):
             f.write(page(items))
         return 0
     unheld, uncovered, dangling = gaps(items)
+    project = deferrals and os.path.realpath(a.root) != os.path.realpath(TOOLS)
+    todos, others = deferrals.every(a.root) if project else ([], [])
+    ids = {it['id'] for it in items}
+    unknown = [t for t in todos if (shared_id(t['key']) if t['kind'] == 'shared' else project_id(t['key'])) not in ids
+               and t['kind'] in ('rule', 'shared')]
     if a.report:
         for it, target in dangling:
             print('%s (%s) names %s, which is not in the register' % (it['title'], it['home'], target))
@@ -289,12 +302,23 @@ def main(argv=None):
         reqs = [it for it in items if it['type'] == 'requirement']
         if reqs:
             print('%d of %d requirements have a test.' % (len(reqs) - len(uncovered), len(reqs)))
-        return 1 if unheld or uncovered or dangling else 0
+        for t in unknown:
+            print('%s:%s defers %s, which is not in the register' % (t['path'], t['line'], t['defers']))
+        for path, n, text in others:
+            print('%s:%d tries to defer a break in another form; a deferral ends %s' % (path, n, deferrals.FORM))
+        if todos:
+            print('%d break%s deferred by a TODO (without --report, each is listed).'
+                  % (len(todos), '' if len(todos) == 1 else 's'))
+        return 1 if unheld or uncovered or dangling or unknown or others else 0
     held, covered, replaced = back(items, 'enforces'), back(items, 'covers'), back(items, 'overrides')
     for it in items:
         links = held.get(it['id'], []) + covered.get(it['id'], []) + it.get('enforces', []) + it.get('covers', [])
         extra = (' (replaced by %s)' % ', '.join(replaced[it['id']])) if it['id'] in replaced else ''
         print('%-12s %-11s %s%s  <- %s' % (it['id'], it['type'], it['title'], extra, ', '.join(links) or 'nothing'))
+    if todos:
+        print('\nDeferred by a TODO, each waiting for its fix:')
+        for t in sorted(todos, key=lambda t: (t['defers'], t['path'], t['line'])):
+            print('  ' + deferrals.describe(t))
     return 0
 
 

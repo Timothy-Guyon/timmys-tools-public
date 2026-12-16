@@ -18,7 +18,8 @@ naming it in a new check.
     python3 review.py plan [--base REF] [--about FILE] [--checks FILE] [--squash] [--size N] [--out DIR] [ROOT]
     python3 review.py pick DIR [ROOT]
     python3 review.py report DIR [--ref NAME] [--reader NAME] [--log DIR] [ROOT]
-    python3 review.py runs [--log DIR] [ROOT]
+    python3 review.py runs [--base REF] [--log DIR] [ROOT]
+    python3 review.py looked RULE --outcome TEXT [--log DIR] [ROOT]
 
 `plan` prints the changes to the rules, which rules the change is read against, and which it skips and why, and
 writes DIR: plan.json and one batch file per few rules, holding the rules, the files those rules name by path as the
@@ -45,8 +46,23 @@ what it skipped and why, every rule's answer with each break, and what each ask 
 the log it names the rules found broken in more than one change: candidates for a check. The log only records; it
 never lets a break pass.
 
+A break the client lets through for now is deferred by a TODO where it sits, in the project's own TODO form with what
+it defers at the end (deferrals.py): `TODO(YYYY-MM-DD): what is wrong, and why it waits; when it gets fixed (defers
+rule <id>)`, or `(defers a design rule)` or `(defers a technical rule)` for an advisor's, which a project never names
+by its number. A TODO already on the branch the change goes into defers the break it covers: `report` lists that break
+as waiting for its fix, does not count it, and the merge stop lets it pass. A TODO the change itself adds, copies or
+rewrites waits for the client, like a break: only the client merges it, on GitHub, and that merge does not note the
+rule for another look.
+
+A change the client merges with a break still in it decides nothing about the rule: it notes the rule for another look.
+A reading is committed with its change, so the log on the branch changes go into holds the reading of every change
+merged into it. Each rule broken in the last reading of a merged change, where the line that breaks it still stands on
+that branch, gets one note from that change. At two notes, the rule's advisor looks at it again and says whether the
+rule or the code should change, and the client decides; `looked` records that, and the rule's notes start again from
+none. `report` names the notes beside a rule broken again, and `runs` lists them all.
+
 `runs` sums up the log: one line per reading, and where two readings of the same change disagree on a rule, so batch
-sizes, readers and rule wordings can be tried against each other. Stdlib Python.
+sizes, readers and rule wordings can be tried against each other; then the notes on rules merged past. Stdlib Python.
 """
 import argparse
 import datetime
@@ -63,7 +79,9 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'register'))
+sys.path.insert(0, HERE)
 import register  # noqa: E402
+import deferrals  # noqa: E402
 
 LOG = 'history/reviews'
 NEAR = 2
@@ -83,6 +101,8 @@ Answer with one JSON line per rule, and nothing else:
 A rule broken in several places gets one "breaks" line for each place. When a commit breaks a rule, "path" is
 "commit <hash>", "text" is the commit's first line, and there is no "line". When the pull request's title or
 description breaks a rule, "path" is "pull request", "text" is the line that breaks it, and there is no "line".
+A TODO saying it defers a break (`defers`) does not make the rule hold: answer "breaks" all the same, and the report
+decides which TODOs count.
 """
 
 OLD = """A rule whose id ends in `@old` is a rule as it stood before this change rewrote or removed it. Read the change
@@ -107,15 +127,22 @@ ADVISOR_RULE = re.compile(r'^#{2,4} ([A-Z]\d+)\. (.+?)\s*$')
 # and does, the Technical Advisor's on how the code is built.
 PICKERS = ('design', 'technical')
 SPOT = 5
+# Notes on a rule, each from a change merged with a break of it, that call for a look at the rule.
+LOOK_AGAIN = 2
 PICK = """# Which of your rules could this change break?
 
 You are the %s Advisor. Below are your rules, each with its number, title and claim, and below them a change. List
 the rules this change could break: those about what it adds or changes. Leave out rules about anything it does not
-touch. A few of the rules left out are read anyway, at random, so the log shows what picks miss.
+touch: where it touches nothing your rules are about, the right answer is none. A few of the rules left out are read
+anyway, at random, so the log shows what picks miss.
 
 Answer with one JSON line, and nothing else:
 
 {"rules": ["<number>", "<number>"]}
+
+or, where none of your rules is about what it changes:
+
+{"rules": []}
 
 ## Your rules
 """
@@ -163,21 +190,44 @@ def held_at(root, ref):
     return held
 
 
-def named_files(root, ref, rule):
+def named_files(root, ref, rule, touched=()):
     """The files a rule names by path, as they stand at ref: each path read from the root, or else from the rule's
-    own folder. The file that holds the rule is left out: its rules are already in the batch."""
+    own folder. A file named by its bare name, as in "each folder's AGENTS.md", is also the one of that name in each
+    folder holding a file the change touches, up to the rule's own folder. The file that holds the rule is left out:
+    its rules are already in the batch."""
     found = []
+
+    def take(path):
+        path = os.path.normpath(path)
+        if path in found or path == rule['path'] or path.startswith('..'):
+            return False
+        kind = subprocess.run(['git', '-C', root, 'cat-file', '-t', '%s:./%s' % (ref, path)],
+                              capture_output=True, text=True)
+        if kind.returncode == 0 and kind.stdout.strip() == 'blob':
+            found.append(path)
+            return True
+        return False
+
     for m in PATHLIKE.finditer(rule['text']):
-        for path in [m.group(1)] + ([rule['folder'] + '/' + m.group(1)] if rule['folder'] else []):
-            path = os.path.normpath(path)
-            if path in found or path == rule['path'] or path.startswith('..'):
-                continue
-            kind = subprocess.run(['git', '-C', root, 'cat-file', '-t', '%s:./%s' % (ref, path)],
-                                  capture_output=True, text=True)
-            if kind.returncode == 0 and kind.stdout.strip() == 'blob':
-                found.append(path)
+        name = m.group(1)
+        for path in [name] + ([rule['folder'] + '/' + name] if rule['folder'] else []):
+            if take(path):
                 break
+        if '/' not in name:
+            for folder in folders_up(touched, rule['folder']):
+                take(folder + '/' + name)
     return found
+
+
+def folders_up(paths, top):
+    """Each folder holding one of paths, and each folder above it up to top (left out), deepest first."""
+    out = []
+    for path in sorted(paths):
+        folder = os.path.dirname(path)
+        while folder and folder != top and folder not in out:
+            out.append(folder)
+            folder = os.path.dirname(folder)
+    return sorted(out, key=lambda f: (-f.count('/'), f))
 
 
 def file_texts(root, ref, paths):
@@ -454,7 +504,7 @@ def plan(root, base, size, out, about='', ran='', squash=False):
         scope = sorted({p for r in batch for p in r['scope']})
         paths = []
         for r in batch:
-            paths += [p for p in named_files(root, head_sha, r) if p not in paths]
+            paths += [p for p in named_files(root, head_sha, r, r['scope']) if p not in paths]
         named.append(paths)
         text = batch_text(batch, about, ran, commit_text,
                           numbered_diff(root, base_sha, head_sha, scope) if scope else '',
@@ -470,7 +520,8 @@ def plan(root, base, size, out, about='', ran='', squash=False):
             with open(asks[-1], 'w', encoding='utf-8') as f:
                 f.write(pick_text(name, theirs, about, commit_text, whole))
     reading = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ') + '-' + secrets.token_hex(2)
-    record = dict(reading=reading, size=size, files=len(changed), base=base_sha, head=head_sha, squash=squash,
+    record = dict(reading=reading, size=size, files=len(changed), base=base_sha, tip=tip_sha, head=head_sha,
+                  squash=squash,
                   about=about, ran=ran, changed=changed, project_batches=len(batches),
                   batches=[[r['key'] for r in b] for b in batches], named=named,
                   rules={r['key']: dict(title=r['title'], text=r['text'], home=r['home']) for r in read + olds},
@@ -679,14 +730,91 @@ def candidates(runs):
     changes = {}
     for run in runs:
         for r in run['rules']:
-            if not is_old(r['rule']) and any(b['found'] for b in r.get('breaks', [])):
+            if not is_old(r['rule']) and any(counts(b) for b in r.get('breaks', [])):
                 changes.setdefault(r['rule'], set()).add(run['ref'])
     return {rule: refs for rule, refs in changes.items() if len(refs) > 1}
+
+
+def log_at(root, ref, log):
+    """The review log as it stands at ref: its readings, and {rule: when it was last looked at}."""
+    try:
+        names = git(root, 'ls-tree', '--name-only', ref, '--', log.rstrip('/') + '/').splitlines()
+    except subprocess.CalledProcessError:
+        return [], {}
+    readings, looks = [], {}
+    for name in names:
+        if not name.endswith('.json'):
+            continue
+        try:
+            rec = json.loads(git(root, 'show', '%s:./%s' % (ref, name)))
+        except (subprocess.CalledProcessError, ValueError):
+            continue
+        if isinstance(rec, dict) and 'rules' in rec:
+            readings.append(rec)
+        elif isinstance(rec, dict) and rec.get('looked'):
+            looks[rec['looked']] = max(looks.get(rec['looked'], ''), str(rec.get('date', '')))
+    return readings, looks
+
+
+def looks_in(folder):
+    """{rule: when it was last looked at}, from the looks recorded in the log folder as it stands here."""
+    looks = {}
+    for path in glob.glob(os.path.join(folder, '*.json')):
+        try:
+            with open(path, encoding='utf-8') as f:
+                rec = json.load(f)
+        except (OSError, ValueError):
+            continue
+        if isinstance(rec, dict) and rec.get('looked'):
+            looks[rec['looked']] = max(looks.get(rec['looked'], ''), str(rec.get('date', '')))
+    return looks
+
+
+def merged_notes(root, log, base):
+    """{rule: [(change, where)]}: one note for each change merged into base whose last reading found the rule broken
+    on a line that still stands there (or in a commit), counted since the rule was last looked at."""
+    readings, looks = log_at(root, base, log)
+    for rule, date in looks_in(os.path.join(root, log)).items():
+        looks[rule] = max(looks.get(rule, ''), date)
+    last = {}
+    for run in sorted(readings, key=lambda r: (str(r.get('date', '')), str(r.get('reading', '')))):
+        last[run.get('ref', '')] = run
+    notes, files = {}, {}
+    for ref, run in sorted(last.items()):
+        for r in run.get('rules', []):
+            if is_old(r.get('rule')) or str(run.get('date', '')) <= looks.get(r.get('rule'), ''):
+                continue
+            for b in r.get('breaks', []):
+                if not b.get('found') or b.get('not_landing') or b.get('todo'):
+                    continue  # a deferred break says the code waits for its fix, not that the rule is wrong
+                place, quote = str(b.get('place', '')), norm(b.get('text', ''))
+                if not (place.startswith('commit ') or place == 'pull request'):
+                    if place not in files:
+                        try:
+                            files[place] = [norm(line) for line in
+                                            git(root, 'show', '%s:./%s' % (base, place)).splitlines()]
+                        except subprocess.CalledProcessError:
+                            files[place] = []
+                    if not any(quote == line or (len(quote) >= 12 and quote in line) for line in files[place]):
+                        continue
+                notes.setdefault(r['rule'], []).append((ref, at(b)))
+                break
+    return notes
 
 
 def is_old(key):
     """Whether a key names a rule's wording from before the change."""
     return str(key).endswith('@old')
+
+
+def deferred(b):
+    """Whether a TODO already on the branch the change goes into defers this break."""
+    return bool(b.get('todo')) and not b['todo'].get('new')
+
+
+def counts(b):
+    """Whether a break counts against the change: found, and not deferred."""
+    return bool(b.get('found')) and not deferred(b)
 
 
 def at(b):
@@ -732,6 +860,7 @@ def report(root, d, ref, log, reader):
         ref = head_now[:7]
     added = changed_lines(root, rec['base'], rec['head'])
     given = answers(d)
+    heads, taken = {}, set()
     strays, rules = [], []
     for n, keys in enumerate(rec['batches'], 1):
         mine = given.get(n, ([], None))[0]
@@ -757,6 +886,13 @@ def report(root, d, ref, log, reader):
                         b[mark] = a[mark]
                 if not lands:
                     b['not_landing'] = True
+                elif b['found'] and b.get('line'):
+                    todo = deferrals.covering(root, rec['head'], b['place'], b['line'], key,
+                                              rec['rules'][key].get('advisor'), [rec.get('tip'), rec['base']], log,
+                                              heads, taken, old=not b['new'])
+                    if todo:
+                        b['todo'] = dict(at='%s:%d' % (todo['path'], todo['line']), date=todo['date'],
+                                         defers=todo['defers'], why=todo['why'], new=todo['new'])
                 breaks.append(b)
             verdicts = [a.get('verdict') for a in said]
             verdict = ('breaks' if breaks else 'unsure' if 'unsure' in verdicts else
@@ -778,7 +914,8 @@ def report(root, d, ref, log, reader):
     folder = os.path.join(root, log)
     path = write_run(folder, run)
     current = [r for r in rules if not is_old(r['rule'])]
-    found = [(r, b) for r in current for b in r['breaks'] if b['found']]
+    found = [(r, b) for r in current for b in r['breaks'] if counts(b)]
+    waiting = [(r, b) for r in current for b in r['breaks'] if b['found'] and deferred(b)]
     unfound = [(r, b) for r in rules for b in r['breaks'] if not b['found'] and not b.get('not_landing')]
     landless = [(r, b) for r in rules for b in r['breaks'] if b.get('not_landing')]
     out = []
@@ -793,13 +930,14 @@ def report(root, d, ref, log, reader):
         for c in changes:
             out += [''] + change_lines(c, olds.get(c['rule']))
         out.append('')
-    broken = [r for r in current if any(b['found'] for b in r['breaks'])]
+    broken = [r for r in current if any(counts(b) for b in r['breaks'])]
     theirs = [r for r in current if r.get('advisor')]
     out.append('Read against %s%s; %d skipped. %s.' % (
         count(len(current), 'rule'),
         " (%d of the project's, %d of the advisors')" % (len(current) - len(theirs), len(theirs)) if theirs else '',
         len(rec['skipped']),
-        'No break found' if not found else '%s of %s' % (count(len(found), 'break'), count(len(broken), 'rule'))))
+        'No break found' if not found else '%s of %s' % (count(len(found), 'break'), count(len(broken), 'rule')))
+        + (' %s deferred by a TODO.' % count(len(waiting), 'break') if waiting else ''))
     picks = rec.get('picks')
     if picks is None:
         out.append('The advisors\' rules were not read: no pick was run for this reading (review.py pick).')
@@ -807,20 +945,37 @@ def report(root, d, ref, log, reader):
         out.append('The advisors picked %s for this change (%s), and %d more were read at random.' % (
             count(picks['picked'], 'rule'), ', '.join('%s %d' % (name.capitalize(), len(picks[name]))
                                                       for name in PICKERS if name in picks), len(picks['spot'])))
+    noted = merged_notes(root, log, rec['base']) if broken else {}
     for r in broken:
         out += ['', 'Rule %s, %s' % (r['rule'], r['home']), '  ' + rec['rules'][r['rule']]['title']
                 + (' (read at random: the %s Advisor\'s pick missed it)' % r['advisor'].capitalize()
                    if r.get('spot') else '')]
-        for b in [b for b in r['breaks'] if b['found']]:
+        for b in [b for b in r['breaks'] if counts(b)]:
             out.append('  - %s (%s): "%s"' % (at(b), 'added by this change' if b['new'] else 'already there before it',
                                              b['text']))
+            if b.get('todo'):
+                out.append('    Deferred by a TODO this change adds (%s): that waits for the client, who merges it on '
+                           'GitHub themselves, and their merge does not note the rule for another look.'
+                           % b['todo']['at'])
             if b.get('filed_under'):
                 out.append('    The reader filed it under %s, but the words it quotes are this rule\'s.'
                            % b['filed_under'])
             if b['fix']:
                 out.append('    Fix: %s' % b['fix'])
+        before = [w for w in noted.get(r['rule'], []) if w[0] != ref]
+        if before:
+            out.append('  Merged with a break of this rule before, in %s: merging this change with its break too '
+                       'calls for a look at the rule.' % ', '.join(w[0] for w in before)
+                       if len(before) + 1 >= LOOK_AGAIN else
+                       '  Merged with a break of this rule before, in %s.' % ', '.join(w[0] for w in before))
     if found:
-        out += ['', 'Each break is fixed in the change, unless the client lets it through or defers it.']
+        out += ['', 'Each break is fixed in the change, unless the client lets it through or defers it. Merging the '
+                'change with a break still in it notes the rule for another look, and decides nothing about it.']
+    if waiting:
+        out += ['', 'Deferred by a TODO already on the branch it goes into (they pass, and wait for their fix):']
+        out += ['  - Rule %s: %s "%s"; TODO at %s, %s: %s' % (r['rule'], at(b), b['text'], b['todo']['at'],
+                                                               b['todo']['date'], b['todo']['why'])
+                for r, b in waiting]
     if landless:
         out += ['', 'Left out, in the branch\'s own commits, which do not land (the change lands as one commit made '
                 'from its title and description):']
@@ -857,7 +1012,7 @@ def kilo(n):
     return '%.0fK' % (n / 1000.0) if n >= 1000 else str(n)
 
 
-def runs(root, log):
+def runs(root, log, base=None):
     folder = os.path.join(root, log)
     every = read_runs(folder)
     if not every:
@@ -866,7 +1021,8 @@ def runs(root, log):
     print('%s in %s:' % (count(len(every), 'reading'), log))
     for run in every:
         rules = run['rules']
-        found = sum(1 for r in rules if not is_old(r['rule']) for b in r['breaks'] if b['found'])
+        found = sum(1 for r in rules if not is_old(r['rule']) for b in r['breaks'] if counts(b))
+        waiting = sum(1 for r in rules if not is_old(r['rule']) for b in r['breaks'] if b['found'] and deferred(b))
         unfound = sum(1 for r in rules for b in r['breaks'] if not b['found'] and not b.get('not_landing'))
         moved = sum(1 for r in rules for b in r['breaks'] if b.get('filed_under'))
         changes = len(run.get('changes', []))
@@ -882,7 +1038,7 @@ def runs(root, log):
             ', read by ' + run['reader'] if run.get('reader') else '',
             '%s to the rules; ' % count(changes, 'change') if changes else '',
             count(len(rules), 'rule'), count(len(run['batches']), 'ask'), count(found, 'break'),
-            ' (%d not found)' % unfound if unfound else '',
+            (' (%d not found)' % unfound if unfound else '') + (' (%d deferred)' % waiting if waiting else ''),
             ' (%d moved to the rule whose words they quote)' % moved if moved else '',
             sum(1 for r in rules if r['verdict'] == 'unsure'),
             sum(1 for r in rules if r['verdict'] == 'unanswered'),
@@ -922,7 +1078,42 @@ def runs(root, log):
     if repeats:
         print('\nBroken in more than one change: %s' % ', '.join(
             '%s (%d)' % (rule, len(refs)) for rule, refs in sorted(repeats.items())))
+    notes = merged_notes(root, log, base) if base else {}
+    if notes:
+        print('\nMerged with a break still in it, each a note to look at its rule again (it decides nothing):')
+        for rule, where in sorted(notes.items()):
+            print('- %s: %s' % (rule, ', '.join('%s (%s)' % w for w in where)))
+        again = sorted(rule for rule, where in notes.items() if len(where) >= LOOK_AGAIN)
+        if again:
+            print('Look again at %s: ask the rule\'s advisor (the Design or Technical Advisor for its own rules, the '
+                  'Technical Advisor for the project\'s) whether the rule or the code should change, put its answer to '
+                  'the client, and record what they decide with: review.py looked RULE --outcome "..."'
+                  % ', '.join(again))
     return 0
+
+
+def looked(root, log, rule, outcome):
+    """Record that a rule was looked at again and what the client decided: its notes start again from none."""
+    if not outcome.strip():
+        raise SystemExit('Say what the client decided: --outcome "..."')
+    folder = os.path.join(root, log)
+    os.makedirs(folder, exist_ok=True)
+    date = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    path = os.path.join(folder, 'looked-%s-%s.json' % (re.sub(r'[^\dT]', '', date),
+                                                       re.sub(r'[^\w.-]+', '-', rule).strip('-') or 'rule'))
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(dict(looked=rule, date=date, outcome=norm(outcome)), f, indent=1, ensure_ascii=False)
+        f.write('\n')
+    print('Recorded the look at %s: %s. Commit it with the change it goes with, if any.'
+          % (rule, os.path.relpath(path, root)))
+    return 0
+
+
+def base_or_none(root):
+    try:
+        return default_base(root)
+    except SystemExit:
+        return None
 
 
 def main(argv=None):
@@ -947,9 +1138,16 @@ def main(argv=None):
     pr.add_argument('--ref', help='what to call this change in the log (default: the branch)')
     pr.add_argument('--reader', help='who read the batches, for the log (such as technical-advisor)')
     pr.add_argument('--log', default=LOG, help='the review log folder, from the root (default %s)' % LOG)
-    pn = sub.add_parser('runs', help='sum up the review log')
+    pn = sub.add_parser('runs', help='sum up the review log, and the notes on rules merged past')
     pn.add_argument('root', nargs='?', default='.')
+    pn.add_argument('--base', help='the branch changes merge into (default: origin/main, else main)')
     pn.add_argument('--log', default=LOG, help='the review log folder, from the root (default %s)' % LOG)
+    pl = sub.add_parser('looked', help='record that a rule was looked at again, and what the client decided')
+    pl.add_argument('rule')
+    pl.add_argument('root', nargs='?', default='.')
+    pl.add_argument('--outcome', required=True, help='what the client decided: the rule changes, or the code, or both '
+                                                     'stay and why')
+    pl.add_argument('--log', default=LOG, help='the review log folder, from the root (default %s)' % LOG)
     a = p.parse_args(argv)
     if a.command == 'plan':
         about, ran = '', ''
@@ -964,7 +1162,9 @@ def main(argv=None):
                              'this change lands as.')
         return plan(a.root, a.base or default_base(a.root), max(1, a.size), a.out, about, ran, a.squash)
     if a.command == 'runs':
-        return runs(a.root, a.log)
+        return runs(a.root, a.log, a.base or base_or_none(a.root))
+    if a.command == 'looked':
+        return looked(a.root, a.log, a.rule, a.outcome)
     if a.command == 'pick':
         return pick(a.root, a.dir)
     return report(a.root, a.dir, a.ref, a.log, a.reader)

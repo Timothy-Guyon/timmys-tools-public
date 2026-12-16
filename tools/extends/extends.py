@@ -5,8 +5,11 @@ layers; this file holds what a script has to act on.
 
     advisor: <name> | <file that defines it> | <when it is asked>
     check: <command run at the project's root>
+    review: before merge
 
-One line each, as many as the project has; a line that starts with "#" is a comment. For example:
+One line each, as many as the project has; a line that starts with "#" is a comment. `review: before merge` turns on
+the merge stop: an agent's merge waits until the PR review has read the change as it stands and found no break left
+(tools/review/gate.py, read on the branch the change goes into). For example:
 
     advisor: Data Expert | .claude/agents/data-expert.md | whenever a claim about the data is made
     check: pnpm exec tsc --noEmit
@@ -32,11 +35,15 @@ import sys
 
 NAME = '.extends'
 COMMIT = re.compile(r'(^|[;&|]\s*|\s)git\s+(-C\s+\S+\s+)?commit\b')
+REVIEWS = ('before merge',)
+GATE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'review', 'gate.py')
 LEADING_CD = re.compile(r'^\s*cd\s+("[^"]+"|\'[^\']+\'|\S+)\s*(&&|;)')
 
 
 def parse(text):
-    advisors, checks, problems = [], [], []
+    """(advisors, checks, problems, reviews): reviews holds when the project's changes are reviewed, such as
+    'before merge'."""
+    advisors, checks, problems, reviews = [], [], [], []
     for n, raw in enumerate(text.splitlines(), 1):
         line = raw.strip()
         if not line or line.startswith('#'):
@@ -51,9 +58,14 @@ def parse(text):
                 advisors.append({'name': parts[0], 'file': parts[1], 'when': parts[2]})
         elif key == 'check' and value:
             checks.append(value)
+        elif key == 'review':
+            if value in REVIEWS:
+                reviews.append(value)
+            else:
+                problems.append('line %d: "review:" takes %s' % (n, ' or '.join('"%s"' % r for r in REVIEWS)))
         else:
-            problems.append('line %d: not "advisor:" or "check:": %s' % (n, raw.strip()))
-    return advisors, checks, problems
+            problems.append('line %d: not "advisor:", "check:" or "review:": %s' % (n, raw.strip()))
+    return advisors, checks, problems, reviews
 
 
 def load(root):
@@ -74,7 +86,7 @@ def repo_root(start):
 
 
 def describe(root, found, label=None):
-    advisors, checks, problems = found
+    advisors, checks, problems, reviews = found
     where = ' (%s)' % label if label else ''
     out = ['What this project adds to the shared tools%s, from %s:' % (where, NAME)]
     for a in advisors:
@@ -82,6 +94,12 @@ def describe(root, found, label=None):
     if checks:
         out.append('- Its checks, run before every commit (a commit is refused while one fails): %s.'
                    % '; '.join('`%s`' % c for c in checks))
+    if 'before merge' in reviews:
+        out.append('- An agent\'s merge waits for the PR review (`review: before merge`): the change must be '
+                   'reviewed as it stands, with no break left. Only the client merges with a break still in it, '
+                   'on GitHub.' if os.path.isfile(GATE) else
+                   '- It asks for each change to be reviewed before an agent merges it (`review: before merge`), '
+                   'but this copy of the shared tools has no PR review to stop the merge.')
     for p in problems:
         out.append('- %s cannot be read, %s. Fix the line.' % (NAME, p))
     return '\n'.join(out)
@@ -106,7 +124,7 @@ def run_checks(root):
     found = load(root)
     if not found:
         return False, ''
-    _, checks, problems = found
+    _, checks, problems, _ = found
     failed, report = bool(problems), list(problems)
     for c in checks:
         r = subprocess.run(c, shell=True, cwd=root, capture_output=True, text=True)
