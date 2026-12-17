@@ -51,6 +51,7 @@ Each rule says what to do, why, and where it came from. Only Timmy adds, changes
    - no label that only makes sense from recent work: a letter for an option ("went with B"), a bare number ("row 2"), or "step 3" of a list no longer in view;
    - no name from the code or a stored value in what the client reads, even in backticks: the words they see on screen or in the glossary;
    - no word the glossary says never to use: a retired word, or one the client turned down, is replaced everywhere.
+   - no sentence without a doer: each sentence names who or what does the thing, with the glossary's verb for it ("a rule fills the muscle", "the person selects which muscle", not "it follows when the choices leave only one muscle"), and an example names real things from the project. *Since 2026-12-17, after one project found that sentences with no one doing anything kept getting past this rule and that naming the doer landed first try; Timmy: "Seems so obvious, but it does seem like we need it."*
 
    **Have the words before writing, and check the draft before sending.** Every thread starts with the glossary's short list, one line per word in use, and gets it again whenever its context is summarized. Before sending a reply or committing, the thread runs the words check (`tools/words.py`) on what it wrote and replaces anything it finds.
 
