@@ -28,6 +28,8 @@ Each rule says what to do, why, and where it came from. Only Timmy adds, changes
 
    Leave out counts, totals and the project's own terms until they know what changed. When a word belongs to the project (a name a thread made up, or a term from its code or records), say what it means in everyday words, or use the everyday word instead.
 
+   When asking the client to OK something, such as a build or a new rule, say only what changes for them and what it asks of them, in two or three sentences, then ask. How it works (files, folders, counts, cost) goes in a write-up they can open.
+
    Not this: "Today the form asks 40 questions in all; the best order asks 36. For a booking it asks the date (Tuesday), then whether it's a weekday (yes), then the time (9 am), and 4 of 12 forms do this. Change the order?"
 
    This instead: "For a booking, the form asks:
@@ -37,7 +39,7 @@ Each rule says what to do, why, and where it came from. Only Timmy adds, changes
 
    The second question is wasted, because the date already answers it. Should the form skip it when the date is known?"
 
-   *Since 2026-10-21, when Timmy twice asked to "restate more simply"; reworded 2026-11-19: "It's supposed to be simple, not short"; the order added 2026-11-25, when he said "I don't grok" or "restate more simply" seventeen times in five days, across three projects, about replies that were dense, used a project's own terms, or carried several ideas at once.*
+   *Since 2026-10-21, when Timmy twice asked to "restate more simply"; reworded 2026-11-19: "It's supposed to be simple, not short"; the order added 2026-11-25, when he said "I don't grok" or "restate more simply" seventeen times in five days, across three projects, about replies that were dense, used a project's own terms, or carried several ideas at once; asking to OK something added 2026-12-16, when he said "restate more simply" three times in one evening to asks that carried how the work would be done, and said yes to two sentences on what would change.*
 3. **Use the project's words in everything you write.** Replies, questions, pages, records, notes, code and commit messages all use the same words, because a thread learns its words from whatever it reads. Pick each word in this order:
    1. The project's own agreed word, from its glossary (`GLOSSARY.md`), saying what it means the first time in a reply.
    2. If the glossary has none, the standard word people already know from the project's domain or from everyday software.
