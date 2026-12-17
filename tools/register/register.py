@@ -16,7 +16,8 @@ nothing is copied (see shared rule 34).
   it covers on a line of its own: `Covers: <capability>: <requirement>`.
 - A project's deferred breaks: each TODO that defers a break of a rule where it sits (tools/review/deferrals.py), such
   as `TODO(YYYY-MM-DD): what is wrong, and why it waits; when it gets fixed (defers rule test-per-file)`. The report
-  names one that defers a rule the register does not hold, or that tries to defer a break in another form.
+  names one that defers a rule the register does not hold, one naming an advisor the PR review does not ask, or
+  one that tries to defer a break in another form.
 
     python3 register.py [ROOT]                 # print every item and what holds or covers it, and each deferred break
     python3 register.py [ROOT] --report        # print what is unheld or uncovered; exit 1 when anything is
@@ -38,8 +39,9 @@ TOOLS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 sys.path.insert(0, os.path.join(TOOLS, 'tools', 'review'))
 try:
     import deferrals
+    import advisors
 except ImportError:  # a copy of these tools without the PR review
-    deferrals = None
+    deferrals = advisors = None
 SHARED_RULES = 'rules/AGENTS.md'
 EXAMPLE = 'tools/register/example/'
 NUMBERED = re.compile(r'^(\d+)\.\s+\*\*(.+?)\*\*')
@@ -288,8 +290,10 @@ def main(argv=None):
     project = deferrals and os.path.realpath(a.root) != os.path.realpath(TOOLS)
     todos, others = deferrals.every(a.root) if project else ([], [])
     ids = {it['id'] for it in items}
-    unknown = [t for t in todos if (shared_id(t['key']) if t['kind'] == 'shared' else project_id(t['key'])) not in ids
-               and t['kind'] in ('rule', 'shared')]
+    unknown = [t for t in todos if t['kind'] in ('rule', 'shared')
+               and (shared_id(t['key']) if t['kind'] == 'shared' else project_id(t['key'])) not in ids]
+    asking = {v['key'] for v in advisors.asked(advisors.found(a.root)[0])} if project else set()
+    nobody = [t for t in todos if t['kind'] not in ('rule', 'shared') and t['kind'] not in asking]
     if a.report:
         for it, target in dangling:
             print('%s (%s) names %s, which is not in the register' % (it['title'], it['home'], target))
@@ -304,12 +308,15 @@ def main(argv=None):
             print('%d of %d requirements have a test.' % (len(reqs) - len(uncovered), len(reqs)))
         for t in unknown:
             print('%s:%s defers %s, which is not in the register' % (t['path'], t['line'], t['defers']))
+        for t in nobody:
+            print('%s:%s defers %s, and no advisor the PR review asks goes by "%s" (it asks: %s)'
+                  % (t['path'], t['line'], t['defers'], t['kind'], ', '.join(sorted(asking))))
         for path, n, text in others:
             print('%s:%d tries to defer a break in another form; a deferral ends %s' % (path, n, deferrals.FORM))
         if todos:
             print('%d break%s deferred by a TODO (without --report, each is listed).'
                   % (len(todos), '' if len(todos) == 1 else 's'))
-        return 1 if unheld or uncovered or dangling or unknown or others else 0
+        return 1 if unheld or uncovered or dangling or unknown or nobody or others else 0
     held, covered, replaced = back(items, 'enforces'), back(items, 'covers'), back(items, 'overrides')
     for it in items:
         links = held.get(it['id'], []) + covered.get(it['id'], []) + it.get('enforces', []) + it.get('covers', [])

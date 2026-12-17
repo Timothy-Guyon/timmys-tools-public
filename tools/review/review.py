@@ -30,11 +30,16 @@ pull request's title and description, so rules about commits are read against th
 only explain the change. Whoever reads a batch did not write the change; they answer with one JSON line per rule, as
 the batch file says, saved beside it as answer-NN.jsonl.
 
-The advisors pick their own rules for a change, and nothing about them goes in the project. `plan` also writes one ask
-to the Design Advisor and one to the Technical Advisor: the change, and that advisor's rules, each with its number,
-title and claim, read from the shared tools. Each answers which of its rules the change could break, saved beside its
-ask as pick-design.jsonl and pick-technical.jsonl. `pick` then adds the batches of the rules they picked, and one of
-five rules neither picked, chosen at random, so the log shows what the picks miss.
+The advisors pick their own rules for a change. `plan` also writes one ask to each advisor that keeps rules (see
+advisors.py): the shared tools' own, such as the Design and Technical Advisors, and each advisor the project names in
+its `.extends`, whose rules sit in advisors/<its name>/principles/ at the project's root; an advisor whose rules are
+not about what a change does sits out by saying so in its rules' INDEX.md, as the Lean Advisor does. Each ask holds
+the change and that advisor's rules, each with its number, title and claim. Each advisor answers which of its rules
+the change could break, saved beside its ask as pick-<advisor>.jsonl, such as pick-design.jsonl. `pick` then adds the
+batches of the rules they picked, and one of five rules none of them picked, chosen at random, so the log shows what
+the picks miss. A project's own advisor's rules are read as the change leaves them: a change that starts or stops
+asking one, or adds, rewrites or removes one of its rules, changes the rules and waits for the client's yes. Nothing
+about the shared advisors goes in the project.
 
 `report` checks each break against the change: the quoted text must be on the line it names, or two lines either
 side, in the file as the change leaves it, and the words it quotes from the rule must be that rule's. A break quoting
@@ -48,11 +53,11 @@ never lets a break pass.
 
 A break the client lets through for now is deferred by a TODO where it sits, in the project's own TODO form with what
 it defers at the end (deferrals.py): `TODO(YYYY-MM-DD): what is wrong, and why it waits; when it gets fixed (defers
-rule <id>)`, or `(defers a design rule)` or `(defers a technical rule)` for an advisor's, which a project never names
-by its number. A TODO already on the branch the change goes into defers the break it covers: `report` lists that break
-as waiting for its fix, does not count it, and the merge stop lets it pass. A TODO the change itself adds, copies or
-rewrites waits for the client, like a break: only the client merges it, on GitHub, and that merge does not note the
-rule for another look.
+rule <id>)`, or `(defers a <advisor> rule)` for an advisor's, such as `(defers a design rule)`, which a project never
+names by its number. A TODO already on the branch the change goes into defers the break it covers: `report` lists
+that break as waiting for its fix, does not count it, and the merge stop lets it pass. A TODO the change itself adds,
+copies or rewrites waits for the client, like a break: only the client merges it, on GitHub, and that merge does not
+note the rule for another look.
 
 A change the client merges with a break still in it decides nothing about the rule: it notes the rule for another look.
 A reading is committed with its change, so the log on the branch changes go into holds the reading of every change
@@ -82,6 +87,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'register'))
 sys.path.insert(0, HERE)
 import register  # noqa: E402
 import deferrals  # noqa: E402
+import advisors  # noqa: E402
 
 LOG = 'history/reviews'
 NEAR = 2
@@ -121,17 +127,12 @@ SCREENS = """A rule about what a person sees or does on a screen is judged from 
 change makes a person see and do.
 """
 
-# An advisor's rule, such as `### D127. Near and wide along the way`, in the shared tools' skills/*/principles/*.md.
-ADVISOR_RULE = re.compile(r'^#{2,4} ([A-Z]\d+)\. (.+?)\s*$')
-# The advisors whose rules a change is read against, each picking its own: the Design Advisor's on what a person sees
-# and does, the Technical Advisor's on how the code is built.
-PICKERS = ('design', 'technical')
 SPOT = 5
 # Notes on a rule, each from a change merged with a break of it, that call for a look at the rule.
 LOOK_AGAIN = 2
 PICK = """# Which of your rules could this change break?
 
-You are the %s Advisor. Below are your rules, each with its number, title and claim, and below them a change. List
+You are the %s. Below are your rules, each with its number, title and claim, and below them a change. List
 the rules this change could break: those about what it adds or changes. Leave out rules about anything it does not
 touch: where it touches nothing your rules are about, the right answer is none. A few of the rules left out are read
 anyway, at random, so the log shows what picks miss.
@@ -252,37 +253,10 @@ def file_texts(root, ref, paths):
     return out
 
 
-def advisor_rules(tools=TOOLS):
-    """{number: rule} for each of the advisors' rules in the shared tools, such as D127: its title, its claim (the bold
-    sentence), its check (the question after `Check:`), its words (those three read together), where it lives, the
-    advisor and file that hold it, and its tags (`Called for by:`)."""
-    found = {}
-    for path in sorted(glob.glob(os.path.join(tools, 'skills', '*-advisor', 'principles', '*.md'))):
-        with open(path, encoding='utf-8') as f:
-            lines = f.read().split('\n')
-        advisor = os.path.basename(os.path.dirname(os.path.dirname(path)))[:-len('-advisor')]
-        for i, line in enumerate(lines):
-            m = ADVISOR_RULE.match(line)
-            if not m:
-                continue
-            end = next((j for j in range(i + 1, len(lines)) if re.match(r'#{1,6} ', lines[j])), len(lines))
-            block = '\n'.join(lines[i + 1:end])
-            claim = re.search(r'\*\*(.+?)\*\*', block, re.S)
-            check = re.search(r'(?<!\w)Check: (.+?)(?=\s+Sources?:|\n\n|$)', block, re.S)
-            tags = re.search(r'^Called for by: (.+?)\.(?:\s|$)', block, re.M)
-            rule = dict(id=m.group(1), title=m.group(2), claim=norm(claim.group(1)) if claim else '',
-                        check=norm(check.group(1)) if check else '', advisor=advisor, file=os.path.basename(path),
-                        tags=[t.strip() for t in tags.group(1).split(',')] if tags else [],
-                        home='%s:%d' % (os.path.relpath(path, tools), i + 1))
-            rule['words'] = ' '.join(w for w in (rule['title'] + '.', rule['claim'],
-                                                 rule['check'] and 'Check: ' + rule['check']) if w)
-            found.setdefault(rule['id'], rule)
-    return found
-
-
 def pick_text(name, rules, about, commit_text, diff_text):
-    """The ask to one advisor: which of its rules this change could break."""
-    lines = [PICK % name.capitalize()] + ['- %s %s. %s' % (r['id'], r['title'], r['claim']) for r in rules]
+    """The ask to one advisor, by its name (Design Advisor, Domain Expert): which of its rules this change could
+    break."""
+    lines = [PICK % name] + ['- %s %s. %s' % (r['id'], r['title'], r['claim']) for r in rules]
     if about:
         lines += ['', '## What the change says about itself', '', about.strip()]
     lines += ['', '## Commits', '', commit_text, '', '## Changes', '',
@@ -308,8 +282,10 @@ def pick_answer(d, name):
     return None
 
 
-def by_number(r):
-    return PICKERS.index(r['advisor']) if r['advisor'] in PICKERS else len(PICKERS), int(r['id'][1:])
+def in_order(asked):
+    """A sort key for the advisors' rules: by advisor, in the order they are asked, then by number."""
+    order = {a['key']: n for n, a in enumerate(asked)}
+    return lambda r: (order.get(r['advisor'], len(order)), int(r['id'][1:]))
 
 
 def in_scope(changed, rule):
@@ -338,8 +314,42 @@ def rule_changes(old, new, held_base, held_head):
     return out
 
 
+def advisor_changes(was, now):
+    """What a change does to the project's own advisors (it cannot touch the shared tools' own), from the advisors
+    found before it (was) and as it leaves them (now): each it starts or stops asking, and each rule of one asked
+    before and after that it adds, rewrites or removes."""
+    out = []
+    before = {a['key']: a for a in was if not a['shared']}
+    after = {a['key']: a for a in now if not a['shared']}
+    for key in list(after) + [k for k in before if k not in after]:
+        a, b = after.get(key), before.get(key)
+        on, was_on = bool(a) and not a['why'], bool(b) and not b['why']
+        if on and not was_on:
+            out.append(dict(rule=a['name'], kind='advisor asked', by=a['name'],
+                            what='%s, in %s/' % (count(len(a['rules']), 'rule'), a['home'])))
+        elif was_on and not on:
+            out.append(dict(rule=b['name'], kind='advisor not asked', by=b['name'],
+                            why=a['why'] if a else 'the project no longer names it in .extends'))
+        elif on:
+            for k, r in a['rules'].items():
+                old = b['rules'].get(k)
+                if old is None:
+                    out.append(dict(rule=k, kind='added', by=a['name'], new=dict(text=r['words'], home=r['home'])))
+                elif old['words'] != r['words']:
+                    out.append(dict(rule=k, kind='rewritten', by=a['name'], old=dict(text=old['words'],
+                                                                                  home=old['home']),
+                                    new=dict(text=r['words'], home=r['home'])))
+            out += [dict(rule=k, kind='removed', by=a['name'], old=dict(text=old['words'], home=old['home']))
+                    for k, old in b['rules'].items() if k not in a['rules']]
+    return out
+
+
 def change_line(c):
     """One line naming a change to the rules, for the plan."""
+    if c['kind'] == 'advisor asked':
+        return 'starts asking the %s which of its rules a change could break (%s)' % (c['by'], c['what'])
+    if c['kind'] == 'advisor not asked':
+        return 'stops asking the %s which of its rules a change could break (%s)' % (c['by'], c['why'])
     if c['kind'] == 'check added':
         return 'names rule %s in a new check (%s); this review reads it all the same' % (c['rule'], c['check'])
     if c['kind'] == 'check taken away':
@@ -347,7 +357,8 @@ def change_line(c):
     if c['kind'] == 'moved':
         return 'moves rule %s from %s to %s' % (c['rule'], c['old']['home'], c['new']['home'])
     verb = {'added': 'adds', 'rewritten': 'rewrites', 'removed': 'removes'}[c['kind']]
-    return '%s rule %s (%s)' % (verb, c['rule'], (c.get('new') or c['old'])['home'])
+    return '%s %s %s (%s)' % (verb, "the %s's rule" % c['by'] if c.get('by') else 'rule', c['rule'],
+                              (c.get('new') or c['old'])['home'])
 
 
 def unquote(path):
@@ -483,10 +494,15 @@ def plan(root, base, size, out, about='', ran='', squash=False):
         else:
             read.append(dict(r, scope=scope))
     changes = rule_changes(old, new, held_base, held_head)
-    advisors = advisor_rules()
+    found, problems = advisors.found(root, head_sha)
+    if problems:
+        raise SystemExit('\n'.join(problems))
+    changes += advisor_changes(advisors.found(root, base_sha)[0], found)
+    asked = advisors.asked(found)
     olds = []
     for c in changes:
-        was = old.get(c['rule']) if c['kind'] in ('rewritten', 'moved', 'removed') else None
+        # An advisor's rules are read as the change leaves them: only a project rule's old wording is read.
+        was = old.get(c['rule']) if c['kind'] in ('rewritten', 'moved', 'removed') and not c.get('by') else None
         if (was and c['rule'] not in held_base and c['rule'] not in trusted
                 and (not was['folder'] or in_scope(changed, was))):
             olds.append(dict(was, key=c['rule'] + '@old', scope=in_scope(changed, was)))
@@ -513,19 +529,20 @@ def plan(root, base, size, out, about='', ran='', squash=False):
             f.write(text)
     asks = []
     whole = numbered_diff(root, base_sha, head_sha, changed) if changed else ''
-    for name in PICKERS:
-        theirs = sorted((r for r in advisors.values() if r['advisor'] == name), key=by_number)
-        if theirs:
-            asks.append(os.path.join(out, 'pick-%s.md' % name))
-            with open(asks[-1], 'w', encoding='utf-8') as f:
-                f.write(pick_text(name, theirs, about, commit_text, whole))
+    for a in asked:
+        asks.append((a, os.path.join(out, 'pick-%s.md' % a['slug'])))
+        with open(asks[-1][1], 'w', encoding='utf-8') as f:
+            f.write(pick_text(a['name'], sorted(a['rules'].values(), key=in_order(asked)), about, commit_text,
+                              whole))
     reading = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ') + '-' + secrets.token_hex(2)
     record = dict(reading=reading, size=size, files=len(changed), base=base_sha, tip=tip_sha, head=head_sha,
                   squash=squash,
                   about=about, ran=ran, changed=changed, project_batches=len(batches),
                   batches=[[r['key'] for r in b] for b in batches], named=named,
                   rules={r['key']: dict(title=r['title'], text=r['text'], home=r['home']) for r in read + olds},
-                  changes=changes, skipped=[dict(rule=r['key'], why=why) for r, why in skipped])
+                  changes=changes, skipped=[dict(rule=r['key'], why=why) for r, why in skipped],
+                  asked=[dict(key=a['key'], name=a['name'], slug=a['slug'], shared=a['shared']) for a in asked],
+                  not_asked=[dict(name=a['name'], why=a['why']) for a in found if a['why']])
     with open(os.path.join(out, 'plan.json'), 'w', encoding='utf-8') as f:
         json.dump(record, f, indent=1, ensure_ascii=False)
         f.write('\n')
@@ -546,9 +563,11 @@ def plan(root, base, size, out, about='', ran='', squash=False):
         print('Batch %d: %s%s -> %s' % (n, ', '.join(r['key'] for r in batch),
                                         ' (with %s)' % ', '.join(named[n - 1]) if named[n - 1] else '',
                                         os.path.join(out, 'batch-%02d.md' % n)))
-    for path in asks:
-        name = os.path.basename(path)[len('pick-'):-len('.md')]
-        print('Ask the %s Advisor which of its rules the change could break: %s' % (name.capitalize(), path))
+    for a, path in asks:
+        print('Ask the %s which of its rules the change could break: %s' % (a['name'], path))
+    for a in found:
+        if a['why']:
+            print(advisors.describe(a))
     if asks:
         print('Save each advisor\'s answer beside its ask as pick-<advisor>.jsonl, then run: review.py pick %s' % out)
     if batches or asks:
@@ -557,31 +576,36 @@ def plan(root, base, size, out, about='', ran='', squash=False):
 
 
 def pick(root, d):
-    """Add the batches of the advisors' rules each advisor picked, and of five neither picked, read at random."""
+    """Add the batches of the advisors' rules each advisor picked, and of five none of them picked, read at random."""
     with open(os.path.join(d, 'plan.json'), encoding='utf-8') as f:
         rec = json.load(f)
     first = rec.get('project_batches')
     if first is None:
         raise SystemExit('This reading was planned before the advisors picked their rules: plan it again.')
-    advisors = advisor_rules()
+    found = {a['key']: a for a in advisors.found(root, rec['head'])[0]}
+    # A reading planned before the plan named those it asked asked each advisor whose ask it wrote.
+    names = rec.get('asked')
+    if names is None:
+        names = [dict(key=key) for key, a in found.items() if os.path.exists(os.path.join(d, 'pick-%s.md' % a['slug']))]
+    gone = [n.get('name', n['key']) for n in names if n['key'] not in found]
+    if gone:
+        raise SystemExit('This reading asked the %s, whose rules are no longer found: plan it again.'
+                         % ' and the '.join(gone))
+    asked = [found[n['key']] for n in names]
+    theirs, order = advisors.rules(asked), in_order(asked)
     rec['batches'] = rec['batches'][:first]
     rec['rules'] = {key: r for key, r in rec['rules'].items() if not r.get('advisor')}
     said, unknown = {}, []
-    for name in PICKERS:
-        if not any(r['advisor'] == name for r in advisors.values()):
-            continue
-        got = pick_answer(d, name)
+    for a in asked:
+        got = pick_answer(d, a['slug'])
         if got is None:
-            raise SystemExit('No answer from the %s Advisor yet: save it beside its ask as pick-%s.jsonl, then run '
-                             'pick again.' % (name.capitalize(), name))
-        said[name] = [key for key in dict.fromkeys(got) if key in advisors and advisors[key]['advisor'] == name
-                      and key not in rec['rules']]
-        unknown += ['%s (%s Advisor)' % (key, name.capitalize()) for key in dict.fromkeys(got)
-                    if key not in advisors or advisors[key]['advisor'] != name]
-    picked = sorted((advisors[key] for name in said for key in said[name]), key=by_number)
-    pool = sorted((r for r in advisors.values() if r['advisor'] in said and r not in picked
-                   and r['id'] not in rec['rules']), key=by_number)
-    spot = sorted(random.Random(rec['reading']).sample(pool, min(SPOT, len(pool))), key=by_number)
+            raise SystemExit('No answer from the %s yet: save it beside its ask as pick-%s.jsonl, then run pick '
+                             'again.' % (a['name'], a['slug']))
+        said[a['key']] = [key for key in dict.fromkeys(got) if key in a['rules'] and key not in rec['rules']]
+        unknown += ['%s (%s)' % (key, a['name']) for key in dict.fromkeys(got) if key not in a['rules']]
+    picked = sorted((theirs[key] for keys in said.values() for key in keys), key=order)
+    pool = sorted((r for r in theirs.values() if r not in picked and r['id'] not in rec['rules']), key=order)
+    spot = sorted(random.Random(rec['reading']).sample(pool, min(SPOT, len(pool))), key=order)
     for stale in glob.glob(os.path.join(d, 'batch-*.md')) + glob.glob(os.path.join(d, 'answer-*.jsonl')):
         if int(re.search(r'-(\d+)\.', os.path.basename(stale)).group(1)) > first:
             os.remove(stale)
@@ -598,19 +622,19 @@ def pick(root, d):
     rec['batches'] += [[r['id'] for r in b] for b in batches]
     for r in picked + spot:
         rec['rules'][r['id']] = dict(title=r['title'], text=r['words'], home=r['home'], advisor=r['advisor'],
-                                     file=r['file'], tags=r['tags'], **({'spot': True} if r in spot else {}))
+                                     by=found[r['advisor']]['name'], file=r['file'], tags=r['tags'],
+                                     **({'spot': True} if r in spot else {}))
     rec['picks'] = dict(said, unknown=unknown, picked=len(picked), spot=[r['id'] for r in spot])
     with open(os.path.join(d, 'plan.json'), 'w', encoding='utf-8') as f:
         json.dump(rec, f, indent=1, ensure_ascii=False)
         f.write('\n')
-    for name in said:
-        print('The %s Advisor picked %s of its %d: %s.' % (
-            name.capitalize(), count(len(said[name]), 'rule'),
-            sum(1 for r in advisors.values() if r['advisor'] == name), ', '.join(said[name]) or 'none'))
+    for a in asked:
+        print('The %s picked %s of its %d: %s.' % (a['name'], count(len(said[a['key']]), 'rule'), len(a['rules']),
+                                                  ', '.join(said[a['key']]) or 'none'))
     if unknown:
         print('Not theirs, left out: %s.' % ', '.join(unknown))
     if spot:
-        print('Read at random from the %s neither picked, to show what the picks miss: %s.'
+        print('Read at random from the %s none of them picked, to show what the picks miss: %s.'
               % (count(len(pool), 'rule'), ', '.join(r['id'] for r in spot)))
     for n, batch in enumerate(batches, first + 1):
         print('Batch %d: %s -> %s' % (n, ', '.join(r['id'] for r in batch), os.path.join(d, 'batch-%02d.md' % n)))
@@ -821,9 +845,29 @@ def at(b):
     return b['place'] if b.get('line') is None else '%s:%s' % (b['place'], b['line'])
 
 
+def pickers(picks):
+    """The advisors a reading's picks are from, in the order they were asked."""
+    return [key for key in picks if key not in ('unknown', 'picked', 'spot')]
+
+
+def short(rec, key):
+    """An advisor's name in a reading's summary: Design for the Design Advisor, a project's own advisor by its name."""
+    return next((a['name'] for a in rec.get('asked') or [] if a['key'] == key and not a.get('shared')),
+                key.capitalize())
+
+
+def whose(r):
+    """The advisor whose rule a reading's rule is, by name."""
+    return r.get('by') or r['advisor'].capitalize() + ' Advisor'
+
+
 def change_lines(c, old):
     """The report's lines for one change to the rules, with what the old wording would have caught (old: the reading
     of the rule's old wording, or None where it was not read)."""
+    if c['kind'] == 'advisor asked':
+        return ['The %s: asked from now on which of its rules a change could break (%s).' % (c['by'], c['what'])]
+    if c['kind'] == 'advisor not asked':
+        return ['The %s: no longer asked which of its rules a change could break (%s).' % (c['by'], c['why'])]
     if c['kind'] == 'check added':
         return ['Rule %s: a new check names it (%s), so later reviews skip it; this one read it.'
                 % (c['rule'], c['check'])]
@@ -832,11 +876,13 @@ def change_lines(c, old):
                 % (c['rule'], c['check'])]
     where = {'moved': lambda: 'from %s to %s' % (c['old']['home'], c['new']['home']),
              'removed': lambda: 'was ' + c['old']['home']}.get(c['kind'], lambda: c['new']['home'])()
-    lines = ['Rule %s, %s (%s)' % (c['rule'], c['kind'], where)]
+    lines = ['Rule %s%s, %s (%s)' % (c['rule'], ' of the %s' % c['by'] if c.get('by') else '', c['kind'], where)]
     lines += ['    Was: ' + c['old']['text']] if c.get('old') else []
     lines += ['    Now: ' + c['new']['text']] if c.get('new') else []
     if not c.get('old'):
         return lines
+    if c.get('by'):
+        return lines + ["    Its old wording is not read: an advisor's rules are read as the change leaves them."]
     if old is None:
         lines.append('    Its old wording was not read: a check held it, or the change touches no file under it.')
     elif old['verdict'] == 'unanswered':
@@ -899,7 +945,7 @@ def report(root, d, ref, log, reader):
                        'holds' if 'holds' in verdicts else 'unanswered')
             r = rec['rules'][key]
             entry = dict(rule=key, batch=n, home=r['home'], text=r['text'], verdict=verdict, breaks=breaks,
-                         **{k: r[k] for k in ('advisor', 'spot') if r.get(k)})
+                         **{k: r[k] for k in ('advisor', 'by', 'spot') if r.get(k)})
             why = [norm(a.get('why', '')) for a in said if a.get('verdict') == 'unsure']
             if why and not breaks:
                 entry['why'] = ' '.join(why)
@@ -943,13 +989,12 @@ def report(root, d, ref, log, reader):
         out.append('The advisors\' rules were not read: no pick was run for this reading (review.py pick).')
     else:
         out.append('The advisors picked %s for this change (%s), and %d more were read at random.' % (
-            count(picks['picked'], 'rule'), ', '.join('%s %d' % (name.capitalize(), len(picks[name]))
-                                                      for name in PICKERS if name in picks), len(picks['spot'])))
+            count(picks['picked'], 'rule'), ', '.join('%s %d' % (short(rec, key), len(picks[key]))
+                                                      for key in pickers(picks)), len(picks['spot'])))
     noted = merged_notes(root, log, rec['base']) if broken else {}
     for r in broken:
         out += ['', 'Rule %s, %s' % (r['rule'], r['home']), '  ' + rec['rules'][r['rule']]['title']
-                + (' (read at random: the %s Advisor\'s pick missed it)' % r['advisor'].capitalize()
-                   if r.get('spot') else '')]
+                + (' (read at random: the %s\'s pick missed it)' % whose(r) if r.get('spot') else '')]
         for b in [b for b in r['breaks'] if counts(b)]:
             out.append('  - %s (%s): "%s"' % (at(b), 'added by this change' if b['new'] else 'already there before it',
                                              b['text']))
@@ -996,11 +1041,13 @@ def report(root, d, ref, log, reader):
         out += ['', 'Answers naming no rule of their batch, left out: %s' % ', '.join(sorted(set(strays)))]
     every = read_runs(folder)
     repeats = candidates(every)
-    advised = {r['rule'] for run in every for r in run['rules'] if r.get('advisor')}
+    shared = {a['key'] for a in advisors.found()[0]}
+    advised = {r['rule']: r['advisor'] for run in every for r in run['rules'] if r.get('advisor')}
     if repeats:
         out += ['', 'Candidates for a check, broken in more than one change:']
         out += ['  - %s: %d changes. %s' % (rule, len(refs), 'A check in the shared tools would hold it.'
-                                           if rule in advised else
+                                           if advised.get(rule) in shared else
+                                           'A check in the project would hold it.' if rule in advised else
                                            'A check naming it (`Enforces: rule %s`) would hold it.' % rule)
                 for rule, refs in sorted(repeats.items())]
     out += ['', 'Logged: %s' % os.path.relpath(path, root)]
@@ -1047,8 +1094,8 @@ def runs(root, log, base=None):
         if picks:
             missed = [r['rule'] for r in rules if r.get('spot') and any(b['found'] for b in r['breaks'])]
             print('    advisors picked %s (%s); %d read at random%s' % (
-                count(picks['picked'], 'rule'), ', '.join('%s %d' % (name, len(picks[name]))
-                                                          for name in PICKERS if name in picks),
+                count(picks['picked'], 'rule'), ', '.join('%s %d' % (key, len(picks[key]))
+                                                          for key in pickers(picks)),
                 len(picks['spot']), ', which found breaks the picks missed: ' + ', '.join(missed) if missed
                 else ', none of which found a break'))
     by_head = {}

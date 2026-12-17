@@ -4,6 +4,8 @@ The method the Lean Advisor holds, read from the book behind it, one file per qu
 
 Each claim carries a permanent number in its heading, L1 onward, so it can be cited by number and name, such as "L1, The method is for extreme uncertainty". A new claim takes the next free number, L107, wherever it sits in the files, and this line is updated to the one after; a struck claim's number is never reused, and a claim keeps its number when it moves or is reworded (Timmy, 2026-12-01).
 
+Not read against a change: these claims are about whether and when work is done, not about what a change does to the code.
+
 The Lean Advisor's own text, `../SKILL.md`, holds the client's rulings: the three things it holds, their mechanics, and how it works with the client. These files hold the method those rulings rest on. Where a claim and a ruling say the same thing, the claim is the general ground with its source; where they pulled apart, the client chose the claim's wording, in a commit that names it. An experiment here is what the ruling and `product/` call a bet.
 
 The Lean Advisor proposes a claim with its source, and the client accepts or strikes it. An accepted claim is written to its file on the client's word, in a commit that names it; a struck one is deleted.

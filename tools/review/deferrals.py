@@ -8,12 +8,14 @@ or within the three lines above it (in Markdown, inside `<!-- -->`):
     // TODO(YYYY-MM-DD): what is wrong, and why it waits; when it gets fixed (defers a design rule)
 
 The date is the day of the client's yes. What it defers is `(defers rule <id>)` for one of the project's own rules,
-`(defers shared rule <number>)` for a shared rule, and `(defers a design rule)` or `(defers a technical rule)` for an
-advisor's: a project never names an advisor's rule by its number. A TODO defers a break once it is on the branch the
-change goes into, and one break only: a second break at its spot needs a TODO of its own, and a change that rewrites the
-line that breaks the rule brings the break back to the client. One that a change adds, copies to another place or
-rewrites waits for the client's yes, and only the client merges it, by merging the change on GitHub themselves: the
-merge stop (gate.py) holds an agent's merge of such a change. The TODO goes when its break is fixed.
+`(defers shared rule <number>)` for a shared rule, and `(defers a <advisor> rule)` for an advisor's, by the word the
+PR review knows the advisor by (advisors.py), such as `(defers a design rule)`, `(defers a technical rule)` or, for a
+project's own Domain Expert, `(defers a domain expert rule)`: a project never names an advisor's rule by its number.
+A TODO defers a break once it is on the branch the change goes into, and one break only: a second break at its spot
+needs a TODO of its own, and a change that rewrites the line that breaks the rule brings the break back to the client.
+One that a change adds, copies to another place or rewrites waits for the client's yes, and only the client merges it,
+by merging the change on GitHub themselves: the merge stop (gate.py) holds an agent's merge of such a change. The TODO
+goes when its break is fixed.
 
     python3 deferrals.py [ROOT]    # every deferral in the project's files: each break deferred, and why
 
@@ -28,11 +30,14 @@ import subprocess
 import sys
 
 KEY = r'[A-Za-z0-9](?:[\w.-]*[\w-])?'
+# An advisor's word, such as design or domain expert, in `(defers a <advisor> rule)`.
+ADVISOR = r'[a-z0-9]+(?:[ -][a-z0-9]+)*'
 NOTE = re.compile(r'TODO\((\d{4}-\d{2}-\d{2})\):\s*(.*?)\s*\(defers (rule (' + KEY + r')|shared rule (\d+)|an? '
-                  r'(design|technical) rule)\)')
+                  r'(' + ADVISOR + r') rule)\)')
 # A dated TODO that tries to defer a break in another form, such as one naming an advisor's rule.
 TRIED = re.compile(r'TODO\(\d{4}-\d{2}-\d{2}\):.*\(defers\b')
-FORM = ('(defers rule <id>), (defers shared rule <number>), (defers a design rule) or (defers a technical rule)')
+FORM = ('(defers rule <id>), (defers shared rule <number>) or (defers a <advisor> rule), such as (defers a design '
+        'rule)')
 WINDOW = 3
 LOG = 'history/reviews'
 HUNK = re.compile(r'^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@')
@@ -48,8 +53,8 @@ def parse(text, path='', line=None):
 
 def covers(todo, rule, advisor=None):
     """Whether a deferral covers a break of a rule: rule is its key in the review (an advisor's number, a project
-    rule's id, or SR<number> for a shared rule), advisor the advisor whose rule it is, if any."""
-    if todo['kind'] in ('design', 'technical'):
+    rule's id, or SR<number> for a shared rule), advisor the word of the advisor whose rule it is, if any."""
+    if todo['kind'] not in ('rule', 'shared'):
         return advisor == todo['kind']
     if advisor:
         return False  # a project never names an advisor's rule
