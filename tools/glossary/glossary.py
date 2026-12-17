@@ -19,6 +19,14 @@ lines under it, indented by two spaces. A retired word appears only in a never-u
     python3 tools/glossary/glossary.py add WORD MEANING [--never "a, b"] [--replaces OLD] [--note TEXT]
     python3 tools/glossary/glossary.py rule CAUGHT WORD keep|switch|fine --for TEXT --against TEXT [--said TEXT]
     python3 tools/glossary/glossary.py import-team      # once: turn the advisors' coined words into GLOSSARY.md
+    python3 tools/glossary/glossary.py unknown -        # a proposed line: every word not in the glossary or a grammar word
+
+`unknown` reads a line a thread is about to propose for the glossary or the rules and lists every word that is
+neither a glossary word nor a small grammar word (articles, prepositions, conjunctions, "is" and its forms, "not").
+Each listed word is swapped for a glossary term or kept with one reason. Plain English verbs ("has", "carries",
+"gives") and pronouns ("it", "its") are listed on purpose: they are where made-up shorthand hides. Words in double
+quotes are someone's own words and are not listed. `add` runs the same check on a meaning and refuses it until each
+listed word is passed in `--keep "word: reason"`; the reasons go on the entry's history lines.
 
 `rule` logs the client's ruling on a made-up word they caught, in `GLOSSARY-rulings.md` beside the project's
 glossary. On keep, the caught word joins the entry's never-use list, so the words check finds it from then on.
@@ -43,6 +51,67 @@ RULINGS = 'GLOSSARY-rulings.md'
 ENTRY = re.compile(r'^\*\*(?P<word>[^*]+)\*\*: (?P<rest>.*)$')
 NEVER = re.compile(r'\s*Never: (?P<never>[^.]+)\.\s*$')
 CHOICES = ('keep', 'switch', 'fine')
+
+
+GRAMMAR = set("""
+a an the
+and or but nor so yet if then than because as
+of in on at to from by with without for into onto over under between among through during before after
+about above below across along around against beyond within upon via per
+is are was were be been being am
+not no
+this that these those which who whom whose what where when why how
+each every all any some both either neither one two three four five six seven eight nine ten
+more most less least only same other another such
+""".split())
+WORD = re.compile(r"[A-Za-z][A-Za-z'-]*")
+
+
+def glossary_tokens(folder=None):
+    """Every word of every entry's word in force, as lower-case tokens, so "parent and child" allows "parent" and
+    "child"."""
+    out = set()
+    for e in in_force(folder).values():
+        out |= {t.casefold() for t in WORD.findall(e['word'])}
+    return out
+
+
+def stems(t):
+    t = t.casefold().strip("'-")
+    out = {t}
+    for suf in ("'s", 'ies', 'es', 's', 'ed', 'ing'):
+        if t.endswith(suf) and len(t) > len(suf) + 2:
+            base = t[:-len(suf)]
+            out |= {base, base + 'e', base + 'y' if suf == 'ies' else base}
+    return out
+
+
+def unknown_words(text, folder=None):
+    """The words of a proposed line that are neither glossary words nor grammar words, in order, once each; text in
+    double quotes or code spans is left out."""
+    text = re.sub(r'`[^`]*`', ' ', text)
+    text = re.sub(r'"[^"]*"|“[^”]*”', ' ', text)
+    text = text.replace('**', ' ')
+    allowed = glossary_tokens(folder)
+    seen, out = set(), []
+    for t in WORD.findall(text):
+        k = t.casefold()
+        if k in GRAMMAR or k in seen or stems(t) & allowed:
+            continue
+        seen.add(k)
+        out.append(t)
+    return out
+
+
+def cmd_unknown(a):
+    text = sys.stdin.read() if a.text in (None, '-') else a.text
+    words = unknown_words(text, a.folder)
+    if not words:
+        print('every word is a glossary word or a grammar word')
+        return 0
+    print('not in the glossary: %s' % ', '.join(words))
+    print('swap each for a glossary term, or keep it with one reason beside the line')
+    return 1
 
 
 def fail(msg):
@@ -315,7 +384,22 @@ def parse_from(lines, path):
 
 def cmd_add(a):
     path = os.path.join(project_root(), NAME) if not a.glossary else a.glossary
-    line = add(path, a.word, a.meaning, (a.never or '').split(','), a.replaces, a.note)
+    kept = {}
+    for k in a.keep or []:
+        w, _, why = k.partition(':')
+        if not why.strip():
+            fail('--keep takes "word: the reason to keep it": %s' % k)
+        kept[w.strip().casefold()] = why.strip()
+    words = [w for w in unknown_words(a.meaning, os.path.dirname(path)) if w.casefold() != a.word.casefold()]
+    left = [w for w in words if w.casefold() not in kept]
+    if left:
+        fail('the meaning has words that are not in the glossary: %s. Swap each for a glossary term, or pass '
+             '--keep "word: reason" for each (see shared rule 3)' % ', '.join(left))
+    note = a.note
+    if kept:
+        why = '; '.join('"%s": %s' % (w, r) for w, r in kept.items())
+        note = (note + ' ' if note else '') + 'Words kept: %s.' % why
+    line = add(path, a.word, a.meaning, (a.never or '').split(','), a.replaces, note)
     print('%s: %s' % (rel(path), line))
     return 0
 
@@ -440,6 +524,7 @@ def main(argv=None):
     d.add_argument('--never', help='comma-separated words not to use for it')
     d.add_argument('--replaces', help='a word this one retires; its entry folds under this one')
     d.add_argument('--note', help='a history line: where it was decided, the client\'s words')
+    d.add_argument('--keep', action='append', help='"word: reason" for a word of the meaning not in the glossary')
     d.add_argument('--glossary', help='the glossary file to write (default: GLOSSARY.md at the project\'s root)')
     d.set_defaults(run=cmd_add)
     r = sub.add_parser('rule', help='log the client\'s ruling on a made-up word they caught')
@@ -451,6 +536,10 @@ def main(argv=None):
     r.add_argument('--said', help='the client\'s own words, if any')
     r.add_argument('--folder', help='the folder the reply was about, for a folder\'s own words')
     r.set_defaults(run=cmd_rule)
+    u = sub.add_parser('unknown', help='list the words of a proposed line not in the glossary or a grammar word')
+    u.add_argument('text', nargs='?', help='the line, or - (default) to read it from standard input')
+    u.add_argument('--folder', help='the folder the line is for, for a folder\'s own words')
+    u.set_defaults(run=cmd_unknown)
     i = sub.add_parser('import-team', help='once: turn the advisors\' coined words into GLOSSARY.md')
     i.add_argument('--force', action='store_true')
     i.set_defaults(run=cmd_import_team)
