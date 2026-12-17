@@ -161,7 +161,9 @@ def cmd_short(a):
     root = project_root()
     folders = []
     for top, dirs, names in os.walk(root):
-        dirs[:] = [d for d in dirs if d not in ('.git', 'node_modules', 'history')]
+        # A folder that is a repository of its own (a clone beside others) is another project, not a layer of this one.
+        dirs[:] = [d for d in dirs if d not in ('.git', 'node_modules', 'history')
+                   and not os.path.exists(os.path.join(top, d, '.git'))]
         if NAME in names and os.path.realpath(top) != os.path.realpath(root):
             folders.append(os.path.relpath(os.path.join(top, NAME), root))
     if folders:
@@ -180,7 +182,8 @@ def cmd_check(a):
     root = project_root()
     files = [SHARED, os.path.join(root, NAME)]
     for top, dirs, names in os.walk(root):
-        dirs[:] = [d for d in dirs if d not in ('.git', 'node_modules', 'history')]
+        dirs[:] = [d for d in dirs if d not in ('.git', 'node_modules', 'history')
+                   and not os.path.exists(os.path.join(top, d, '.git'))]
         if NAME in names:
             files.append(os.path.join(top, NAME))
     seen = set()
