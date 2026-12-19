@@ -6,10 +6,16 @@ layers; this file holds what a script has to act on.
     advisor: <name> | <file that defines it> | <when it is asked>
     check: <command run at the project's root>
     review: before merge
+    mailbox: <the project's inbox name in the mailbox>
+    skip: <a piece of Timmy's Tools the client said no to>
+    records: <product, history or work> <the folder where the project keeps it>
 
 One line each, as many as the project has; a line that starts with "#" is a comment. `review: before merge` turns on
 the merge stop: an agent's merge waits until the PR review has read the change as it stands and found no break left
-(tools/review/gate.py, read on the branch the change goes into). For example:
+(tools/review/gate.py, read on the branch the change goes into). `mailbox:` and `skip:` are read by the setup
+check (tools/setup/setup.py): which inbox is the project's, and each offered piece it turned down. `records:` says
+where a project keeps one of the advisors' record folders when not at the standard place, the folder of that name
+at its root; the setup check and the advisors' writer (team.py) read it. For example:
 
     advisor: Data Expert | .claude/agents/data-expert.md | whenever a claim about the data is made
     check: pnpm exec tsc --noEmit
@@ -63,8 +69,15 @@ def parse(text):
                 reviews.append(value)
             else:
                 problems.append('line %d: "review:" takes %s' % (n, ' or '.join('"%s"' % r for r in REVIEWS)))
+        elif key in ('mailbox', 'skip') and value:
+            pass  # read by tools/setup/setup.py
+        elif key == 'records':
+            parts = value.split(None, 1)
+            if len(parts) != 2 or parts[0] not in ('product', 'history', 'work'):
+                problems.append('line %d: "records:" takes product, history or work, then its path' % n)
         else:
-            problems.append('line %d: not "advisor:", "check:" or "review:": %s' % (n, raw.strip()))
+            problems.append('line %d: not "advisor:", "check:", "review:", "mailbox:", "records:" or "skip:": %s'
+                            % (n, raw.strip()))
     return advisors, checks, problems, reviews
 
 

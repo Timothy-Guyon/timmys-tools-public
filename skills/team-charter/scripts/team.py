@@ -97,8 +97,10 @@ move     moves each record still kept in product/ to its folder, history/ or wor
 
 The prose inside an entry is the advisor's. The writer only places lines that have a shape.
 Plain Python, nothing to install. The product/ it works from is, in order: --root; a product/ beside this script
-(a project's own copy); product/ in the folder it runs in; product/ in $CLAUDE_PROJECT_DIR. history/ and work/
-sit beside it. A record a project still keeps in product/ is read and written there until `move` moves it.
+(a project's own copy); the folder the project's .extends names; product/ in the folder it runs in; product/ in
+$CLAUDE_PROJECT_DIR. history/ and work/ sit beside it. A project that keeps its records elsewhere says where once, in
+its .extends at its root, one line per folder it moved, such as `records: product docs/product` or
+`records: history docs/history`; the standard layout, the three folders at the root, needs no line. A record a project still keeps in product/ is read and written there until `move` moves it.
 """
 import argparse
 import datetime
@@ -108,6 +110,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = None
+PROJECT = None  # the project's root: where its .extends is, else the folder holding product/
+SHELVES = {}  # each record folder's path, from `records: <shelf> <path>` lines in the project's .extends
 DATE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 ENTRY = re.compile(r'^## Bet (\d+) \(opened (\d{4}-\d{2}-\d{2}), closed (\d{4}-\d{2}-\d{2}): ([^)]*)\)( PENDING)?\s*$')
 SECTION = re.compile(r'^- \*\*([^*]+?):?\*\*')
@@ -131,8 +135,12 @@ HOMES = {'LOG.md': 'history', 'DECISIONS.md': 'history', 'REVIEWS.md': 'history'
 
 
 def home(name):
-    """Where the record belongs: history/ or work/ beside product/, or product/ itself."""
-    return os.path.join(os.path.dirname(ROOT), HOMES[name], name) if name in HOMES else os.path.join(ROOT, name)
+    """Where the record belongs: history/ or work/ (beside product/, unless the project's .extends puts them
+    elsewhere), or product/ itself."""
+    if name not in HOMES:
+        return os.path.join(ROOT, name)
+    shelf = HOMES[name]
+    return os.path.join(SHELVES.get(shelf) or os.path.join(os.path.dirname(ROOT), shelf), name)
 
 
 def path(name):
@@ -316,7 +324,7 @@ def file_exists(token):
     and node_modules are not searched."""
     if os.path.exists(os.path.join(ROOT, token)):
         return True
-    for top, dirs, _ in os.walk(os.path.dirname(ROOT)):
+    for top, dirs, _ in os.walk(PROJECT):
         dirs[:] = [d for d in dirs if not d.startswith('.') and d != 'node_modules']
         if os.path.exists(os.path.join(top, token)):
             return True
@@ -413,7 +421,7 @@ def to_glossary(word, meaning, where, when, bet, a):
     """Write the coined word into the project's GLOSSARY.md, the one home of its words (see shared rule 43); the line
     above stays in the bet's record as its history. A project with no GLOSSARY.md yet is told how to make one."""
     import importlib.util
-    project = os.path.dirname(ROOT)
+    project = PROJECT
     glossary = os.path.join(project, 'GLOSSARY.md')
     if not os.path.exists(glossary):
         print('note: no GLOSSARY.md at the project\'s root, so the word is only in the record; run '
@@ -1153,7 +1161,7 @@ def cmd_replay(a):
     when = date(a.date)
     claims = design_claims()
     shot = sentence(a.screenshot, '--screenshot')
-    where = os.path.join(os.path.dirname(ROOT), shot)
+    where = os.path.join(PROJECT, shot)
     if not os.path.exists(where) and not os.path.exists(shot):
         fail('the screenshot %s does not exist; keep it in the project, as product/replay/' % shot)
     breaks = [sentence(x, 'a --breaks line') for x in a.breaks]
@@ -1255,18 +1263,38 @@ def cmd_move(a):
     print('moved: ' + ', '.join(moved) if moved else 'nothing to move: no record of history/ or work/ is kept in product/')
 
 
+def read_shelves(project):
+    """{shelf: absolute path} from the `records: <product|history|work> <path>` lines of the project's .extends, where
+    a project keeps its records somewhere other than the standard product/, history/ and work/ at its root."""
+    found, p = {}, os.path.join(project, '.extends')
+    if os.path.isfile(p):
+        with open(p, encoding='utf-8') as f:
+            for line in f:
+                key, _, value = line.strip().partition(':')
+                parts = value.split(None, 1)
+                if key.strip() == 'records' and len(parts) == 2 and parts[0] in ('product', 'history', 'work'):
+                    found[parts[0]] = os.path.abspath(os.path.join(project, parts[1].strip().rstrip('/')))
+    return found
+
+
 def resolve_root(given):
-    """The product/ folder to work on: --root, then one beside this script, then ./product, then the project's."""
+    """(product folder, project root, shelves). The product folder is --root, then one beside this script, then the
+    one the project's .extends names, then ./product, then the project's. The project is the nearest folder, the
+    current one or $CLAUDE_PROJECT_DIR, that holds a .extends, else the folder around product/."""
+    projects = [os.getcwd()] + ([os.environ['CLAUDE_PROJECT_DIR']] if os.environ.get('CLAUDE_PROJECT_DIR') else [])
+    project = next((d for d in projects if os.path.isfile(os.path.join(d, '.extends'))), None)
+    shelves = read_shelves(project) if project else {}
     if given:
-        return os.path.abspath(given)
-    candidates = [os.path.join(HERE, 'product'), os.path.join(os.getcwd(), 'product')]
-    if os.environ.get('CLAUDE_PROJECT_DIR'):
-        candidates.append(os.path.join(os.environ['CLAUDE_PROJECT_DIR'], 'product'))
-    return next((c for c in candidates if os.path.isdir(c)), None)
+        root = os.path.abspath(given)
+    else:
+        candidates = [os.path.join(HERE, 'product')] + ([shelves['product']] if 'product' in shelves else []) + \
+            [os.path.join(d, 'product') for d in projects]
+        root = next((c for c in candidates if os.path.isdir(c)), None)
+    return root, os.path.abspath(project) if project else (os.path.dirname(root) if root else None), shelves
 
 
 def main(argv=None):
-    global ROOT
+    global ROOT, PROJECT
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--root', help='the product/ directory to write')
     sub = p.add_subparsers(dest='cmd', required=True)
@@ -1377,7 +1405,9 @@ def main(argv=None):
     k = sub.add_parser('move', help='move each record still in product/ to history/ or work/')
     k.set_defaults(run=cmd_move)
     a = p.parse_args(argv)
-    ROOT = resolve_root(a.root)
+    ROOT, PROJECT, shelves = resolve_root(a.root)
+    SHELVES.clear()
+    SHELVES.update(shelves)
     if ROOT is None or not os.path.isdir(ROOT):
         if a.cmd == 'due':
             return 0
