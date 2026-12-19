@@ -12,6 +12,12 @@ The words the shared rules and tools use, the top layer of every project's words
 
 **merge**: Putting a pull request's change into the main branch; a change to the shared tools waits for Timmy's merge.
 
+**OpenSpec preset**: A link in a project's `openspec/config.yaml` to an OpenSpec schema kept in another repository, at a fixed commit.
+  Since 2026-12-19: OpenSpec's own word; each project links Timmy's Tools' OpenSpec schema from the public copy this way. Words kept: "link": everyday word; "project's": everyday word, the shared rules use it throughout; "kept": everyday verb; "repository": git's own word; "fixed": everyday word; "commit": git's own word.
+
+**OpenSpec schema**: The documents a change goes through in OpenSpec, in order, with what each one says and how; Timmy's Tools' own is `timmys-tools`. Never: spec set.
+  Since 2026-12-19: OpenSpec's own word, named with OpenSpec so it is not read as a database's schema. "Spec set" was a thread's own word, and Timmy asked how "set" could apply. Words kept: "documents": everyday word, a proposal, spec, design or task list; "change": OpenSpec's own word for one piece of work on the code; "goes": everyday verb; "openspec": the tool's name; "order": everyday word; "says": everyday verb; "timmy's": the tools' own name; "tools'": the tools' own name; "own": everyday word.
+
 **ring**: The alert that tells a project it has new mail. Never: doorbell.
   Since 2026-12-01, Timmy: one word, "ring".
 

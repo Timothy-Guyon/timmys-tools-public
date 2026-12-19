@@ -1,0 +1,114 @@
+# Timmy's Tools' OpenSpec schema: the documents a change goes through, in order, with their instructions and
+# templates, written in the client's way. Forked from OpenSpec's built-in `spec-driven` schema (MIT, Copyright (c)
+# 2025 Fission AI Inc; see LICENSE beside this file) at the release in tools/openspec/OPENSPEC_VERSION, whose copy
+# sits in tools/openspec/upstream/. Change it here, in Timmy's Tools, never in a project or in the public copy.
+# The schema names no advisor: each project names who speaks at each step in its own `.extends` (`asks:` lines).
+name: timmys-tools
+version: 1
+description: Timmy's Tools' way of writing a change - proposal, specs, design, tasks - asking the advisors the project lists
+artifacts:
+  - id: proposal
+    generates: proposal.md
+    description: What the change does for the person using it, and the bet or decision it serves
+    template: proposal.md
+    instruction: |
+      Step `proposal` of Timmy's Tools' OpenSpec schema. Before writing:
+      - Read `.extends` at the project's root. Ask each advisor or skill on an `asks: proposal | <who> | <what they do there>` line for its part, as a separate agent where your harness allows, and put its words in unchanged. Use a skill on a `skill:` line where its own description fits this step.
+      - Apply any rule in the project's `AGENTS.md` files that starts `Overrides the OpenSpec schema's proposal step:`; it wins over this instruction.
+      - Write in the project's words, from its `GLOSSARY.md` files.
+
+      Write the proposal: what the change does, for whom, and which bet or decision it serves. Keep it to one screen; it says nothing about how the change is built.
+
+      - The first line, before any heading: one sentence saying what the change does for the person using it, in the glossary's words. Not what gets built: what the person can do, or sees, afterwards.
+      - `## Bet or decision`: the open bet or the decision record this change serves, named by its record's file and in its own words. A change that serves neither says so in one line, with why it is being made.
+      - `## What changes`: a short list of what the person will see or be able to do differently, in the glossary's words. Mark a change that takes away something they rely on with **Breaking**.
+      - `## Capabilities`: the parts of the living spec this change adds or changes; each becomes a spec file in the next step.
+        - `### New capabilities`: each as `` `<capability-path>`: what it covers ``. Name a capability for a lasting behaviour the person relies on (`set-notes`), never for this change's work (`add-note-field`). Use kebab-case and follow the project's layout under `openspec/specs/`.
+        - `### Modified capabilities`: each existing capability whose requirements change, by its exact path under `openspec/specs/`. Leave it empty when no requirement changes.
+        Before writing this section, see what the living spec already covers: run `openspec list --specs`, then read each spec that looks related in full, with its scenarios (`openspec show "<spec-id>" --type spec`). Reuse an existing capability's exact path rather than a near-duplicate name. A change that changes no behaviour (tooling, a rename inside the code, docs) lists no capability and sets `skip_specs: true` in its `.openspec.yaml`; otherwise `openspec validate` rejects a change with no spec file. Never invent a requirement to pass that check.
+      - `## Out of scope`: what this change leaves out on purpose, each in one line.
+    requires: []
+
+  - id: specs
+    generates: "specs/**/*.md"
+    description: What the person sees and does, and what the system must do, as requirements with scenarios
+    template: spec.md
+    instruction: |
+      Step `specs` of Timmy's Tools' OpenSpec schema. Before writing:
+      - Read `.extends` at the project's root. Ask each advisor or skill on an `asks: specs | <who> | <what they do there>` line for its part, as a separate agent where your harness allows, and put its words in unchanged. Use a skill on a `skill:` line where its own description fits this step.
+      - Apply any rule in the project's `AGENTS.md` files that starts `Overrides the OpenSpec schema's specs step:`; it wins over this instruction.
+      - Write in the project's words, from its `GLOSSARY.md` files.
+
+      Write the spec: what the person sees and does, and what the system must do, as requirements with scenarios. A spec is a contract of behaviour, not a plan: no module, function or library names, and no steps of the work.
+
+      The people the `asks: specs` lines name give their parts: what the person sees and does on each screen and in each flow, whether each claim about the product's domain holds, and how each requirement is checked. Where two of them disagree, write both down and ask the client; never pick for them.
+
+      One spec file per capability the proposal lists, at `specs/<capability-path>/spec.md`: a new capability's path exactly as the proposal names it, a modified one's exact existing path under `openspec/specs/` (confirm it with `openspec list --specs`). Write one file at a time: say in one line which capability you are writing, start with the first capability that has no file yet, and never rewrite a file that is already there unless asked. A change whose `.openspec.yaml` sets `skip_specs: true` has no spec file.
+
+      The format, which `openspec validate --strict` checks:
+      - Each section is a `##` heading: `## ADDED Requirements`; `## MODIFIED Requirements`, each requirement whole as it will stand (copy the entire block from the living spec, from `### Requirement:` through every scenario, then change it, keeping its heading exactly); `## REMOVED Requirements`, each with `**Reason**:` and `**Migration**:`; `## RENAMED Requirements`, as `FROM:` and `TO:`. A behaviour added beside an existing one, without changing it, is ADDED, not MODIFIED.
+      - Each requirement: `### Requirement: <name>`, then one behaviour in one sentence with SHALL or MUST, then one line `Checked by: <how>`, in the words of whoever says how each requirement is checked. Keep the text before its first scenario under 500 characters; split a requirement that holds two behaviours.
+      - Each scenario: `#### Scenario: <name>`, with exactly four `#`, then a `- **WHEN**` (or `- **GIVEN**`) line and a `- **THEN**` line, with `- **AND**` for more. Every requirement has at least one scenario, and each scenario is a case a test can run.
+      - A new capability's file starts with `## Purpose`: one or two sentences, 50 characters or more, on what the capability is for. A delta to an existing capability has no `## Purpose`.
+
+      Each requirement gets a test that names it, `Covers: <capability-path>: <requirement name>`, written at the coding step, so write each one so that a test can show it holds.
+
+      Pictures: where the change alters a flow across screens, the flow is a requirement of its own, `### Requirement: <name> flow`, its SHALL sentence first and its picture under it: a `mermaid` fence holding a `flowchart`, drawn by whoever says what the person sees and does, with each new step marked `:::new` and `classDef new stroke-width:3px` in the picture; the coding step takes the marks out before the archive. OpenSpec's check skips the lines inside a fence, so the sentence must say the requirement on its own. A flow the change leaves alone gets no new picture.
+    requires:
+      - proposal
+
+  - id: design
+    generates: design.md
+    description: How the change is built, by module and folder, with before and after pictures
+    template: design.md
+    instruction: |
+      Step `design` of Timmy's Tools' OpenSpec schema. Before writing:
+      - Read `.extends` at the project's root. Ask each advisor or skill on an `asks: design | <who> | <what they do there>` line for its part, as a separate agent where your harness allows, and put its words in unchanged. Use a skill on a `skill:` line where its own description fits this step.
+      - Apply any rule in the project's `AGENTS.md` files that starts `Overrides the OpenSpec schema's design step:`; it wins over this instruction.
+      - Write in the project's words, from its `GLOSSARY.md` files.
+
+      Write the design: how the change is built. Where an `asks: design` line names who writes the design, that one writes it and you put its words in unchanged; with no such line, write it yourself to this shape. Read the proposal and every spec file first; the design builds what the spec says and nothing else.
+
+      In this order:
+      - The first line, before any heading: what the change does for the person using it, in the glossary's words, as the proposal's first line says it.
+      - `## Added`, `## Changed`, `## Removed`: each part, named by module and folder, never by commit, pull request or line number; each interface with its types and signatures written out. One with nothing in it says "Nothing."
+      - `## Pictures`: before and after, in Mermaid (below).
+      - `## What stays`: what the change leaves as it is, where a reader could fear it touches it.
+      - `## How it is checked`: the tests that cover the spec's requirements, and the project's own checks (its `check:` lines in `.extends`).
+      - `## What waits`: what is left out on purpose, each in one line, so it can be picked up later.
+
+      It is a spec, not a plan: no dates, no phases, no order of work. Keep it short enough to read in one sitting.
+
+      Pictures. Draw one wherever the change alters how the parts connect, such as modules and the calls between them, or tables and the links between them; draw none where nothing worth drawing changes. Start each "before" from the code and the database as they are today, never from memory: at the project's root, run Timmy's Tools' `tools/extends/extends.py draw`, which runs the project's `draw:` lines in `.extends` and prints each picture, and keep only the part the change touches. Draw the "after" from it: the same picture with each new part marked `:::new` and `classDef new stroke-width:3px` in the picture, and each part taken out left out of it and named under `## Removed`. Each picture is a `mermaid` fence with one line above it saying what it shows. With no `draw:` line for what you need to draw, say so under `## What waits` rather than draw the "before" from memory.
+    requires:
+      - specs
+
+  - id: tasks
+    generates: tasks.md
+    description: The checklist the coding step ticks off, one box per requirement
+    template: tasks.md
+    instruction: |
+      Step `tasks` of Timmy's Tools' OpenSpec schema. Before writing:
+      - Read `.extends` at the project's root. Ask each advisor or skill on an `asks: tasks | <who> | <what they do there>` line for its part, as a separate agent where your harness allows, and put its words in unchanged.
+      - Apply any rule in the project's `AGENTS.md` files that starts `Overrides the OpenSpec schema's tasks step:`; it wins over this instruction.
+
+      Write the task list: the checklist the coding step ticks off. One checkbox per requirement in the change's spec files, in the order they appear, each in this form:
+
+      - [ ] <capability-path>: <requirement name>: its test, then its code
+
+      No headings, groups, phases or dates, and nothing that is not a requirement. A change whose `.openspec.yaml` sets `skip_specs: true` has one checkbox per part the design names under `## Added`, `## Changed` and `## Removed` instead. OpenSpec counts a box holding `x` as done, and any other mark as not done.
+    requires:
+      - specs
+      - design
+
+apply:
+  requires: [tasks]
+  tracks: tasks.md
+  instruction: |
+    Step `apply` of Timmy's Tools' OpenSpec schema. Read `.extends` at the project's root: ask each advisor or skill on an `asks: apply` line for its part, use a skill on a `skill:` line where its description fits, and apply any `AGENTS.md` rule that starts `Overrides the OpenSpec schema's apply step:`.
+
+    Build the change from its documents, one checkbox at a time. For each: write the test first, with a line naming the requirement it covers, `Covers: <capability-path>: <requirement name>`; see it fail; write the code until it passes; tick the box. Each commit names the change by its id. Where a requirement turns out wrong or incomplete, stop and change the spec first: code follows the spec, never the other way round.
+
+    Once every box is ticked, run the project's checks (Timmy's Tools' `tools/extends/extends.py check`, at the project's root), then ask each advisor or skill on an `asks: review` line for its review, as a separate agent where your harness allows. Fix what is plainly broken; bring the client each finding that needs their judgment, with the fix you propose. Where `.extends` says `review: before merge`, the PR review reads the change before it is merged.
+
+    Last, take the `:::new` marks and the `classDef new` line out of the flow pictures in the change's spec files: the archive copies those requirements into the living spec, which shows each flow as it stands, with nothing marked. The design keeps its marks.

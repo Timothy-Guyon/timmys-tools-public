@@ -1,0 +1,5 @@
+# Timmy's Tools' OpenSpec preset. A project links it, at its root, with
+#   openspec preset add timmys-tools https://github.com/Timothy-Guyon/timmys-tools-public
+# and brings it up to date with `openspec preset update`. Change it in Timmy's Tools (tools/openspec/), never in the
+# public copy, which build.sh writes.
+schema: timmys-tools

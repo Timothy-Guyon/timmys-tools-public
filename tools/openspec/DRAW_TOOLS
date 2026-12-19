@@ -1,0 +1,19 @@
+# The drawing commands Timmy's Tools knows, by kind of project: where the project-setup skill finds a project's
+# `draw:` lines for .extends, which `tools/extends/extends.py draw` runs at a change's design step. Each prints, or
+# writes to a file, a Mermaid picture of what the project is today.
+#
+# One line per command:  kind of project | what it draws | command | the file it writes, or - for what it prints
+# The command is everything between the second bar and the last, so it may hold a pipe. Put the project's own
+# folder, package or variable where a line shows <...>. $DRAW_DIR is a fresh folder for each run. A connection that
+# holds a password comes from a variable in the environment, never from the line (see shared rule 36).
+#
+# The TypeScript, SQLite and Python lines draw the two samples in tools/openspec/samples/ in the tests, at these
+# versions: dependency-cruiser 18.9.1 with TypeScript 5.9.3, mermerd 0.13.0, pylint 4.2.0 (pyreverse). The PostgreSQL
+# line is the same mermerd with a schema named, since without one it asks which; no sample holds a PostgreSQL
+# database, so it is first run on a project's own, by the project-setup skill's first `extends.py draw`.
+
+TypeScript or JavaScript | modules and their imports | depcruise <source folder> --no-config --exclude node_modules -T mermaid | -
+PostgreSQL               | tables and their links    | mermerd -c "$<variable holding the connection>" -s public --useAllTables --outputMode stdout | -
+SQLite                   | tables and their links    | mermerd -c "sqlite3://<database file, from the root>" --useAllTables --outputMode stdout | -
+Python                   | packages and their imports | pyreverse -o mmd -p <name> -d "$DRAW_DIR" <package> | $DRAW_DIR/packages_<name>.mmd
+Python                   | classes                   | pyreverse -o mmd -p <name> -d "$DRAW_DIR" <package> | $DRAW_DIR/classes_<name>.mmd
