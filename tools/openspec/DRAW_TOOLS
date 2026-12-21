@@ -7,13 +7,15 @@
 # folder, package or variable where a line shows <...>. $DRAW_DIR is a fresh folder for each run. A connection that
 # holds a password comes from a variable in the environment, never from the line (see shared rule 36).
 #
-# The TypeScript, SQLite and Python lines draw the two samples in tools/openspec/samples/ in the tests, at these
-# versions: dependency-cruiser 18.9.1 with TypeScript 5.9.3, mermerd 0.13.0, pylint 4.2.0 (pyreverse). The PostgreSQL
-# line is the same mermerd with a schema named, since without one it asks which; no sample holds a PostgreSQL
-# database, so it is first run on a project's own, by the project-setup skill's first `extends.py draw`.
+# The TypeScript lines fetch dependency-cruiser 18.9.1 and TypeScript 5.9.3 themselves, the first with npm's npx and
+# the second with pnpm, so nothing is installed first. Each draws the TypeScript sample in tools/openspec/samples/ in
+# the tests, and the SQLite and Python lines draw the samples there too, with mermerd 0.13.0 and pylint 4.2.0
+# (pyreverse) installed. The PostgreSQL line is the same mermerd with a schema named, since without one it asks which;
+# no sample holds a PostgreSQL database, and the line was first run on a copy of a project's tables in PostgreSQL 16.
 
-TypeScript or JavaScript | modules and their imports | depcruise <source folder> --no-config --exclude node_modules -T mermaid | -
-PostgreSQL               | tables and their links    | mermerd -c "$<variable holding the connection>" -s public --useAllTables --outputMode stdout | -
-SQLite                   | tables and their links    | mermerd -c "sqlite3://<database file, from the root>" --useAllTables --outputMode stdout | -
-Python                   | packages and their imports | pyreverse -o mmd -p <name> -d "$DRAW_DIR" <package> | $DRAW_DIR/packages_<name>.mmd
-Python                   | classes                   | pyreverse -o mmd -p <name> -d "$DRAW_DIR" <package> | $DRAW_DIR/classes_<name>.mmd
+TypeScript or JavaScript            | modules and their imports  | npx --yes --package=dependency-cruiser@18.9.1 --package=typescript@5.9.3 depcruise <source folder> --no-config --exclude node_modules -T mermaid | -
+TypeScript or JavaScript, with pnpm | modules and their imports  | pnpm --package=dependency-cruiser@18.9.1 --package=typescript@5.9.3 dlx depcruise <source folder> --no-config --exclude node_modules -T mermaid | -
+PostgreSQL                          | tables and their links     | mermerd -c "$<variable holding the connection>" -s public --useAllTables --outputMode stdout | -
+SQLite                              | tables and their links     | mermerd -c "sqlite3://<database file, from the root>" --useAllTables --outputMode stdout | -
+Python                              | packages and their imports | pyreverse -o mmd -p <name> -d "$DRAW_DIR" <package> | $DRAW_DIR/packages_<name>.mmd
+Python                              | classes                    | pyreverse -o mmd -p <name> -d "$DRAW_DIR" <package> | $DRAW_DIR/classes_<name>.mmd

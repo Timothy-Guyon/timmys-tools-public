@@ -30,7 +30,7 @@ any password from the environment, never from the line (see shared rule 36). For
     advisor: Data Expert | .claude/agents/data-expert.md | whenever a claim about the data is made
     check: pnpm exec tsc --noEmit
     asks: specs | Data Expert | checks every claim about the data
-    draw: modules and their imports | depcruise src --no-config --exclude node_modules -T mermaid | -
+    draw: modules and their imports | npx --yes --package=dependency-cruiser@18.9.1 --package=typescript@5.9.3 depcruise src --no-config --exclude node_modules -T mermaid | -
 
     python3 tools/extends/extends.py show [DIR]   # print it, for a session's start
     python3 tools/extends/extends.py check [DIR]  # run every check; exit 1 when one fails

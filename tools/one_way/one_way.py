@@ -19,10 +19,12 @@ the result (Timmy, 2026-12-11). Code is not read: it sits at the bottom and may 
 Run it at the project's root. It exits 1 when a file points down and 0 when none does, so a check can run it.
 
 The script holds no project's folders. Product files are those under `product/`; spec files are those under
-`openspec/` or `specs/`. A project with other folders says so in a plain file, `.one-way` at its root (or the file
-given with --config): "product: <folder> [<folder> ...]", "specs: <folder> [<folder> ...]", and "skip: <path>" for a
-file written once and never rewritten, such as a dated record; a folder ends in "/", "*" matches any run of
-characters, and "#" starts a comment. An archive of finished changes is written once, so a project skips it there.
+`openspec/` or `specs/`, except OpenSpec's own settings, `openspec/config.yaml`, which is skipped in every project:
+its OpenSpec preset names the commit it is fixed at, and that is a setting, not a spec pointing down. A project with
+other folders says so in a plain file, `.one-way` at its root (or the file given with --config): "product: <folder>
+[<folder> ...]" and "specs: <folder> [<folder> ...]" take the place of the defaults, and "skip: <path>" adds a file
+written once and never rewritten, such as a dated record; a folder ends in "/", "*" matches any run of characters,
+and "#" starts a comment. An archive of finished changes is written once, so a project skips it there.
 """
 import argparse
 import fnmatch
@@ -32,7 +34,7 @@ import subprocess
 import sys
 
 CONFIG = '.one-way'
-DEFAULT = {'product': ['product/'], 'specs': ['openspec/', 'specs/'], 'skip': []}
+DEFAULT = {'product': ['product/'], 'specs': ['openspec/', 'specs/'], 'skip': ['openspec/config.yaml']}
 
 COMMIT = re.compile(r'\b[0-9a-f]{40}\b|\bcommit\s+`?[0-9a-f]{7,40}\b', re.I)
 PULL = re.compile(r'\bPR\s*#?\d+\b|\bpull request\s*#?\d+\b|/pull/\d+\b|\(#\d+\)', re.I)
@@ -58,7 +60,8 @@ def config(name):
         if key not in layers or not rest.strip():
             sys.exit('one_way.py: %s: cannot read the line "%s"' % (name, row))
         if key not in named:
-            layers[key] = []
+            if key != 'skip':  # a project's folders take the place of the defaults; its skip lines add to them
+                layers[key] = []
             named.add(key)
         layers[key] += rest.split()
     return layers
