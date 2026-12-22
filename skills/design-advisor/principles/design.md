@@ -2294,6 +2294,26 @@ Example, not part of the claim: A weather app's current-conditions screen, with 
 
 Picture of the example: `principles/examples/a-moving-background-flows-inside-a-shape-that-holds-still.svg`.
 
+### D249. Regular glass, and clear only over photos and video
+
+Called for by: controls, navigation. Cross-check: Nielsen 8, Aesthetic and minimalist design.
+
+**A piece that floats in the platform's glass material uses the regular kind; the clear kind is used only where the piece floats over photos or video, with the picture dimmed behind it so its symbols and labels can be read; and one screen never mixes the two.** Apple's glass, Liquid Glass, comes in two kinds. Regular "provides legibility regardless of context. It works in any size, over any content and anything can be placed on top of it." Clear "does not have adaptive behaviors. It is permanently more transparent", and "to provide enough legibility for symbols or labels, it needs a dimming layer to darken the underlying content. Without it, legibility gets noticeably worse." Apple's page says the same: "Only use clear Liquid Glass for components that appear over visually rich backgrounds", and over bright content it suggests "a dark dimming layer of 35% opacity". Of the two kinds the talk says "They should never be mixed". Clear is right only when all three hold: the piece sits over media-rich content, the content is not harmed by the dimming, and what sits on the glass is bold and bright. Check: does any piece on this screen use clear glass; if so, is it over photos or video, is the picture dimmed behind it, and is every other glass piece on the screen clear as well? Sources: Apple Human Interface Guidelines, Materials (Liquid Glass: Only use clear Liquid Glass for components that appear over visually rich backgrounds), `reference/hig/materials.md`; Apple, Meet Liquid Glass, WWDC25 session 219 (2025), Principles (13:48; 14:00; 14:54), `reference/wwdc/wwdc2025-219.md`.
+
+Example, not part of the claim: A recipe app's list of recipes, with a floating bar of three buttons at the bottom. Pass: the bar is regular glass, and Search, Saved and Add read plainly over the list scrolling under it. Fail: the same bar is clear glass over the same plain list, and the three labels are lost among the recipe names showing through.
+
+Picture of the example: `principles/examples/regular-glass-and-clear-only-over-photos-and-video.svg`.
+
+### D250. Glass is never laid on glass
+
+Called for by: controls, navigation. Cross-check: Nielsen 8, Aesthetic and minimalist design.
+
+**A piece of glass never sits on another piece of glass: whatever marks or lifts something on a glass bar, such as a highlight on the chosen item or a badge, is drawn as a fill, a tint or a shape on that bar's own glass.** Apple: "always avoid glass on glass. Stacking Liquid Glass elements on top of each other can quickly make the interface feel cluttered and confusing." And for what goes on top: "When placing elements on top of Liquid Glass, avoid applying the material to both layers. Instead, use fills, transparency, and vibrancy for the top elements to make them feel like a thin overlay that is part of the material." A second layer of glass has only the first to look through, so it shows no clear tint and blurs or bends whatever is written under it. Check: on this screen, does any glass piece sit on another glass piece; and is each highlight, badge or mark on a glass bar a fill, a tint or a shape of that bar, not glass of its own? Sources: Apple, Meet Liquid Glass, WWDC25 session 219 (2025), Principles (13:13; 13:34), `reference/wwdc/wwdc2025-219.md`.
+
+Example, not part of the claim: A music app's glass tab bar with Home, Search and Library, Search chosen and marked by a blue pill. Pass: the pill is a tint in the bar's own glass, so there is one layer of glass. Fail: the same pill is a piece of glass of its own, laid on top of the glass bar, so there are two.
+
+Picture of the example: `principles/examples/glass-is-never-laid-on-glass.svg`.
+
 ### D222. Lines of no more than 80 characters
 
 Called for by: text. Cross-check: Nielsen 8, Aesthetic and minimalist design.
