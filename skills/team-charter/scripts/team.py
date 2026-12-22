@@ -101,6 +101,12 @@ Plain Python, nothing to install. The product/ it works from is, in order: --roo
 $CLAUDE_PROJECT_DIR. history/ and work/ sit beside it. A project that keeps its records elsewhere says where once, in
 its .extends at its root, one line per folder it moved, such as `records: product docs/product` or
 `records: history docs/history`; the standard layout, the three folders at the root, needs no line. A record a project still keeps in product/ is read and written there until `move` moves it.
+
+A project's records have one home. A project with one repository keeps them in it. A project with several keeps them
+in a records repository of its own, named in the .extends of each of its repositories as `records: home <owner>/<name>`;
+the writer then reads and writes the records in that repository's clone, found beside the one it runs in (the folder
+of the same name, or the one whose origin is that repository), with its own .extends saying where each folder sits. A
+home that isn't cloned there stops every command but `due`, which says so, so nothing is written in the wrong place.
 """
 import argparse
 import datetime
@@ -110,7 +116,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = None
-PROJECT = None  # the project's root: where its .extends is, else the folder holding product/
+PROJECT = None  # the records' project root: where its .extends is, else the folder holding product/
+WORKING = None  # the repository the writer runs in; the records' home when the project has one repository
+MISSING_HOME = None  # `owner/name` of a records home named in .extends but not cloned beside this repository
 SHELVES = {}  # each record folder's path, from `records: <shelf> <path>` lines in the project's .extends
 DATE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 ENTRY = re.compile(r'^## Bet (\d+) \(opened (\d{4}-\d{2}-\d{2}), closed (\d{4}-\d{2}-\d{2}): ([^)]*)\)( PENDING)?\s*$')
@@ -163,6 +171,8 @@ def write(name, lines, added):
     os.makedirs(os.path.dirname(path(name)), exist_ok=True)
     with open(path(name), 'w', encoding='utf-8') as f:
         f.write(text)
+    if WORKING and PROJECT and os.path.realpath(WORKING) != os.path.realpath(PROJECT):
+        print('note: written in the records home, %s; commit and push it there' % PROJECT, file=sys.stderr)
 
 
 def date(s):
@@ -324,10 +334,11 @@ def file_exists(token):
     and node_modules are not searched."""
     if os.path.exists(os.path.join(ROOT, token)):
         return True
-    for top, dirs, _ in os.walk(PROJECT):
-        dirs[:] = [d for d in dirs if not d.startswith('.') and d != 'node_modules']
-        if os.path.exists(os.path.join(top, token)):
-            return True
+    for project in {PROJECT, WORKING or PROJECT}:
+        for top, dirs, _ in os.walk(project):
+            dirs[:] = [d for d in dirs if not d.startswith('.') and d != 'node_modules']
+            if os.path.exists(os.path.join(top, token)):
+                return True
     return False
 
 
@@ -421,7 +432,7 @@ def to_glossary(word, meaning, where, when, bet, a):
     """Write the coined word into the project's GLOSSARY.md, the one home of its words (see shared rule 43); the line
     above stays in the bet's record as its history. A project with no GLOSSARY.md yet is told how to make one."""
     import importlib.util
-    project = PROJECT
+    project = WORKING or PROJECT
     glossary = os.path.join(project, 'GLOSSARY.md')
     if not os.path.exists(glossary):
         print('note: no GLOSSARY.md at the project\'s root, so the word is only in the record; run '
@@ -1277,12 +1288,64 @@ def read_shelves(project):
     return found
 
 
+def read_home(project):
+    """The `owner/name` of the `records: home <owner>/<name>` line in the project's .extends, or None."""
+    p = os.path.join(project, '.extends')
+    if os.path.isfile(p):
+        with open(p, encoding='utf-8') as f:
+            for line in f:
+                key, _, value = line.strip().partition(':')
+                parts = value.split()
+                if key.strip() == 'records' and len(parts) == 2 and parts[0] == 'home':
+                    return parts[1].strip('/')
+    return None
+
+
+def is_clone_of(folder, repo):
+    """True when the folder is a clone of the repository: its name is the repository's, or its origin points there."""
+    if os.path.basename(os.path.normpath(folder)).lower() == repo.split('/')[-1].lower():
+        return True
+    config = os.path.join(folder, '.git', 'config')
+    if not os.path.isfile(config):
+        return False
+    with open(config, encoding='utf-8', errors='replace') as f:
+        urls = [l.split('=', 1)[1].strip().lower() for l in f if l.strip().startswith('url')]
+    want = repo.lower()
+    return any(u.rstrip('/').removesuffix('.git').endswith(want) for u in urls)
+
+
+def find_home(project, repo):
+    """The clone of the records home: the project itself, else a folder beside it. None when it isn't cloned here."""
+    if is_clone_of(project, repo):
+        return project
+    parent = os.path.dirname(os.path.normpath(project))
+    try:
+        beside = sorted(os.path.join(parent, d) for d in os.listdir(parent))
+    except OSError:
+        return None
+    return next((d for d in beside if os.path.isdir(d) and d != os.path.normpath(project) and is_clone_of(d, repo)),
+                None)
+
+
 def resolve_root(given):
     """(product folder, project root, shelves). The product folder is --root, then one beside this script, then the
     one the project's .extends names, then ./product, then the project's. The project is the nearest folder, the
-    current one or $CLAUDE_PROJECT_DIR, that holds a .extends, else the folder around product/."""
+    current one or $CLAUDE_PROJECT_DIR, that holds a .extends, else the folder around product/. Where that .extends
+    names a records home in another repository, the project is that repository's clone beside it, and its own
+    .extends says where its folders are; a home not cloned here is kept in MISSING_HOME and nothing is found."""
+    global WORKING, MISSING_HOME
+    MISSING_HOME = None
     projects = [os.getcwd()] + ([os.environ['CLAUDE_PROJECT_DIR']] if os.environ.get('CLAUDE_PROJECT_DIR') else [])
     project = next((d for d in projects if os.path.isfile(os.path.join(d, '.extends'))), None)
+    WORKING = os.path.abspath(project) if project else None
+    repo = read_home(project) if project else None
+    if repo and not given:
+        clone = find_home(os.path.abspath(project), repo)
+        if clone is None:
+            MISSING_HOME = repo
+            return None, None, {}
+        project = clone
+        projects = [clone]
     shelves = read_shelves(project) if project else {}
     if given:
         root = os.path.abspath(given)
@@ -1408,6 +1471,13 @@ def main(argv=None):
     ROOT, PROJECT, shelves = resolve_root(a.root)
     SHELVES.clear()
     SHELVES.update(shelves)
+    if MISSING_HOME:
+        why = ('this project keeps its records in %s, which is not cloned beside this repository; clone it beside, '
+               'or in a cloud session add it to the project\'s repositories, and run again' % MISSING_HOME)
+        if a.cmd == 'due':
+            print('Team charter: ' + why + '. Until then no decision, rule or prediction can be read or written.')
+            return 0
+        fail(why)
     if ROOT is None or not os.path.isdir(ROOT):
         if a.cmd == 'due':
             return 0

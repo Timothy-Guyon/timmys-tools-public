@@ -9,6 +9,7 @@ layers; this file holds what a script has to act on.
     mailbox: <the project's inbox name in the mailbox>
     skip: <a piece of Timmy's Tools the client said no to>
     records: <product, history or work> <the folder where the project keeps it>
+    records: home <owner>/<name of the repository that holds the project's records, where it has several>
     asks: <step> | <who> | <what they do there>
     skill: <a Timmy's Tools skill by name, such as timmys-tools:write-like-timmy, or a project's own by its folder>
     draw: <what it draws> | <command run at the project's root> | <the file it writes, or - for what it prints>
@@ -18,7 +19,9 @@ the merge stop: an agent's merge waits until the PR review has read the change a
 (tools/review/gate.py, read on the branch the change goes into). `mailbox:` and `skip:` are read by the setup
 check (tools/setup/setup.py): which inbox is the project's, and each offered piece it turned down. `records:` says
 where a project keeps one of the advisors' record folders when not at the standard place, the folder of that name
-at its root; the setup check and the advisors' writer (team.py) read it. `asks:`, `skill:` and `draw:` are read by
+at its root; `records: home` names the records repository of a project that has several repositories, in each of
+them, so the records have one home whichever repository a session works in. The setup check and the advisors'
+writer (team.py) read both. `asks:`, `skill:` and `draw:` are read by
 Timmy's Tools' OpenSpec schema (tools/openspec/): who speaks at each step of a change, where the step is one of
 proposal, specs, design, tasks, apply or review and who is a shared advisor, an advisor on an `advisor:` line or a
 skill on a `skill:` line; the skills the project uses, each at the step its own description fits; and the commands
@@ -137,8 +140,12 @@ def read(text):
             pass  # read by tools/setup/setup.py
         elif key == 'records':
             parts = value.split(None, 1)
-            if len(parts) != 2 or parts[0] not in ('product', 'history', 'work'):
-                problems.append('line %d: "records:" takes product, history or work, then its path' % n)
+            if len(parts) == 2 and parts[0] == 'home':
+                if not re.fullmatch(r'[\w.-]+/[\w.-]+', parts[1].strip()):
+                    problems.append('line %d: "records: home" takes the repository as owner/name' % n)
+            elif len(parts) != 2 or parts[0] not in ('product', 'history', 'work'):
+                problems.append('line %d: "records:" takes product, history or work, then its path, or home, '
+                                'then the records repository as owner/name' % n)
         elif key == 'asks':
             parts = [p.strip() for p in value.split('|')]
             if len(parts) != 3 or not all(parts):
