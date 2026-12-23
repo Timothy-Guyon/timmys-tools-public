@@ -11,6 +11,14 @@ A thread only sees itself, so a mistake that repeats across threads is invisible
 
 It costs nothing until there is something to read. As threads work, a hook writes down the client's messages, the reply before each, failed tool calls and changes to memory, one file per thread, with no model (`adapters/claude-code/threads_record.py` in Claude Code; another harness needs its own small adapter writing the same lines). Each day a script counts what is new and says which job has reached its number. Only a job that is due is read.
 
+## Setting it up in a project
+
+The hook comes with the tools, so every project's threads are already written down. What a project adds is the daily run: a scheduled task in the project, once a day at an hour the client is unlikely to be working, each run in a fresh session with the project's repositories and the mailbox repository, and with this as its instructions, `<Project>` replaced by the project's name and `<the client>` by what the project calls them:
+
+> Daily check that learns from past threads in the `<Project>` project. Follow the Timmy's Tools skill "learn-from-threads" (skills/learn-from-threads/SKILL.md in the plugin). 1. Run `python3 <plugin>/tools/learn_from_threads/learn_from_threads.py due --repo <each repository checked out here>`. 2. If nothing is due, stop and post nothing. 3. For each due job, run `show JOB`, do that job's steps from the skill, then `done JOB`. 4. Anything that needs `<the client>` (a proposed rule, a memory fix, a rule that isn't holding) goes to them as one plain message in the project's chat, walked through with its real example; never change shared rules or merge anything without their word. If the script is missing, post one line saying the plugin needs updating and stop.
+
+A session that can make scheduled tasks makes it; otherwise give the client these steps. Each run of `due` writes the time it ran, so the project's setup check shows the piece as set up once the first run has happened, and as missing again if the runs stop for three days.
+
 ## The daily run
 
 1. Pull the mailbox repository and any repository whose rules this project follows (this project's own, and `timmys-tools` for the shared rules).
