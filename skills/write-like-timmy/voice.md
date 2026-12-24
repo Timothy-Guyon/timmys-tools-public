@@ -62,12 +62,26 @@ Each rule says what to do, what it replaces, and where it came from. The "not th
    This: "The launch date only holds if the first part ships alone. As a step towards that, CBTM to split this into two phases."
    *Stated 2026-12-02: "I don't like this tone of 'I'd do this I'd do that', if we have to suggest something like this let's say 'CBTM to...' but we want to appeal to strong rationale, not my vague preference." Accepted 2026-12-02 ("sgtm").*
    "CBTM to…" only ever suggests something; it never carries a no (see rule 9).
+   Never dress a suggestion up as a leading question; make the suggestion, short and with its reason.
+   Not this: "If the orders table already has everything, why also save a copy here?"
+   This: "The orders table already has everything, so a copy here can fall out of step with it. CBTM to read from the table instead."
+   *Stated 2026-12-24, turning down a rule to open a critique with a question: "Why ask an obviously leading question when we can just make a well rationalized, simple and concise suggestion".*
 
 9. **Say no plainly, with the reason first.** Turning an idea down, give the reason, as what the idea would need rather than what is wrong with it, then say "I'm leaning away from…". An alternative, if there is one, comes after that as its own suggestion (see rule 8). Open with context the other person missed only when it is quite obvious they missed it; otherwise go straight to the reason.
    Not this: "The tool can't handle that. CBTM to keep the current approach."
    This: "The tool would have to handle that too, so I'm leaning away from it."
    This, when they have plainly missed something: "Some context that might have been lost: the tool would have to handle that too. So I'm leaning away from it."
    *From four alike notes on replies to a colleague's review, December 2026. Accepted 2026-12-24, with the limit on the opening: "I guess? But only when it's quite obvious context has been missed? Not every time ykwim."*
+
+10. **Use the reader's own example, if it fits.** To show a point, look first for an example the other person already used, and build on it only if it really shows the point. If theirs doesn't fit and no other clearly does, leave the example out and give the reason alone.
+   Not this, to someone whose document is about refunds: "Say we add gift cards next year. Then every order has two owners."
+   This: "Your refund case shows it: the refund changes the order and the payment, so the order already has two owners."
+   *From his correction on a comment about a colleague's design, 2026-12-03: a made-up example has to be learned first and invites a debate about itself. Accepted 2026-12-24 ("yes").*
+
+11. **A comment sits on exactly the text it is about.** That may be several bullets or paragraphs, and is never a nearby line the comment doesn't really address. When showing him a draft comment, say exactly what text to select.
+   Not this: "Here's the comment, it can go near the heading."
+   This: "Select both bullets, from 'Orders are final' to 'Orders can be edited for a day'. Here's the comment:"
+   *From his corrections on comments about a colleague's design, 2026-12-03: a comment in the wrong place reads as being about the wrong thing. Accepted 2026-12-24 ("yes").*
 
 ## Seen in his writing
 
