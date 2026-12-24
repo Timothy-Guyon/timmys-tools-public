@@ -61,6 +61,13 @@ Each rule says what to do, what it replaces, and where it came from. The "not th
    Not this: "I'd split this into two phases. My worry is the launch date."
    This: "The launch date only holds if the first part ships alone. As a step towards that, CBTM to split this into two phases."
    *Stated 2026-12-02: "I don't like this tone of 'I'd do this I'd do that', if we have to suggest something like this let's say 'CBTM to...' but we want to appeal to strong rationale, not my vague preference." Accepted 2026-12-02 ("sgtm").*
+   "CBTM to…" only ever suggests something; it never carries a no (see rule 9).
+
+9. **Say no plainly, with the reason first.** Turning an idea down, give the reason, as what the idea would need rather than what is wrong with it, then say "I'm leaning away from…". An alternative, if there is one, comes after that as its own suggestion (see rule 8). Open with context the other person missed only when it is quite obvious they missed it; otherwise go straight to the reason.
+   Not this: "The tool can't handle that. CBTM to keep the current approach."
+   This: "The tool would have to handle that too, so I'm leaning away from it."
+   This, when they have plainly missed something: "Some context that might have been lost: the tool would have to handle that too. So I'm leaning away from it."
+   *From four alike notes on replies to a colleague's review, December 2026. Accepted 2026-12-24, with the limit on the opening: "I guess? But only when it's quite obvious context has been missed? Not every time ykwim."*
 
 ## Seen in his writing
 
