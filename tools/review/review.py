@@ -28,7 +28,14 @@ description), what the project's own checks printed on it (--checks), its commit
 rules, each kept or added line numbered as in the new file. With --squash the change lands as one commit made from the
 pull request's title and description, so rules about commits are read against those, and the branch's own commits
 only explain the change. Whoever reads a batch did not write the change; they answer with one JSON line per rule, as
-the batch file says, saved beside it as answer-NN.jsonl.
+the batch file says, saved beside it as answer-NN.jsonl. The readings earlier reviews of the change committed to the
+review log are left out of what is read: they are the review's own record, and each would make the next reading
+longer. In their place each batch sums up what those readings found of its own rules, each break that held up with
+the fix asked for and each rule a reader was unsure of, so a fix is checked and not asked to be undone, and each
+advisor's ask names its rules found broken before, to pick again. A rule that held is not named: no reader is handed
+an answer to repeat. A batch or an ask longer than one reader opens whole in one read goes on in more files beside it,
+batch-01.2.md and on, and its first file names them all and says to read every one before answering, so nothing of
+the change or the rules is cut.
 
 The advisors pick their own rules for a change. `plan` also writes one ask to each advisor that keeps rules (see
 advisors.py): the shared tools' own, such as the Design and Technical Advisors, and each advisor the project names in
@@ -91,6 +98,18 @@ import advisors  # noqa: E402
 
 LOG = 'history/reviews'
 NEAR = 2
+# The most characters one file of a batch or an ask holds, so a reader opens each file whole in one read: Claude
+# Code's Read refuses a file over 256 KB and gives about 25,000 tokens at a time. A longer batch or ask goes on in
+# more files beside it, batch-01.2.md and on, and its first file says to read them all before answering.
+PART = 60000
+# The most characters kept of a line, a fix or a doubt from an earlier reading, where a batch sums it up.
+EARLIER_CHARS = 400
+EARLIER = """These rules were read against this change before, as it then stood. Below is what those readings found: each
+break that held up, with the fix asked for, and each rule the reader was unsure of. The change may have been fixed
+since. Judge each rule from the change as it stands now: where a break is fixed, the rule holds; where it still
+stands, answer "breaks" with its line as it is now. Do not ask for a fix that undoes one asked for below; where the
+rule needs that, answer "unsure" and say why.
+"""
 HUNK = re.compile(r'^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@')
 
 ASK = """# Read this change against these rules
@@ -253,10 +272,16 @@ def file_texts(root, ref, paths):
     return out
 
 
-def pick_text(name, rules, about, commit_text, diff_text):
+def pick_text(name, rules, about, commit_text, diff_text, earlier=None):
     """The ask to one advisor, by its name (Design Advisor, Domain Expert): which of its rules this change could
     break."""
     lines = [PICK % name] + ['- %s %s. %s' % (r['id'], r['title'], r['claim']) for r in rules]
+    again = [r['id'] for r in rules if r['id'] in (earlier or {})]
+    if again:
+        lines += ['', '## Rules to pick again', '',
+                  'An earlier reading of this change found these rules of yours broken, or was unsure of them. Pick '
+                  'each one again, so its fix is checked, unless the change no longer touches what it is about: '
+                  + ', '.join(again) + '.']
     if about:
         lines += ['', '## What the change says about itself', '', about.strip()]
     lines += ['', '## Commits', '', commit_text, '', '## Changes', '',
@@ -430,10 +455,13 @@ def count(n, one, many=None):
     return '%d %s' % (n, one if n == 1 else (many or one + 's'))
 
 
-def batch_text(rules, about, ran, commit_text, diff_text, named=(), squash=False, screens=False):
+def batch_text(rules, about, ran, commit_text, diff_text, named=(), squash=False, screens=False, earlier=None):
     lines = [ASK] + ([OLD] if any(r['key'].endswith('@old') for r in rules) else []) + ([SCREENS] if screens else [])
     lines += ['## Rules', '']
     lines += ['- `%s` (%s): %s' % (r['key'], r['home'], r['text']) for r in rules]
+    found = earlier_lines(earlier or {}, [r['key'] for r in rules])
+    if found:
+        lines += ['', '## What earlier readings of this change found', '', EARLIER] + found
     if named:
         lines += ['', '## Files the rules name', '', '(each as the change leaves it)']
         for path, text, note in named:
@@ -450,6 +478,101 @@ def batch_text(rules, about, ran, commit_text, diff_text, named=(), squash=False
     return '\n'.join(lines)
 
 
+def parts(text, room=PART):
+    """text cut into pieces of at most room characters, at the ends of lines where it can be."""
+    out, cur = [], ''
+    for line in text.splitlines(keepends=True):
+        while len(line) > room:
+            if cur:
+                out.append(cur)
+                cur = ''
+            out.append(line[:room])
+            line = line[room:]
+        if len(cur) + len(line) > room:
+            out.append(cur)
+            cur = ''
+        cur += line
+    return out + [cur] if cur or not out else out
+
+
+def write_ask(folder, stem, text):
+    """Write one batch or ask as stem.md, going on in stem.2.md and on where it is longer than one file holds. Each
+    file says which part it is; the first names them all and says to read every part before answering. Returns the
+    files' paths."""
+    first = 'This ask is in %d files: %s. Read every one, in this order, before you answer, and answer once, as this ' \
+            'first file says.\n\n'
+    later = '(Part %d of %d of %s.md: the ask goes on from the part before; answer once, as %s.md says.)\n\n'
+    # Room is kept in each file for the lines that say which part it is, whose length grows with the count.
+    pieces = parts(text)
+    while len(pieces) > 1:
+        names = ['%s.md' % stem] + ['%s.%d.md' % (stem, k) for k in range(2, len(pieces) + 1)]
+        head = first % (len(names), ', '.join(names))
+        again = parts(text, PART - max(len(head), len(later % (len(names), len(names), stem, stem))))
+        settled, pieces = len(again) == len(pieces), again
+        if settled:
+            break
+    names = ['%s.md' % stem] + ['%s.%d.md' % (stem, k) for k in range(2, len(pieces) + 1)]
+    head = first % (len(names), ', '.join(names)) if len(pieces) > 1 else ''
+    paths = []
+    for k, (name, piece) in enumerate(zip(names, pieces), 1):
+        paths.append(os.path.join(folder, name))
+        with open(paths[-1], 'w', encoding='utf-8') as f:
+            f.write((head if k == 1 else later % (k, len(names), stem, stem)) + piece)
+    return paths
+
+
+def is_log(path):
+    """A reading in the review log: the review's own record, written by `report`, not part of what is judged."""
+    return path.startswith(LOG + '/') and path.endswith('.json')
+
+
+def earlier_found(root, ref, logged):
+    """What the earlier readings of this change found, from the readings the change itself added to the review
+    log: {rule: [what one reading found of it]}, oldest first. Only a break that held up, or a rule the reader was
+    unsure of; a rule that held is left out, so no reader is handed an answer to repeat."""
+    readings = []
+    for path in logged:
+        try:
+            rec = json.loads(git(root, 'show', '%s:./%s' % (ref, path)))
+        except (subprocess.CalledProcessError, ValueError):
+            continue
+        if isinstance(rec, dict) and isinstance(rec.get('rules'), list):
+            readings.append(rec)
+    out = {}
+    for rec in sorted(readings, key=lambda r: (str(r.get('date', '')), str(r.get('reading', '')))):
+        day = str(rec.get('date', ''))[:16].replace('T', ' ')
+        for r in rec['rules']:
+            if not isinstance(r, dict) or is_old(str(r.get('rule', ''))):
+                continue
+            for b in r.get('breaks') or []:
+                if b.get('found'):
+                    out.setdefault(r['rule'], []).append(dict(
+                        date=day, verdict='breaks', place=b.get('place', ''), line=b.get('line'),
+                        text=brief(b.get('text', '')), fix=brief(b.get('fix', ''))))
+            if r.get('verdict') == 'unsure':
+                out.setdefault(r['rule'], []).append(dict(date=day, verdict='unsure', why=brief(r.get('why', ''))))
+    return out
+
+
+def brief(text, room=EARLIER_CHARS):
+    text = ' '.join(str(text).split())
+    return text if len(text) <= room else text[:room - 1].rstrip() + '…'
+
+
+def earlier_lines(earlier, keys):
+    """The lines of a batch that say what earlier readings of this change found of its rules."""
+    lines = []
+    for key in keys:
+        for e in earlier.get(key, []):
+            if e['verdict'] == 'unsure':
+                lines.append('- `%s`, %s: unsure. %s' % (key, e['date'], e.get('why', '')))
+            else:
+                where = e.get('place', '') + (':%s' % e['line'] if e.get('line') else '')
+                lines.append('- `%s`, %s: broken at %s, `%s`. Fix asked for: %s'
+                             % (key, e['date'], where, e.get('text', ''), e.get('fix', '')))
+    return lines
+
+
 def plan(root, base, size, out, about='', ran='', squash=False):
     try:
         base_sha = git(root, 'merge-base', base, 'HEAD').strip()
@@ -459,7 +582,10 @@ def plan(root, base, size, out, about='', ran='', squash=False):
                                                             else base))
     head_sha = git(root, 'rev-parse', 'HEAD').strip()
     tip_sha = git(root, 'rev-parse', base + '^{commit}').strip()
-    changed = [p for p in git(root, 'diff', '--relative', '--name-only', base_sha, head_sha).splitlines() if p]
+    every = [p for p in git(root, 'diff', '--relative', '--name-only', base_sha, head_sha).splitlines() if p]
+    # The readings a change's earlier reviews committed are left out of what is judged: each would put the whole
+    # last reading in every batch, and each new reading would make the next one longer.
+    changed, logged = [p for p in every if not is_log(p)], [p for p in every if is_log(p)]
     held_base, held_head = held_at(root, base_sha), held_at(root, head_sha)
     # A check already on the branch the change goes into, or on the main branch, holds its rule, unless this change
     # takes it away: the change cannot have added it, and it runs where the change lands.
@@ -515,7 +641,8 @@ def plan(root, base, size, out, about='', ran='', squash=False):
     # A rule's old wording goes in batches after the rest, never beside its new wording.
     batches = [read[i:i + size] for i in range(0, len(read), size)]
     batches += [olds[i:i + size] for i in range(0, len(olds), size)]
-    named = []
+    earlier = earlier_found(root, head_sha, logged)
+    named, files = [], []
     for n, batch in enumerate(batches, 1):
         scope = sorted({p for r in batch for p in r['scope']})
         paths = []
@@ -524,20 +651,18 @@ def plan(root, base, size, out, about='', ran='', squash=False):
         named.append(paths)
         text = batch_text(batch, about, ran, commit_text,
                           numbered_diff(root, base_sha, head_sha, scope) if scope else '',
-                          file_texts(root, head_sha, paths), squash)
-        with open(os.path.join(out, 'batch-%02d.md' % n), 'w', encoding='utf-8') as f:
-            f.write(text)
+                          file_texts(root, head_sha, paths), squash, earlier=earlier)
+        files.append(write_ask(out, 'batch-%02d' % n, text))
     asks = []
     whole = numbered_diff(root, base_sha, head_sha, changed) if changed else ''
     for a in asked:
-        asks.append((a, os.path.join(out, 'pick-%s.md' % a['slug'])))
-        with open(asks[-1][1], 'w', encoding='utf-8') as f:
-            f.write(pick_text(a['name'], sorted(a['rules'].values(), key=in_order(asked)), about, commit_text,
-                              whole))
+        asks.append((a, write_ask(out, 'pick-%s' % a['slug'],
+                                  pick_text(a['name'], sorted(a['rules'].values(), key=in_order(asked)), about,
+                                            commit_text, whole, earlier))))
     reading = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ') + '-' + secrets.token_hex(2)
-    record = dict(reading=reading, size=size, files=len(changed), base=base_sha, tip=tip_sha, head=head_sha,
+    record = dict(reading=reading, size=size, files=len(every), base=base_sha, tip=tip_sha, head=head_sha,
                   squash=squash,
-                  about=about, ran=ran, changed=changed, project_batches=len(batches),
+                  about=about, ran=ran, changed=changed, logged=logged, earlier=earlier, project_batches=len(batches),
                   batches=[[r['key'] for r in b] for b in batches], named=named,
                   rules={r['key']: dict(title=r['title'], text=r['text'], home=r['home']) for r in read + olds},
                   changes=changes, skipped=[dict(rule=r['key'], why=why) for r, why in skipped],
@@ -547,9 +672,14 @@ def plan(root, base, size, out, about='', ran='', squash=False):
         json.dump(record, f, indent=1, ensure_ascii=False)
         f.write('\n')
     print('The change touches %s. Read against %s%s, in %s, in %s.'
-          % (count(len(changed), 'file'), count(len(read), 'rule'),
+          % (count(len(every), 'file'), count(len(read), 'rule'),
              ' and the old wording of %s' % count(len(olds), 'rule') if olds else '',
              count(len(batches), 'batch', 'batches'), out))
+    if logged:
+        print('Left out of what is read: %s of the review log (%s/), the record of its earlier readings. Each '
+              'batch sums up what they found of its rules: %s.'
+              % (count(len(logged), 'reading'), LOG,
+                 count(sum(len(v) for v in earlier.values()), 'break or doubt', 'breaks and doubts')))
     if squash:
         print('It lands as one commit made from the pull request\'s title and description; rules about commits are '
               'read against those.')
@@ -562,9 +692,9 @@ def plan(root, base, size, out, about='', ran='', squash=False):
     for n, batch in enumerate(batches, 1):
         print('Batch %d: %s%s -> %s' % (n, ', '.join(r['key'] for r in batch),
                                         ' (with %s)' % ', '.join(named[n - 1]) if named[n - 1] else '',
-                                        os.path.join(out, 'batch-%02d.md' % n)))
-    for a, path in asks:
-        print('Ask the %s which of its rules the change could break: %s' % (a['name'], path))
+                                        in_files(files[n - 1])))
+    for a, paths in asks:
+        print('Ask the %s which of its rules the change could break: %s' % (a['name'], in_files(paths)))
     for a in found:
         if a['why']:
             print(advisors.describe(a))
@@ -573,6 +703,11 @@ def plan(root, base, size, out, about='', ran='', squash=False):
     if batches or asks:
         print('Save the answer to each batch beside it as answer-NN.jsonl, then run: review.py report %s' % out)
     return 0
+
+
+def in_files(paths):
+    """The file to hand over, and the parts it goes on in, if any."""
+    return paths[0] + (' (goes on in %s)' % ', '.join(os.path.basename(p) for p in paths[1:]) if paths[1:] else '')
 
 
 def pick(root, d):
@@ -614,11 +749,13 @@ def pick(root, d):
     changed = rec.get('changed', [])
     commit_text = commits(root, rec['base'], rec['head'])
     whole = numbered_diff(root, rec['base'], rec['head'], changed) if changed else ''
+    files = {}
     for n, batch in enumerate(batches, first + 1):
-        with open(os.path.join(d, 'batch-%02d.md' % n), 'w', encoding='utf-8') as f:
-            f.write(batch_text([dict(key=r['id'], home=r['home'], text=r['words']) for r in batch],
-                               rec.get('about', ''), rec.get('ran', ''), commit_text, whole,
-                               squash=rec.get('squash', False), screens=any(r['advisor'] == 'design' for r in batch)))
+        text = batch_text([dict(key=r['id'], home=r['home'], text=r['words']) for r in batch],
+                          rec.get('about', ''), rec.get('ran', ''), commit_text, whole,
+                          squash=rec.get('squash', False), screens=any(r['advisor'] == 'design' for r in batch),
+                          earlier=rec.get('earlier'))
+        files[n] = write_ask(d, 'batch-%02d' % n, text)
     rec['batches'] += [[r['id'] for r in b] for b in batches]
     for r in picked + spot:
         rec['rules'][r['id']] = dict(title=r['title'], text=r['words'], home=r['home'], advisor=r['advisor'],
@@ -637,7 +774,7 @@ def pick(root, d):
         print('Read at random from the %s none of them picked, to show what the picks miss: %s.'
               % (count(len(pool), 'rule'), ', '.join(r['id'] for r in spot)))
     for n, batch in enumerate(batches, first + 1):
-        print('Batch %d: %s -> %s' % (n, ', '.join(r['id'] for r in batch), os.path.join(d, 'batch-%02d.md' % n)))
+        print('Batch %d: %s -> %s' % (n, ', '.join(r['id'] for r in batch), in_files(files[n])))
     print('Save the answer to each batch beside it as answer-NN.jsonl, then run: review.py report %s' % d)
     return 0
 
