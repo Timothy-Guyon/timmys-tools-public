@@ -285,10 +285,16 @@ def order(c):
     return (c['bet'], 1 if c.get('file') == 'BET.md' else 0, c['index'])
 
 
+def all_coined():
+    """Every coined word, the log's and the open bet's; a project whose log has not been started has none in it."""
+    log = coined(read('LOG.md')) if os.path.exists(path('LOG.md')) else []
+    return [c for c in log + open_coined() if 'word' in c]
+
+
 def retired():
     """Every retired word as (old, the live word to say instead): a coined word whose last line a different word
     replaced, followed to the word live today, and each word a live line says is never said."""
-    words = [c for c in coined(read('LOG.md')) + open_coined() if 'word' in c]
+    words = all_coined()
     last = {}
     for c in sorted(words, key=order):
         last[c['word'].casefold()] = c
@@ -1356,8 +1362,24 @@ def resolve_root(given):
     return root, os.path.abspath(project) if project else (os.path.dirname(root) if root else None), shelves
 
 
-def main(argv=None):
+def use(given=None):
+    """Point the writer at the project's records, as `resolve_root` finds them, and return the product folder (None
+    when there is none). Another script that reads the records through this one calls it first."""
     global ROOT, PROJECT
+    ROOT, PROJECT, shelves = resolve_root(given)
+    SHELVES.clear()
+    SHELVES.update(shelves)
+    return ROOT
+
+
+def is_records_home(project):
+    """True when the project's `records: home` line names the repository it is in: the records repository of a
+    project with several, which holds its records and no code, so the project's words are not in it."""
+    repo = read_home(project)
+    return bool(repo) and is_clone_of(os.path.abspath(project), repo)
+
+
+def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--root', help='the product/ directory to write')
     sub = p.add_subparsers(dest='cmd', required=True)
@@ -1468,9 +1490,7 @@ def main(argv=None):
     k = sub.add_parser('move', help='move each record still in product/ to history/ or work/')
     k.set_defaults(run=cmd_move)
     a = p.parse_args(argv)
-    ROOT, PROJECT, shelves = resolve_root(a.root)
-    SHELVES.clear()
-    SHELVES.update(shelves)
+    use(a.root)
     if MISSING_HOME:
         why = ('this project keeps its records in %s, which is not cloned beside this repository; clone it beside, '
                'or in a cloud session add it to the project\'s repositories, and run again' % MISSING_HOME)

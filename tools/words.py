@@ -83,8 +83,7 @@ def load_team():
     spec = importlib.util.spec_from_file_location('team', TEAM)
     team = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(team)
-    team.ROOT = team.resolve_root(None)
-    if team.ROOT is None:
+    if team.use() is None:
         sys.exit('words.py: no product/ folder here, so no glossary to read; run it at the project\'s root')
     return team
 
@@ -148,9 +147,13 @@ def main(argv=None):
             return pairs_for[folder]
         words = words_for('draft')
     else:
-        words = load_team().retired()
+        team = load_team()
+        words = team.retired()
         words_for = lambda name: words
-        if words:
+        if team.is_records_home(g.project_root()):
+            print('note: this is the project\'s records repository, and its GLOSSARY.md is in the code repository, so '
+                  'only the words retired in the advisors\' records are checked here', file=sys.stderr)
+        elif words:
             print('note: no GLOSSARY.md here, so the words come from the advisors\' records; run '
                   'tools/glossary/glossary.py import-team once', file=sys.stderr)
     skip, everyday = skip_list(a.skip_file)

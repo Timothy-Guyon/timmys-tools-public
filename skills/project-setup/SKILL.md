@@ -17,7 +17,7 @@ One command for a new project and an old one: a new project is one that has none
 python3 <tools>/tools/setup/setup.py check
 ```
 
-Each piece is **there**, **missing**, **skipped** (the client said no; `.extends` holds `skip: <name>`) or **unseen** (this session can't look, such as a mailbox that isn't cloned here). Clone the mailbox repository beside the project, or pass `--mailbox DIR`, to see its pieces, and add `--online` to ask whether the phone pushes reach Pushover. Nothing is missing: say so in one line and stop.
+Each piece is **there**, **missing**, **skipped** (the client said no and `.extends` holds `skip: <name>`, or the piece has no place here) or **unseen** (this session can't look, such as a mailbox that isn't cloned here). Clone the mailbox repository beside the project, or pass `--mailbox DIR`, to see its pieces, and add `--online` to ask whether the phone pushes reach Pushover. Nothing is missing: say so in one line and stop.
 
 ## 2. Put the missing pieces to the client
 
@@ -31,7 +31,7 @@ python3 <tools>/tools/setup/setup.py skip <name>
 
 Make the pieces in the project's repository in one branch and one pull request that names this setup, so the client sees the whole change and only they merge it.
 
-- **glossary:** copy `<tools>/tools/glossary/GLOSSARY.starter.md` to `GLOSSARY.md`. Add the project's first words with `glossary.py add` as they come, never by hand.
+- **glossary:** in the project's code repository, never in its records repository, copy `<tools>/tools/glossary/GLOSSARY.starter.md` to `GLOSSARY.md`. Add the project's first words with `glossary.py add` as they come, never by hand.
 - **agents:** write the project's root `AGENTS.md`: what it owns and leaves to other projects (see shared rule 39), and where its glossary and records are, in its glossary words and no product word (see shared rule 43). Ask the client for what only they know; write nothing you guessed.
 - **claude-md:** beside every `AGENTS.md` that lacks one, a `CLAUDE.md` holding only the line `@AGENTS.md`.
 - **extends:** `.extends` at the root, with the project's own advisors and checks as `advisor:` and `check:` lines (see `tools/extends/extends.py`), and its inbox name as `mailbox: <name>`, kebab-case, where it uses the mailbox. An empty file with one comment line is enough to start: it marks the project as set up with the tools.

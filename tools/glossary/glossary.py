@@ -473,10 +473,12 @@ def cmd_import_team(a):
                                                                          'scripts', 'team.py'))
     team = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(team)
-    team.ROOT = team.resolve_root(None)
-    if team.ROOT is None:
+    if team.is_records_home(root):
+        fail('this is the project\'s records repository; its %s belongs in the code repository, so run this there'
+             % NAME)
+    if team.use() is None:
         fail('no product/ folder here, so no coined words to import')
-    words = [c for c in team.coined(team.read('LOG.md')) + team.open_coined() if 'word' in c]
+    words = team.all_coined()
     last = {}
     for c in sorted(words, key=team.order):
         last.setdefault(c['word'].casefold(), []).append(c)
