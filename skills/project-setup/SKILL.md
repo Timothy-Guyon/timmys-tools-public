@@ -29,7 +29,7 @@ python3 <tools>/tools/setup/setup.py skip <name>
 
 ## 3. Set up each yes
 
-Make the pieces in the project's repository in one branch and one pull request that names this setup, so the client sees the whole change and only they merge it.
+Make the pieces in the project's repository in one branch and one pull request that names this setup, so the client sees the whole change. It is merged on their yes to it (see shared rule 20).
 
 - **glossary:** in the project's code repository, never in its records repository, copy `<tools>/tools/glossary/GLOSSARY.starter.md` to `GLOSSARY.md`. Add the project's first words with `glossary.py add` as they come, never by hand.
 - **agents:** write the project's root `AGENTS.md`: what it owns and leaves to other projects (see shared rule 39), and where its glossary and records are, in its glossary words and no product word (see shared rule 43). Ask the client for what only they know; write nothing you guessed.

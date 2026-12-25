@@ -10,7 +10,7 @@ The words the shared rules and tools use, the top layer of every project's words
 
 **mailbox**: The letters between the client's projects, one inbox file per project in the repository `Timothy-Guyon/claude-shared`.
 
-**merge**: Putting a pull request's change into the main branch; a change to the shared tools waits for Timmy's merge.
+**merge**: Putting a pull request's change into the main branch; the client's yes to a change covers it (see shared rule 20).
 
 **OpenSpec preset**: A link in a project's `openspec/config.yaml` to an OpenSpec schema kept in another repository, at a fixed commit.
   Since 2026-12-19: OpenSpec's own word; each project links Timmy's Tools' OpenSpec schema from the public copy this way. Words kept: "link": everyday word; "project's": everyday word, the shared rules use it throughout; "kept": everyday verb; "repository": git's own word; "fixed": everyday word; "commit": git's own word.

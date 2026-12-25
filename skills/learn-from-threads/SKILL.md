@@ -61,4 +61,4 @@ The numbers each job waits for are in the script and can be changed in `settings
 
 ## What it does not do
 
-It never posts in another thread, never changes a rule or another project's files, and never merges anything. Fixes to shared tools go as a change for the client to merge.
+It never posts in another thread, never changes a rule or another project's files, and never merges anything. A fix to the shared tools waits for the client's yes to the fix (see shared rule 20).

@@ -1,6 +1,6 @@
 ---
 name: advisor-refinements
-description: Captures ideas to add, change or drop one of the advisors' rules (Lean, Design, Technical, or the team charter), puts each to the client as it comes, logs their answer, and combines the yeses into one pull request per rule. Use whenever a session in any project notices an advisor's rule is missing, wrong, unclear or no longer fits, whenever the client says an advisor should hold something, when the client asks to capture an advisor idea, and in the weekly check that turns the logged yeses into pull requests.
+description: Captures ideas to add, change or drop one of the advisors' rules (Lean, Design, Technical, or the team charter), puts each to the client as it comes, logs their answer, and combines the yeses into one change per rule. Use whenever a session in any project notices an advisor's rule is missing, wrong, unclear or no longer fits, whenever the client says an advisor should hold something, when the client asks to capture an advisor idea, and in the weekly check that turns the logged yeses into pull requests.
 ---
 
 # Advisor refinements
@@ -36,10 +36,10 @@ An idea comes from either side: the client says an advisor should hold something
 
 Once a week, in its learning-loop check, Timmy's Tools runs `refine.py open`, which lists the yeses not yet in a pull request, grouped by advisor and rule.
 
-1. **One pull request per rule.** Every open yes on the same rule, from whatever project, goes into one change of that rule, written generally, with nothing of any project's product, screens, users or files. Its description opens with why, in the client's words from each idea, with their dates and projects (rule 40 of the working-with-the-client rules, a change's write-up opens with the author's why). Ideas on different rules of the same advisor may share a pull request when they are small.
+1. **One change per rule, all on the advisors' open pull request** (see shared rule 49). Every open yes on the same rule, from whatever project, goes into one change of that rule, written generally, with nothing of any project's product, screens, users or files. Its description opens with why, in the client's words from each idea, with their dates and projects (rule 40 of the working-with-the-client rules, a change's write-up opens with the author's why).
 2. **A clash goes back to the client first.** Where two yeses pull a rule in opposite directions, or a yes clashes with another rule or an open pull request, put the clash to the client as one question, with a recommendation, before drafting.
 3. **A new rule takes the next free number** that the advisor's `principles/INDEX.md` keeps, and is shaped as that index says.
-4. **Mark the ideas filed:** `refine.py filed <idea numbers> --pr <link>`, and push the log. Only Timmy merges.
+4. **Mark the ideas filed:** `refine.py filed <idea numbers> --pr <link>`, and push the log. The pull request is merged only on Timmy's yes to its exact words (see shared rule 20).
 
 "Rule candidate" issues on the public copy, `Timothy-Guyon/timmys-tools-public`, are read in the same check and handled the same way: grouped with the log's yeses on the same rule, and closed with what became of them.
 
